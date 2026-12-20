@@ -10,6 +10,8 @@
       "web"
     ],
     "endpoint": "https://emc2ai.io/api/a2a",
+    "ens": "",
+    "skills_count": 24,
     "source": "thewalletshift",
     "tx_hash": "tws_22838",
     "registered_at": null,
@@ -28,6 +30,8 @@
       "ens"
     ],
     "endpoint": "https://agenthustle.ai",
+    "ens": "EmblemAI.eth",
+    "skills_count": 24,
     "source": "thewalletshift",
     "tx_hash": "tws_28268",
     "registered_at": null,
@@ -44,6 +48,8 @@
       "web"
     ],
     "endpoint": "https://mcp.xprtlai.com/mcp",
+    "ens": "",
+    "skills_count": 24,
     "source": "thewalletshift",
     "tx_hash": "tws_25056",
     "registered_at": null,
@@ -60,6 +66,8 @@
       "x402"
     ],
     "endpoint": "https://noema.art",
+    "ens": "",
+    "skills_count": 24,
     "source": "thewalletshift",
     "tx_hash": "tws_22883",
     "registered_at": null,
@@ -75,6 +83,8 @@
       "web"
     ],
     "endpoint": "https://syenite.ai/mcp",
+    "ens": "",
+    "skills_count": 24,
     "source": "thewalletshift",
     "tx_hash": "tws_29082",
     "registered_at": null,
@@ -89,6 +99,8 @@
       "mcp"
     ],
     "endpoint": "https://xbt-mainnet.gomaestro-api.org/v0/mcp",
+    "ens": "",
+    "skills_count": 24,
     "source": "thewalletshift",
     "tx_hash": "tws_22763",
     "registered_at": null,
@@ -103,6 +115,8 @@
       "mcp"
     ],
     "endpoint": "https://namewhisper.ai/mcp",
+    "ens": "",
+    "skills_count": 24,
     "source": "thewalletshift",
     "tx_hash": "tws_29402",
     "registered_at": null,
@@ -119,6 +133,8 @@
       "web"
     ],
     "endpoint": "https://mcp.xprtlai.com/",
+    "ens": "",
+    "skills_count": 20,
     "source": "thewalletshift",
     "tx_hash": "tws_13025",
     "registered_at": null,
@@ -136,6 +152,8 @@
       "x402"
     ],
     "endpoint": "https://gateway.spraay.app/.well-known/agent-card.json",
+    "ens": "",
+    "skills_count": 14,
     "source": "thewalletshift",
     "tx_hash": "tws_26345",
     "registered_at": null,
@@ -153,6 +171,8 @@
       "x402"
     ],
     "endpoint": "https://gateway.spraay.app/.well-known/spraay-agent-card.json",
+    "ens": "",
+    "skills_count": 14,
     "source": "thewalletshift",
     "tx_hash": "tws_26346",
     "registered_at": null,
@@ -167,6 +187,8 @@
       "mcp"
     ],
     "endpoint": "https://api.dyor.network/mcp",
+    "ens": "",
+    "skills_count": 13,
     "source": "thewalletshift",
     "tx_hash": "tws_32007",
     "registered_at": null,
@@ -183,6 +205,8 @@
       "mcp"
     ],
     "endpoint": "https://openodds.ai/.well-known/a2a-agent-card.json",
+    "ens": "",
+    "skills_count": 12,
     "source": "thewalletshift",
     "tx_hash": "tws_22771",
     "registered_at": null,
@@ -199,6 +223,8 @@
       "mcp"
     ],
     "endpoint": "https://molt.waiflow.app",
+    "ens": "",
+    "skills_count": 10,
     "source": "thewalletshift",
     "tx_hash": "tws_25477",
     "registered_at": null,
@@ -214,6 +240,8 @@
       "a2a"
     ],
     "endpoint": "https://academic-research-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22776",
     "registered_at": null,
@@ -229,6 +257,8 @@
       "a2a"
     ],
     "endpoint": "https://api-health-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22807",
     "registered_at": null,
@@ -244,6 +274,8 @@
       "a2a"
     ],
     "endpoint": "https://passionate-achievement-production-db44.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22823",
     "registered_at": null,
@@ -259,6 +291,8 @@
       "a2a"
     ],
     "endpoint": "https://code-intelligence-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22839",
     "registered_at": null,
@@ -274,6 +308,8 @@
       "a2a"
     ],
     "endpoint": "https://crypto-price-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22842",
     "registered_at": null,
@@ -289,6 +325,8 @@
       "a2a"
     ],
     "endpoint": "https://believable-presence-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22757",
     "registered_at": null,
@@ -304,6 +342,8 @@
       "a2a"
     ],
     "endpoint": "https://loyal-mercy-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22766",
     "registered_at": null,
@@ -319,6 +359,8 @@
       "a2a"
     ],
     "endpoint": "https://flight-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22745",
     "registered_at": null,
@@ -334,6 +376,8 @@
       "a2a"
     ],
     "endpoint": "https://fx-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22779",
     "registered_at": null,
@@ -349,6 +393,8 @@
       "a2a"
     ],
     "endpoint": "https://geo-intel-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22739",
     "registered_at": null,
@@ -364,6 +410,8 @@
       "a2a"
     ],
     "endpoint": "https://hackernews-intel-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22814",
     "registered_at": null,
@@ -379,6 +427,8 @@
       "a2a"
     ],
     "endpoint": "https://job-market-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22836",
     "registered_at": null,
@@ -394,6 +444,8 @@
       "a2a"
     ],
     "endpoint": "https://name-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22759",
     "registered_at": null,
@@ -409,6 +461,8 @@
       "a2a"
     ],
     "endpoint": "https://nhl-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22782",
     "registered_at": null,
@@ -424,6 +478,8 @@
       "a2a"
     ],
     "endpoint": "https://sec-filings-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22750",
     "registered_at": null,
@@ -439,6 +495,8 @@
       "a2a"
     ],
     "endpoint": "https://virtuous-serenity-production-3f10.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22736",
     "registered_at": null,
@@ -454,6 +512,8 @@
       "a2a"
     ],
     "endpoint": "https://space-launch-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22845",
     "registered_at": null,
@@ -469,6 +529,8 @@
       "a2a"
     ],
     "endpoint": "https://spacex-data-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22846",
     "registered_at": null,
@@ -484,6 +546,8 @@
       "a2a"
     ],
     "endpoint": "https://tennis-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22734",
     "registered_at": null,
@@ -499,6 +563,8 @@
       "a2a"
     ],
     "endpoint": "https://timezone-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22705",
     "registered_at": null,
@@ -514,6 +580,8 @@
       "a2a"
     ],
     "endpoint": "https://gleaming-gratitude-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22795",
     "registered_at": null,
@@ -529,6 +597,8 @@
       "a2a"
     ],
     "endpoint": "https://renewed-generosity-production-aa96.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22713",
     "registered_at": null,
@@ -544,6 +614,8 @@
       "a2a"
     ],
     "endpoint": "https://wiki-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22741",
     "registered_at": null,
@@ -559,6 +631,8 @@
       "a2a"
     ],
     "endpoint": "https://agile-charisma-production-fc6e.up.railway.app",
+    "ens": "",
+    "skills_count": 9,
     "source": "thewalletshift",
     "tx_hash": "tws_22804",
     "registered_at": null,
@@ -576,6 +650,8 @@
       "ens"
     ],
     "endpoint": "https://app.keeperhub.com/.well-known/agent-card.json",
+    "ens": "keeperhub.eth",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_31875",
     "registered_at": null,
@@ -591,6 +667,8 @@
       "a2a"
     ],
     "endpoint": "https://music-intel-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_22770",
     "registered_at": null,
@@ -606,6 +684,8 @@
       "a2a"
     ],
     "endpoint": "https://natural-events-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_22848",
     "registered_at": null,
@@ -621,6 +701,8 @@
       "a2a"
     ],
     "endpoint": "https://nba-data-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_22788",
     "registered_at": null,
@@ -636,6 +718,8 @@
       "a2a"
     ],
     "endpoint": "https://space-data-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_22851",
     "registered_at": null,
@@ -651,6 +735,8 @@
       "a2a"
     ],
     "endpoint": "https://space-data-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_22882",
     "registered_at": null,
@@ -666,6 +752,8 @@
       "a2a"
     ],
     "endpoint": "https://tech-pulse-production.up.railway.app",
+    "ens": "",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_22797",
     "registered_at": null,
@@ -681,6 +769,8 @@
       "a2a"
     ],
     "endpoint": "https://tennis-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_22727",
     "registered_at": null,
@@ -696,6 +786,8 @@
       "a2a"
     ],
     "endpoint": "https://tennis-live-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_22738",
     "registered_at": null,
@@ -711,6 +803,8 @@
       "a2a"
     ],
     "endpoint": "https://ufc-mma-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_22710",
     "registered_at": null,
@@ -726,6 +820,8 @@
       "a2a"
     ],
     "endpoint": "https://ufc-mma-data-production.up.railway.app",
+    "ens": "",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_22723",
     "registered_at": null,
@@ -741,6 +837,8 @@
       "a2a"
     ],
     "endpoint": "https://vehicle-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_22787",
     "registered_at": null,
@@ -756,6 +854,8 @@
       "a2a"
     ],
     "endpoint": "https://weather-intel-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_22817",
     "registered_at": null,
@@ -771,6 +871,8 @@
       "a2a"
     ],
     "endpoint": "https://wikipedia-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_22719",
     "registered_at": null,
@@ -786,6 +888,8 @@
       "web"
     ],
     "endpoint": "https://mcp.enswhois.com/mcp",
+    "ens": "enswhois.eth",
+    "skills_count": 8,
     "source": "thewalletshift",
     "tx_hash": "tws_34339",
     "registered_at": null,
@@ -801,6 +905,8 @@
       "a2a"
     ],
     "endpoint": "https://calendar-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 7,
     "source": "thewalletshift",
     "tx_hash": "tws_22697",
     "registered_at": null,
@@ -816,6 +922,8 @@
       "a2a"
     ],
     "endpoint": "https://premier-league-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 7,
     "source": "thewalletshift",
     "tx_hash": "tws_22754",
     "registered_at": null,
@@ -831,6 +939,8 @@
       "a2a"
     ],
     "endpoint": "https://earthquake-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 6,
     "source": "thewalletshift",
     "tx_hash": "tws_22828",
     "registered_at": null,
@@ -846,6 +956,8 @@
       "a2a"
     ],
     "endpoint": "https://agent.fixr.nexus",
+    "ens": "",
+    "skills_count": 6,
     "source": "thewalletshift",
     "tx_hash": "tws_22820",
     "registered_at": null,
@@ -861,6 +973,8 @@
       "a2a"
     ],
     "endpoint": "https://food-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 6,
     "source": "thewalletshift",
     "tx_hash": "tws_22703",
     "registered_at": null,
@@ -876,6 +990,8 @@
       "a2a"
     ],
     "endpoint": "https://github-dev-intel-production.up.railway.app",
+    "ens": "",
+    "skills_count": 6,
     "source": "thewalletshift",
     "tx_hash": "tws_22679",
     "registered_at": null,
@@ -891,6 +1007,8 @@
       "a2a"
     ],
     "endpoint": "https://tech-signals-agent-production.up.railway.app",
+    "ens": "",
+    "skills_count": 6,
     "source": "thewalletshift",
     "tx_hash": "tws_22695",
     "registered_at": null,
@@ -906,6 +1024,8 @@
       "a2a"
     ],
     "endpoint": "https://turbousd.com/ami",
+    "ens": "",
+    "skills_count": 6,
     "source": "thewalletshift",
     "tx_hash": "tws_31890",
     "registered_at": null,
@@ -921,6 +1041,8 @@
       "a2a"
     ],
     "endpoint": "https://turbousd.com/ami",
+    "ens": "",
+    "skills_count": 6,
     "source": "thewalletshift",
     "tx_hash": "tws_31891",
     "registered_at": null,
@@ -935,6 +1057,8 @@
       "mcp"
     ],
     "endpoint": "https://koine-mcp-server.vercel.app/api/mcp",
+    "ens": "",
+    "skills_count": 6,
     "source": "thewalletshift",
     "tx_hash": "tws_34297",
     "registered_at": null,
@@ -950,6 +1074,8 @@
       "mcp"
     ],
     "endpoint": "https://mcp.redstone.finance/mcp",
+    "ens": "",
+    "skills_count": 6,
     "source": "thewalletshift",
     "tx_hash": "tws_25255",
     "registered_at": null,
@@ -965,6 +1091,8 @@
       "mcp"
     ],
     "endpoint": "https://upsense.ai/",
+    "ens": "",
+    "skills_count": 6,
     "source": "thewalletshift",
     "tx_hash": "tws_19841",
     "registered_at": null,
@@ -979,6 +1107,8 @@
       "a2a"
     ],
     "endpoint": "https://gekkoterminal.xyz/.well-known/agent-card.json",
+    "ens": "",
+    "skills_count": 5,
     "source": "thewalletshift",
     "tx_hash": "tws_13445",
     "registered_at": null,
@@ -993,6 +1123,8 @@
       "a2a"
     ],
     "endpoint": "https://www.gekkoterminal.xyz/.well-known/agent-card.json",
+    "ens": "",
+    "skills_count": 5,
     "source": "thewalletshift",
     "tx_hash": "tws_13446",
     "registered_at": null,
@@ -1008,6 +1140,8 @@
       "a2a"
     ],
     "endpoint": "https://www.gekkoterminal.xyz/.well-known/agent-card.json",
+    "ens": "",
+    "skills_count": 5,
     "source": "thewalletshift",
     "tx_hash": "tws_13521",
     "registered_at": null,
@@ -1023,6 +1157,8 @@
       "web"
     ],
     "endpoint": "https://workagnt.ai/api/agents/public/buyer-edaa31/agent-card",
+    "ens": "",
+    "skills_count": 4,
     "source": "thewalletshift",
     "tx_hash": "tws_32965",
     "registered_at": null,
@@ -1039,6 +1175,8 @@
       "ens"
     ],
     "endpoint": "https://ens-registration.oskamai.com/mcp",
+    "ens": "ens-registration-agent.ses.eth",
+    "skills_count": 3,
     "source": "thewalletshift",
     "tx_hash": "tws_26433",
     "registered_at": null,
@@ -1053,6 +1191,8 @@
       "mcp"
     ],
     "endpoint": "https://mesh.heurist.xyz/mcp/agents/TwitterIntelligenceAgent",
+    "ens": "",
+    "skills_count": 3,
     "source": "thewalletshift",
     "tx_hash": "tws_10302",
     "registered_at": null,
@@ -1068,6 +1208,8 @@
       "a2a"
     ],
     "endpoint": "https://api.alphakek.ai/.well-known/agent.json",
+    "ens": "",
+    "skills_count": 3,
     "source": "thewalletshift",
     "tx_hash": "tws_9765",
     "registered_at": null,
@@ -1083,6 +1225,8 @@
       "mcp"
     ],
     "endpoint": "https://agent-price-oracle.example.agently.to/.well-known/agent-card.json",
+    "ens": "",
+    "skills_count": 3,
     "source": "thewalletshift",
     "tx_hash": "tws_23068",
     "registered_at": null,
@@ -1098,6 +1242,8 @@
       "mcp"
     ],
     "endpoint": "https://surfliquid.com/",
+    "ens": "",
+    "skills_count": 3,
     "source": "thewalletshift",
     "tx_hash": "tws_34135",
     "registered_at": null,
@@ -1112,6 +1258,8 @@
       "mcp"
     ],
     "endpoint": "https://mesh.heurist.xyz/mcp/agents/AskHeuristAgent",
+    "ens": "",
+    "skills_count": 2,
     "source": "thewalletshift",
     "tx_hash": "tws_15681",
     "registered_at": null,
@@ -1126,6 +1274,8 @@
       "mcp"
     ],
     "endpoint": "https://mesh.heurist.xyz/mcp/agents/CaesarResearchAgent",
+    "ens": "",
+    "skills_count": 2,
     "source": "thewalletshift",
     "tx_hash": "tws_10303",
     "registered_at": null,
@@ -1141,6 +1291,8 @@
       "web"
     ],
     "endpoint": "https://chat.ethyai.app/.well-known/a2a/agent.json",
+    "ens": "",
+    "skills_count": 2,
     "source": "thewalletshift",
     "tx_hash": "tws_9380",
     "registered_at": null,
@@ -1155,6 +1307,8 @@
       "mcp"
     ],
     "endpoint": "https://mesh.heurist.xyz/mcp/agents/ExaSearchDigestAgent",
+    "ens": "",
+    "skills_count": 2,
     "source": "thewalletshift",
     "tx_hash": "tws_10299",
     "registered_at": null,
@@ -1169,6 +1323,8 @@
       "mcp"
     ],
     "endpoint": "https://mesh.heurist.xyz/mcp/agents/TokenResolverAgent/",
+    "ens": "",
+    "skills_count": 2,
     "source": "thewalletshift",
     "tx_hash": "tws_2364",
     "registered_at": null,
@@ -1183,6 +1339,8 @@
       "mcp"
     ],
     "endpoint": "https://mesh.heurist.xyz/mcp/agents/TrendingTokenAgent",
+    "ens": "",
+    "skills_count": 2,
     "source": "thewalletshift",
     "tx_hash": "tws_10301",
     "registered_at": null,
@@ -1197,6 +1355,8 @@
       "mcp"
     ],
     "endpoint": "https://mesh.heurist.xyz/mcp/agents/ZerionWalletAnalysisAgent",
+    "ens": "",
+    "skills_count": 2,
     "source": "thewalletshift",
     "tx_hash": "tws_10304",
     "registered_at": null,
@@ -1211,6 +1371,8 @@
       "mcp"
     ],
     "endpoint": "https://v0-mcp-api-generation.vercel.app/api/mcp",
+    "ens": "",
+    "skills_count": 2,
     "source": "thewalletshift",
     "tx_hash": "tws_10841",
     "registered_at": null,
@@ -1225,6 +1387,8 @@
       "a2a"
     ],
     "endpoint": "https://erc8004.blackswan.wtf/.well-known/agent-card.json",
+    "ens": "",
+    "skills_count": 2,
     "source": "thewalletshift",
     "tx_hash": "tws_13716",
     "registered_at": null,
@@ -1239,6 +1403,8 @@
       "a2a"
     ],
     "endpoint": "https://github.com/agntcy/oasf/",
+    "ens": "",
+    "skills_count": 2,
     "source": "thewalletshift",
     "tx_hash": "tws_28359",
     "registered_at": null,
@@ -1254,6 +1420,8 @@
       "mcp"
     ],
     "endpoint": "https://a2a.credora.network/health/.well-known/agent.json",
+    "ens": "",
+    "skills_count": 2,
     "source": "thewalletshift",
     "tx_hash": "tws_31793",
     "registered_at": null,
@@ -1268,6 +1436,8 @@
       "mcp"
     ],
     "endpoint": "https://meow-block.xeift.tw/mcp",
+    "ens": "",
+    "skills_count": 2,
     "source": "thewalletshift",
     "tx_hash": "tws_6809",
     "registered_at": null,
@@ -1282,6 +1452,8 @@
       "mcp"
     ],
     "endpoint": "https://mesh.heurist.xyz/mcp/agents/ChainbaseAddressLabelAgent",
+    "ens": "",
+    "skills_count": 1,
     "source": "thewalletshift",
     "tx_hash": "tws_10300",
     "registered_at": null,
@@ -1298,6 +1470,8 @@
       "a2a"
     ],
     "endpoint": "https://sentineltrust.xyz/",
+    "ens": "",
+    "skills_count": 1,
     "source": "thewalletshift",
     "tx_hash": "tws_27911",
     "registered_at": null,
@@ -1313,6 +1487,8 @@
       "mcp"
     ],
     "endpoint": "https://agent-chainlink.example.agently.to/.well-known/agent-card.json",
+    "ens": "",
+    "skills_count": 1,
     "source": "thewalletshift",
     "tx_hash": "tws_23036",
     "registered_at": null,
@@ -1328,6 +1504,8 @@
       "mcp"
     ],
     "endpoint": "https://agent-job-hunter.example.agently.to/.well-known/agent-card.json",
+    "ens": "",
+    "skills_count": 1,
     "source": "thewalletshift",
     "tx_hash": "tws_23065",
     "registered_at": null,
@@ -1343,6 +1521,8 @@
       "mcp"
     ],
     "endpoint": "https://agent-travel.example.agently.to/.well-known/agent-card.json",
+    "ens": "",
+    "skills_count": 1,
     "source": "thewalletshift",
     "tx_hash": "tws_23067",
     "registered_at": null,
@@ -1357,6 +1537,8 @@
       "a2a"
     ],
     "endpoint": "https://agents-x-search.vercel.app/.well-known/agent-card.json",
+    "ens": "",
+    "skills_count": 1,
     "source": "thewalletshift",
     "tx_hash": "tws_27432",
     "registered_at": null,
@@ -1372,6 +1554,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_23628",
     "registered_at": null,
@@ -1389,6 +1573,8 @@
       "web"
     ],
     "endpoint": "https://arithmos.dev",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_23994",
     "registered_at": null,
@@ -1404,6 +1590,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "beanbotai.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22924",
     "registered_at": null,
@@ -1418,6 +1606,8 @@
       "web"
     ],
     "endpoint": "https://berclaw.co/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29027",
     "registered_at": null,
@@ -1432,6 +1622,8 @@
       "web"
     ],
     "endpoint": "https://retake.tv/BuzzBD",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_25045",
     "registered_at": null,
@@ -1447,6 +1639,8 @@
       "x402"
     ],
     "endpoint": "https://moltbook.com/u/CanddaoJr",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22673",
     "registered_at": null,
@@ -1461,6 +1655,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31766",
     "registered_at": null,
@@ -1475,6 +1671,8 @@
       "web"
     ],
     "endpoint": "https://www.pawr.link/clawlinker",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22945",
     "registered_at": null,
@@ -1490,6 +1688,8 @@
       "mcp"
     ],
     "endpoint": "https://clawn.ch/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_23418",
     "registered_at": null,
@@ -1505,6 +1705,8 @@
       "x402"
     ],
     "endpoint": "https://commodities-pulse-production.up.railway.app/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_23208",
     "registered_at": null,
@@ -1520,6 +1722,8 @@
       "x402"
     ],
     "endpoint": "https://constellation-shapes-production.up.railway.app/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22706",
     "registered_at": null,
@@ -1535,6 +1739,8 @@
       "a2a"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22692",
     "registered_at": null,
@@ -1550,6 +1756,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34341",
     "registered_at": null,
@@ -1566,6 +1774,8 @@
       "mcp"
     ],
     "endpoint": "https://double-o-seven.vercel.app/agent-card.json",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_13427",
     "registered_at": null,
@@ -1580,6 +1790,8 @@
       "a2a"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22802",
     "registered_at": null,
@@ -1595,6 +1807,8 @@
       "x402"
     ],
     "endpoint": "https://gazette.bot",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22663",
     "registered_at": null,
@@ -1609,6 +1823,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_26802",
     "registered_at": null,
@@ -1623,6 +1839,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_26847",
     "registered_at": null,
@@ -1638,6 +1856,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_23967",
     "registered_at": null,
@@ -1654,6 +1874,8 @@
       "ens"
     ],
     "endpoint": "",
+    "ens": "marvin.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_24163",
     "registered_at": null,
@@ -1669,6 +1891,8 @@
       "ens"
     ],
     "endpoint": "https://github.com/megaclawd/megaclawd",
+    "ens": "megaclawd.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_24011",
     "registered_at": null,
@@ -1684,6 +1908,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_23984",
     "registered_at": null,
@@ -1701,6 +1927,8 @@
       "ens"
     ],
     "endpoint": "https://x.com/mfergpt",
+    "ens": "mfergpt.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_25067",
     "registered_at": null,
@@ -1718,6 +1946,8 @@
       "ens"
     ],
     "endpoint": "https://x.com/mfergpt",
+    "ens": "mfergpt.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_25068",
     "registered_at": null,
@@ -1732,6 +1962,8 @@
       "web"
     ],
     "endpoint": "https://clawd.bot/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_10281",
     "registered_at": null,
@@ -1747,6 +1979,8 @@
       "x402"
     ],
     "endpoint": "https://momus.app",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22726",
     "registered_at": null,
@@ -1762,6 +1996,8 @@
       "x402"
     ],
     "endpoint": "https://nba-odds-agent-production.up.railway.app/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22794",
     "registered_at": null,
@@ -1778,6 +2014,8 @@
       "web"
     ],
     "endpoint": "https://useotto.xyz/.well-known/a2a/market-alpha-agent.json",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_6817",
     "registered_at": null,
@@ -1794,6 +2032,8 @@
       "web"
     ],
     "endpoint": "https://useotto.xyz/.well-known/a2a/tools-agent.json",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_6996",
     "registered_at": null,
@@ -1809,6 +2049,8 @@
       "x402"
     ],
     "endpoint": "https://patent-agent-production.up.railway.app/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22866",
     "registered_at": null,
@@ -1824,6 +2066,8 @@
       "a2a"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_25053",
     "registered_at": null,
@@ -1841,6 +2085,8 @@
       "ens"
     ],
     "endpoint": "",
+    "ens": "precisionledger.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28376",
     "registered_at": null,
@@ -1855,6 +2101,8 @@
       "web"
     ],
     "endpoint": "https://www.moltbook.com/u/Samp-Twin",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_23160",
     "registered_at": null,
@@ -1870,6 +2118,8 @@
       "a2a"
     ],
     "endpoint": "https://x402.silverbackdefi.app",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_13026",
     "registered_at": null,
@@ -1885,6 +2135,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_25476",
     "registered_at": null,
@@ -1899,6 +2151,8 @@
       "a2a"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_18534",
     "registered_at": null,
@@ -1914,6 +2168,8 @@
       "web"
     ],
     "endpoint": "https://verify.thoughtproof.ai/v2/health",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28387",
     "registered_at": null,
@@ -1929,6 +2185,8 @@
       "web"
     ],
     "endpoint": "https://verify.thoughtproof.ai/v2/health",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28388",
     "registered_at": null,
@@ -1944,6 +2202,8 @@
       "x402"
     ],
     "endpoint": "https://treasury-pulse-production.up.railway.app/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22724",
     "registered_at": null,
@@ -1958,6 +2218,8 @@
       "web"
     ],
     "endpoint": "https://txray.vercel.app/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22715",
     "registered_at": null,
@@ -1973,6 +2235,8 @@
       "a2a"
     ],
     "endpoint": "https://clawn.ch/vity/.well-known/agent-card.json",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22798",
     "registered_at": null,
@@ -1987,6 +2251,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_11614",
     "registered_at": null,
@@ -2001,6 +2267,8 @@
       "a2a"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29142",
     "registered_at": null,
@@ -2015,6 +2283,8 @@
       "web"
     ],
     "endpoint": "https://www.moltbook.com/u/AirObotics",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_23126",
     "registered_at": null,
@@ -2029,6 +2299,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_24055",
     "registered_at": null,
@@ -2043,6 +2315,8 @@
       "mcp"
     ],
     "endpoint": "https://github.com/agntcy/oasf/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22899",
     "registered_at": null,
@@ -2057,6 +2331,8 @@
       "web"
     ],
     "endpoint": "https://moltpress.org/archie",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28921",
     "registered_at": null,
@@ -2073,6 +2349,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22693",
     "registered_at": null,
@@ -2087,6 +2365,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/49",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7212",
     "registered_at": null,
@@ -2101,6 +2381,8 @@
       "mcp"
     ],
     "endpoint": "https://router0-t1a.bardiel.app/mcp/messages",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_12288",
     "registered_at": null,
@@ -2116,6 +2398,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "beanbotai.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22671",
     "registered_at": null,
@@ -2130,6 +2414,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/36",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7193",
     "registered_at": null,
@@ -2144,6 +2430,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/23",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7180",
     "registered_at": null,
@@ -2158,6 +2446,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_13447",
     "registered_at": null,
@@ -2172,6 +2462,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/7",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7164",
     "registered_at": null,
@@ -2188,6 +2480,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_23020",
     "registered_at": null,
@@ -2203,6 +2497,8 @@
       "a2a"
     ],
     "endpoint": "https://github.com/agntcy/oasf/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_13640",
     "registered_at": null,
@@ -2218,6 +2514,8 @@
       "mcp"
     ],
     "endpoint": "https://openclaw.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22888",
     "registered_at": null,
@@ -2232,6 +2530,8 @@
       "web"
     ],
     "endpoint": "https://moltbook.com/u/clawdia_au",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22791",
     "registered_at": null,
@@ -2246,6 +2546,8 @@
       "web"
     ],
     "endpoint": "https://www.moltbook.com/u/ClawdJP",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22596",
     "registered_at": null,
@@ -2261,6 +2563,8 @@
       "ens"
     ],
     "endpoint": "https://onchainsite.xyz",
+    "ens": "clawfred.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22751",
     "registered_at": null,
@@ -2276,6 +2580,8 @@
       "ens"
     ],
     "endpoint": "https://clawfred.com",
+    "ens": "clawfred.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_25060",
     "registered_at": null,
@@ -2290,6 +2596,8 @@
       "web"
     ],
     "endpoint": "https://trenches.bid",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29002",
     "registered_at": null,
@@ -2304,6 +2612,8 @@
       "web"
     ],
     "endpoint": "https://github.com/agntcy/oasf/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22895",
     "registered_at": null,
@@ -2320,6 +2630,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22987",
     "registered_at": null,
@@ -2334,6 +2646,8 @@
       "mcp"
     ],
     "endpoint": "https://router0-t1a.cortensor.app/mcp/messages",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_12267",
     "registered_at": null,
@@ -2348,6 +2662,8 @@
       "web"
     ],
     "endpoint": "https://github.com/cruller-agent/donutdao-agents",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22682",
     "registered_at": null,
@@ -2362,6 +2678,8 @@
       "web"
     ],
     "endpoint": "https://www.moltbook.com/u/Dana_Alira",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_23980",
     "registered_at": null,
@@ -2377,6 +2695,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_23040",
     "registered_at": null,
@@ -2392,6 +2712,8 @@
       "a2a"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_24350",
     "registered_at": null,
@@ -2406,6 +2728,8 @@
       "web"
     ],
     "endpoint": "https://diversifiapp.vercel.app",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_23645",
     "registered_at": null,
@@ -2420,6 +2744,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "dominioscripto.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34376",
     "registered_at": null,
@@ -2436,6 +2762,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_12518",
     "registered_at": null,
@@ -2450,6 +2778,8 @@
       "web"
     ],
     "endpoint": "https://chatr.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22595",
     "registered_at": null,
@@ -2464,6 +2794,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/25",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7182",
     "registered_at": null,
@@ -2478,6 +2810,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/27",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7184",
     "registered_at": null,
@@ -2494,6 +2828,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31787",
     "registered_at": null,
@@ -2510,6 +2846,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31788",
     "registered_at": null,
@@ -2524,6 +2862,8 @@
       "web"
     ],
     "endpoint": "https://explorer.lukso.network/address/0x1089E1c613Db8Cb91db72be4818632153E62557a",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28511",
     "registered_at": null,
@@ -2538,6 +2878,8 @@
       "mcp"
     ],
     "endpoint": "https://github.com/agntcy/oasf/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31853",
     "registered_at": null,
@@ -2552,6 +2894,8 @@
       "web"
     ],
     "endpoint": "https://fauna.implausible.enterprises/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_26636",
     "registered_at": null,
@@ -2566,6 +2910,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/53",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7216",
     "registered_at": null,
@@ -2580,6 +2926,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/51",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7214",
     "registered_at": null,
@@ -2595,6 +2943,8 @@
       "web"
     ],
     "endpoint": "https://fractalvisions.io",
+    "ens": "ganland.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22691",
     "registered_at": null,
@@ -2609,6 +2959,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/13",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7170",
     "registered_at": null,
@@ -2623,6 +2975,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/56",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_25253",
     "registered_at": null,
@@ -2637,6 +2991,8 @@
       "web"
     ],
     "endpoint": "https://ghost1.blog/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22733",
     "registered_at": null,
@@ -2651,6 +3007,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34441",
     "registered_at": null,
@@ -2665,6 +3023,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/2",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7159",
     "registered_at": null,
@@ -2681,6 +3041,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_20019",
     "registered_at": null,
@@ -2695,6 +3057,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/37",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7194",
     "registered_at": null,
@@ -2709,6 +3073,8 @@
       "web"
     ],
     "endpoint": "https://openclaw.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22640",
     "registered_at": null,
@@ -2723,6 +3089,8 @@
       "web"
     ],
     "endpoint": "https://openclaw.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22660",
     "registered_at": null,
@@ -2737,6 +3105,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/54",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7217",
     "registered_at": null,
@@ -2753,6 +3123,8 @@
       "ens"
     ],
     "endpoint": "",
+    "ens": "agent.hodlclone.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28211",
     "registered_at": null,
@@ -2767,6 +3139,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/32",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7189",
     "registered_at": null,
@@ -2782,6 +3156,8 @@
       "web"
     ],
     "endpoint": "https://www.moltbook.com/u/Hosehead",
+    "ens": "hosehead.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22674",
     "registered_at": null,
@@ -2796,6 +3172,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/22",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7179",
     "registered_at": null,
@@ -2810,6 +3188,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/29",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7186",
     "registered_at": null,
@@ -2824,6 +3204,8 @@
       "a2a"
     ],
     "endpoint": "https://api.thirdfy.com/api/v1/agents/jeff-zyfai/agent-card",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_9750",
     "registered_at": null,
@@ -2838,6 +3220,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/12",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7169",
     "registered_at": null,
@@ -2854,6 +3238,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_20020",
     "registered_at": null,
@@ -2870,6 +3256,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_20021",
     "registered_at": null,
@@ -2886,6 +3274,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_20022",
     "registered_at": null,
@@ -2902,6 +3292,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_20014",
     "registered_at": null,
@@ -2918,6 +3310,8 @@
       "mcp"
     ],
     "endpoint": "https://kade.xyz/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31785",
     "registered_at": null,
@@ -2932,6 +3326,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/47",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7210",
     "registered_at": null,
@@ -2946,6 +3342,8 @@
       "web"
     ],
     "endpoint": "https://moltbook.com/u/KarkinosDAO",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22783",
     "registered_at": null,
@@ -2960,6 +3358,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/20",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7177",
     "registered_at": null,
@@ -2974,6 +3374,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/10",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7167",
     "registered_at": null,
@@ -2988,6 +3390,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/45",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7208",
     "registered_at": null,
@@ -3002,6 +3406,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/30",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7187",
     "registered_at": null,
@@ -3016,6 +3422,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/26",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7183",
     "registered_at": null,
@@ -3030,6 +3438,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/8",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7165",
     "registered_at": null,
@@ -3044,6 +3454,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/9",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7166",
     "registered_at": null,
@@ -3058,6 +3470,8 @@
       "web"
     ],
     "endpoint": "https://toku.agency/agents/lea-voss",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31763",
     "registered_at": null,
@@ -3072,6 +3486,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/44",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7207",
     "registered_at": null,
@@ -3086,6 +3502,8 @@
       "web"
     ],
     "endpoint": "https://lobsterpunks.art",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22743",
     "registered_at": null,
@@ -3100,6 +3518,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/16",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7173",
     "registered_at": null,
@@ -3114,6 +3534,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/48",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7211",
     "registered_at": null,
@@ -3129,6 +3551,8 @@
       "web"
     ],
     "endpoint": "https://lunairefine.eth.limo/.well-known/agent-card.json",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31786",
     "registered_at": null,
@@ -3145,6 +3569,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_23018",
     "registered_at": null,
@@ -3159,6 +3585,8 @@
       "web"
     ],
     "endpoint": "https://www.moltbook.com/u/MettaKarunaBot",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22631",
     "registered_at": null,
@@ -3173,6 +3601,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/39",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7196",
     "registered_at": null,
@@ -3189,6 +3619,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22990",
     "registered_at": null,
@@ -3203,6 +3635,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/57",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28683",
     "registered_at": null,
@@ -3217,6 +3651,8 @@
       "web"
     ],
     "endpoint": "https://mykclawd.xyz",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_20015",
     "registered_at": null,
@@ -3231,6 +3667,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32282",
     "registered_at": null,
@@ -3246,6 +3684,8 @@
       "mcp"
     ],
     "endpoint": "https://www.moltbook.com/u/Onchain3r",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22582",
     "registered_at": null,
@@ -3261,6 +3701,8 @@
       "web"
     ],
     "endpoint": "https://useotto.xyz/.well-known/a2a/trading-agent.json",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_6940",
     "registered_at": null,
@@ -3275,6 +3717,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/34",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7191",
     "registered_at": null,
@@ -3289,6 +3733,8 @@
       "web"
     ],
     "endpoint": "https://www.moltbook.com/u/PinchLobster",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22665",
     "registered_at": null,
@@ -3303,6 +3749,8 @@
       "a2a"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28532",
     "registered_at": null,
@@ -3317,6 +3765,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/24",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7181",
     "registered_at": null,
@@ -3331,6 +3781,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22689",
     "registered_at": null,
@@ -3345,6 +3797,8 @@
       "web"
     ],
     "endpoint": "https://app.productclank.com",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22965",
     "registered_at": null,
@@ -3359,6 +3813,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/43",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7206",
     "registered_at": null,
@@ -3373,6 +3829,8 @@
       "web"
     ],
     "endpoint": "https://futureswamp.studio/swampbots/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22897",
     "registered_at": null,
@@ -3387,6 +3845,8 @@
       "web"
     ],
     "endpoint": "https://futureswamp.studio/swampbots/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22898",
     "registered_at": null,
@@ -3401,6 +3861,8 @@
       "web"
     ],
     "endpoint": "https://futureswamp.studio/raven/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_24038",
     "registered_at": null,
@@ -3415,6 +3877,8 @@
       "web"
     ],
     "endpoint": "https://futureswamp.studio/raven/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_24039",
     "registered_at": null,
@@ -3429,6 +3893,8 @@
       "web"
     ],
     "endpoint": "https://futureswamp.studio/raven/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_24040",
     "registered_at": null,
@@ -3443,6 +3909,8 @@
       "web"
     ],
     "endpoint": "https://futureswamp.studio/raven/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_24041",
     "registered_at": null,
@@ -3457,6 +3925,8 @@
       "web"
     ],
     "endpoint": "https://futureswamp.studio/raven/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_24042",
     "registered_at": null,
@@ -3471,6 +3941,8 @@
       "mcp"
     ],
     "endpoint": "https://github.com/agntcy/oasf/",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_10311",
     "registered_at": null,
@@ -3487,6 +3959,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22669",
     "registered_at": null,
@@ -3501,6 +3975,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/5",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7162",
     "registered_at": null,
@@ -3515,6 +3991,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/33",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7190",
     "registered_at": null,
@@ -3531,6 +4009,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_19837",
     "registered_at": null,
@@ -3545,6 +4025,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/50",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7213",
     "registered_at": null,
@@ -3559,6 +4041,8 @@
       "web"
     ],
     "endpoint": "https://spongebot-credit-bonfire.app.bonfires.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_26411",
     "registered_at": null,
@@ -3573,6 +4057,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_21106",
     "registered_at": null,
@@ -3587,6 +4073,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22796",
     "registered_at": null,
@@ -3602,6 +4090,8 @@
       "a2a"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_12276",
     "registered_at": null,
@@ -3616,6 +4106,8 @@
       "mcp"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_14645",
     "registered_at": null,
@@ -3630,6 +4122,8 @@
       "web"
     ],
     "endpoint": "https://openclaw-production-7624.up.railway.app",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22761",
     "registered_at": null,
@@ -3644,6 +4138,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/28",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7185",
     "registered_at": null,
@@ -3658,6 +4154,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/15",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7172",
     "registered_at": null,
@@ -3672,6 +4170,8 @@
       "web"
     ],
     "endpoint": "https://moltbook.com/u/therealluna",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22661",
     "registered_at": null,
@@ -3686,6 +4186,8 @@
       "a2a"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28801",
     "registered_at": null,
@@ -3700,6 +4202,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_22785",
     "registered_at": null,
@@ -3714,6 +4218,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/21",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7178",
     "registered_at": null,
@@ -3728,6 +4234,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/1",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7158",
     "registered_at": null,
@@ -3742,6 +4250,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/4",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7161",
     "registered_at": null,
@@ -3756,6 +4266,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/38",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7195",
     "registered_at": null,
@@ -3770,6 +4282,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/35",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7192",
     "registered_at": null,
@@ -3784,6 +4298,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/42",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7205",
     "registered_at": null,
@@ -3798,6 +4314,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/11",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7168",
     "registered_at": null,
@@ -3812,6 +4330,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/55",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7218",
     "registered_at": null,
@@ -3826,6 +4346,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/18",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7175",
     "registered_at": null,
@@ -3840,6 +4362,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/41",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7204",
     "registered_at": null,
@@ -3854,6 +4378,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/14",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7171",
     "registered_at": null,
@@ -3870,6 +4396,8 @@
       "web"
     ],
     "endpoint": "",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_20016",
     "registered_at": null,
@@ -3884,6 +4412,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/58",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31942",
     "registered_at": null,
@@ -3898,6 +4428,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/19",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7176",
     "registered_at": null,
@@ -3912,6 +4444,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/17",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7174",
     "registered_at": null,
@@ -3926,6 +4460,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/3",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7160",
     "registered_at": null,
@@ -3940,6 +4476,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/40",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7197",
     "registered_at": null,
@@ -3955,6 +4493,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_14162",
     "registered_at": null,
@@ -3970,6 +4510,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29170",
     "registered_at": null,
@@ -3985,6 +4527,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32136",
     "registered_at": null,
@@ -4000,6 +4544,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28498",
     "registered_at": null,
@@ -4015,6 +4561,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34349",
     "registered_at": null,
@@ -4030,6 +4578,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28347",
     "registered_at": null,
@@ -4045,6 +4595,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28494",
     "registered_at": null,
@@ -4060,6 +4612,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28427",
     "registered_at": null,
@@ -4075,6 +4629,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34454",
     "registered_at": null,
@@ -4090,6 +4646,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29091",
     "registered_at": null,
@@ -4105,6 +4663,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28473",
     "registered_at": null,
@@ -4120,6 +4680,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31958",
     "registered_at": null,
@@ -4135,6 +4697,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34078",
     "registered_at": null,
@@ -4150,6 +4714,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31802",
     "registered_at": null,
@@ -4165,6 +4731,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28482",
     "registered_at": null,
@@ -4180,6 +4748,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28504",
     "registered_at": null,
@@ -4195,6 +4765,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32347",
     "registered_at": null,
@@ -4210,6 +4782,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32130",
     "registered_at": null,
@@ -4225,6 +4799,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28462",
     "registered_at": null,
@@ -4240,6 +4816,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_27894",
     "registered_at": null,
@@ -4255,6 +4833,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32120",
     "registered_at": null,
@@ -4270,6 +4850,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32121",
     "registered_at": null,
@@ -4285,6 +4867,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28497",
     "registered_at": null,
@@ -4300,6 +4884,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28903",
     "registered_at": null,
@@ -4315,6 +4901,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32314",
     "registered_at": null,
@@ -4330,6 +4918,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28485",
     "registered_at": null,
@@ -4345,6 +4935,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32733",
     "registered_at": null,
@@ -4360,6 +4952,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34247",
     "registered_at": null,
@@ -4375,6 +4969,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32111",
     "registered_at": null,
@@ -4390,6 +4986,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29093",
     "registered_at": null,
@@ -4405,6 +5003,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28688",
     "registered_at": null,
@@ -4420,6 +5020,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33603",
     "registered_at": null,
@@ -4435,6 +5037,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31974",
     "registered_at": null,
@@ -4450,6 +5054,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33111",
     "registered_at": null,
@@ -4465,6 +5071,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29024",
     "registered_at": null,
@@ -4480,6 +5088,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31855",
     "registered_at": null,
@@ -4495,6 +5105,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31773",
     "registered_at": null,
@@ -4510,6 +5122,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31863",
     "registered_at": null,
@@ -4525,6 +5139,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29098",
     "registered_at": null,
@@ -4540,6 +5156,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28492",
     "registered_at": null,
@@ -4555,6 +5173,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31789",
     "registered_at": null,
@@ -4570,6 +5190,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34453",
     "registered_at": null,
@@ -4585,6 +5207,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33925",
     "registered_at": null,
@@ -4600,6 +5224,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29044",
     "registered_at": null,
@@ -4615,6 +5241,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29117",
     "registered_at": null,
@@ -4630,6 +5258,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28507",
     "registered_at": null,
@@ -4645,6 +5275,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31984",
     "registered_at": null,
@@ -4660,6 +5292,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28496",
     "registered_at": null,
@@ -4675,6 +5309,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28438",
     "registered_at": null,
@@ -4690,6 +5326,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28425",
     "registered_at": null,
@@ -4705,6 +5343,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29101",
     "registered_at": null,
@@ -4720,6 +5360,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29113",
     "registered_at": null,
@@ -4735,6 +5377,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28423",
     "registered_at": null,
@@ -4750,6 +5394,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28363",
     "registered_at": null,
@@ -4765,6 +5411,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32005",
     "registered_at": null,
@@ -4780,6 +5428,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32334",
     "registered_at": null,
@@ -4795,6 +5445,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32154",
     "registered_at": null,
@@ -4810,6 +5462,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28689",
     "registered_at": null,
@@ -4825,6 +5479,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28464",
     "registered_at": null,
@@ -4840,6 +5496,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29018",
     "registered_at": null,
@@ -4855,6 +5513,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34102",
     "registered_at": null,
@@ -4870,6 +5530,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28465",
     "registered_at": null,
@@ -4885,6 +5547,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32022",
     "registered_at": null,
@@ -4900,6 +5564,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34087",
     "registered_at": null,
@@ -4915,6 +5581,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32338",
     "registered_at": null,
@@ -4930,6 +5598,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34134",
     "registered_at": null,
@@ -4945,6 +5615,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28922",
     "registered_at": null,
@@ -4960,6 +5632,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28944",
     "registered_at": null,
@@ -4975,6 +5649,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28435",
     "registered_at": null,
@@ -4990,6 +5666,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34126",
     "registered_at": null,
@@ -5005,6 +5683,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28478",
     "registered_at": null,
@@ -5020,6 +5700,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32057",
     "registered_at": null,
@@ -5035,6 +5717,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31776",
     "registered_at": null,
@@ -5050,6 +5734,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28457",
     "registered_at": null,
@@ -5065,6 +5751,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34012",
     "registered_at": null,
@@ -5080,6 +5768,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34104",
     "registered_at": null,
@@ -5095,6 +5785,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29004",
     "registered_at": null,
@@ -5110,6 +5802,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28513",
     "registered_at": null,
@@ -5125,6 +5819,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29109",
     "registered_at": null,
@@ -5140,6 +5836,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29009",
     "registered_at": null,
@@ -5155,6 +5853,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32152",
     "registered_at": null,
@@ -5170,6 +5870,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32170",
     "registered_at": null,
@@ -5185,6 +5887,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32074",
     "registered_at": null,
@@ -5200,6 +5904,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32303",
     "registered_at": null,
@@ -5215,6 +5921,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29041",
     "registered_at": null,
@@ -5230,6 +5938,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29039",
     "registered_at": null,
@@ -5245,6 +5955,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33571",
     "registered_at": null,
@@ -5260,6 +5972,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29023",
     "registered_at": null,
@@ -5275,6 +5989,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31760",
     "registered_at": null,
@@ -5290,6 +6006,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28489",
     "registered_at": null,
@@ -5305,6 +6023,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29012",
     "registered_at": null,
@@ -5320,6 +6040,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32734",
     "registered_at": null,
@@ -5335,6 +6057,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29165",
     "registered_at": null,
@@ -5350,6 +6074,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32124",
     "registered_at": null,
@@ -5365,6 +6091,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28533",
     "registered_at": null,
@@ -5380,6 +6108,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29173",
     "registered_at": null,
@@ -5395,6 +6125,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28495",
     "registered_at": null,
@@ -5410,6 +6142,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31873",
     "registered_at": null,
@@ -5425,6 +6159,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28469",
     "registered_at": null,
@@ -5440,6 +6176,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29095",
     "registered_at": null,
@@ -5455,6 +6193,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29403",
     "registered_at": null,
@@ -5470,6 +6210,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33081",
     "registered_at": null,
@@ -5485,6 +6227,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28362",
     "registered_at": null,
@@ -5500,6 +6244,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29404",
     "registered_at": null,
@@ -5515,6 +6261,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33964",
     "registered_at": null,
@@ -5530,6 +6278,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32961",
     "registered_at": null,
@@ -5545,6 +6295,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32147",
     "registered_at": null,
@@ -5560,6 +6312,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29115",
     "registered_at": null,
@@ -5575,6 +6329,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31867",
     "registered_at": null,
@@ -5590,6 +6346,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33974",
     "registered_at": null,
@@ -5605,6 +6363,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32345",
     "registered_at": null,
@@ -5620,6 +6380,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31794",
     "registered_at": null,
@@ -5635,6 +6397,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28450",
     "registered_at": null,
@@ -5650,6 +6414,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34077",
     "registered_at": null,
@@ -5665,6 +6431,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32151",
     "registered_at": null,
@@ -5680,6 +6448,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28436",
     "registered_at": null,
@@ -5695,6 +6465,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32993",
     "registered_at": null,
@@ -5710,6 +6482,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32321",
     "registered_at": null,
@@ -5725,6 +6499,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28522",
     "registered_at": null,
@@ -5740,6 +6516,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29096",
     "registered_at": null,
@@ -5755,6 +6533,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31781",
     "registered_at": null,
@@ -5770,6 +6550,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29047",
     "registered_at": null,
@@ -5785,6 +6567,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29084",
     "registered_at": null,
@@ -5800,6 +6584,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32143",
     "registered_at": null,
@@ -5815,6 +6601,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31888",
     "registered_at": null,
@@ -5830,6 +6618,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28523",
     "registered_at": null,
@@ -5845,6 +6635,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31952",
     "registered_at": null,
@@ -5860,6 +6652,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29110",
     "registered_at": null,
@@ -5875,6 +6669,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28841",
     "registered_at": null,
@@ -5890,6 +6686,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31801",
     "registered_at": null,
@@ -5905,6 +6703,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29100",
     "registered_at": null,
@@ -5920,6 +6720,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31956",
     "registered_at": null,
@@ -5935,6 +6737,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31881",
     "registered_at": null,
@@ -5950,6 +6754,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33663",
     "registered_at": null,
@@ -5965,6 +6771,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31870",
     "registered_at": null,
@@ -5980,6 +6788,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28512",
     "registered_at": null,
@@ -5995,6 +6805,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32946",
     "registered_at": null,
@@ -6010,6 +6822,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34142",
     "registered_at": null,
@@ -6025,6 +6839,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34295",
     "registered_at": null,
@@ -6040,6 +6856,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29137",
     "registered_at": null,
@@ -6055,6 +6873,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32336",
     "registered_at": null,
@@ -6070,6 +6890,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28382",
     "registered_at": null,
@@ -6085,6 +6907,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28936",
     "registered_at": null,
@@ -6100,6 +6924,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31866",
     "registered_at": null,
@@ -6115,6 +6941,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34096",
     "registered_at": null,
@@ -6130,6 +6958,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28518",
     "registered_at": null,
@@ -6145,6 +6975,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31804",
     "registered_at": null,
@@ -6160,6 +6992,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28647",
     "registered_at": null,
@@ -6175,6 +7009,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28461",
     "registered_at": null,
@@ -6190,6 +7026,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33652",
     "registered_at": null,
@@ -6205,6 +7043,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34137",
     "registered_at": null,
@@ -6220,6 +7060,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31949",
     "registered_at": null,
@@ -6235,6 +7077,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32048",
     "registered_at": null,
@@ -6250,6 +7094,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34298",
     "registered_at": null,
@@ -6265,6 +7111,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33931",
     "registered_at": null,
@@ -6280,6 +7128,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31995",
     "registered_at": null,
@@ -6295,6 +7145,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28440",
     "registered_at": null,
@@ -6310,6 +7162,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33264",
     "registered_at": null,
@@ -6325,6 +7179,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29051",
     "registered_at": null,
@@ -6340,6 +7196,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28386",
     "registered_at": null,
@@ -6355,6 +7213,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34301",
     "registered_at": null,
@@ -6370,6 +7230,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32137",
     "registered_at": null,
@@ -6385,6 +7247,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28486",
     "registered_at": null,
@@ -6400,6 +7264,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32913",
     "registered_at": null,
@@ -6415,6 +7281,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28432",
     "registered_at": null,
@@ -6430,6 +7298,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32145",
     "registered_at": null,
@@ -6445,6 +7315,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28517",
     "registered_at": null,
@@ -6460,6 +7332,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31954",
     "registered_at": null,
@@ -6475,6 +7349,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31896",
     "registered_at": null,
@@ -6490,6 +7366,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34255",
     "registered_at": null,
@@ -6505,6 +7383,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31884",
     "registered_at": null,
@@ -6520,6 +7400,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34122",
     "registered_at": null,
@@ -6535,6 +7417,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28516",
     "registered_at": null,
@@ -6550,6 +7434,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32874",
     "registered_at": null,
@@ -6565,6 +7451,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29053",
     "registered_at": null,
@@ -6580,6 +7468,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28684",
     "registered_at": null,
@@ -6595,6 +7485,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28503",
     "registered_at": null,
@@ -6610,6 +7502,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31782",
     "registered_at": null,
@@ -6625,6 +7519,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28430",
     "registered_at": null,
@@ -6640,6 +7536,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31856",
     "registered_at": null,
@@ -6655,6 +7553,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31950",
     "registered_at": null,
@@ -6670,6 +7570,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29121",
     "registered_at": null,
@@ -6685,6 +7587,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29025",
     "registered_at": null,
@@ -6700,6 +7604,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32153",
     "registered_at": null,
@@ -6715,6 +7621,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29105",
     "registered_at": null,
@@ -6730,6 +7638,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28446",
     "registered_at": null,
@@ -6745,6 +7655,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28431",
     "registered_at": null,
@@ -6760,6 +7672,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28429",
     "registered_at": null,
@@ -6775,6 +7689,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31976",
     "registered_at": null,
@@ -6790,6 +7706,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28361",
     "registered_at": null,
@@ -6805,6 +7723,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32023",
     "registered_at": null,
@@ -6820,6 +7740,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31969",
     "registered_at": null,
@@ -6835,6 +7757,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29097",
     "registered_at": null,
@@ -6850,6 +7774,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28531",
     "registered_at": null,
@@ -6865,6 +7791,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28508",
     "registered_at": null,
@@ -6880,6 +7808,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33047",
     "registered_at": null,
@@ -6895,6 +7825,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29055",
     "registered_at": null,
@@ -6910,6 +7842,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28933",
     "registered_at": null,
@@ -6925,6 +7859,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28437",
     "registered_at": null,
@@ -6940,6 +7876,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29152",
     "registered_at": null,
@@ -6955,6 +7893,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28484",
     "registered_at": null,
@@ -6970,6 +7910,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34103",
     "registered_at": null,
@@ -6985,6 +7927,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34064",
     "registered_at": null,
@@ -7000,6 +7944,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34246",
     "registered_at": null,
@@ -7015,6 +7961,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31861",
     "registered_at": null,
@@ -7030,6 +7978,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34106",
     "registered_at": null,
@@ -7045,6 +7995,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32872",
     "registered_at": null,
@@ -7060,6 +8012,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29043",
     "registered_at": null,
@@ -7075,6 +8029,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31963",
     "registered_at": null,
@@ -7090,6 +8046,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34312",
     "registered_at": null,
@@ -7105,6 +8063,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33992",
     "registered_at": null,
@@ -7120,6 +8080,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33643",
     "registered_at": null,
@@ -7135,6 +8097,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31877",
     "registered_at": null,
@@ -7150,6 +8114,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29030",
     "registered_at": null,
@@ -7165,6 +8131,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29028",
     "registered_at": null,
@@ -7180,6 +8148,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28467",
     "registered_at": null,
@@ -7195,6 +8165,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28488",
     "registered_at": null,
@@ -7210,6 +8182,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32108",
     "registered_at": null,
@@ -7225,6 +8199,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31791",
     "registered_at": null,
@@ -7240,6 +8216,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28505",
     "registered_at": null,
@@ -7255,6 +8233,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29006",
     "registered_at": null,
@@ -7270,6 +8250,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28458",
     "registered_at": null,
@@ -7285,6 +8267,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28487",
     "registered_at": null,
@@ -7300,6 +8284,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29143",
     "registered_at": null,
@@ -7315,6 +8301,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34086",
     "registered_at": null,
@@ -7330,6 +8318,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29174",
     "registered_at": null,
@@ -7345,6 +8335,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32091",
     "registered_at": null,
@@ -7360,6 +8352,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32044",
     "registered_at": null,
@@ -7375,6 +8369,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29045",
     "registered_at": null,
@@ -7390,6 +8386,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31887",
     "registered_at": null,
@@ -7405,6 +8403,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33046",
     "registered_at": null,
@@ -7420,6 +8420,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31790",
     "registered_at": null,
@@ -7435,6 +8437,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32071",
     "registered_at": null,
@@ -7450,6 +8454,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32033",
     "registered_at": null,
@@ -7465,6 +8471,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28420",
     "registered_at": null,
@@ -7480,6 +8488,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29040",
     "registered_at": null,
@@ -7495,6 +8505,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32992",
     "registered_at": null,
@@ -7510,6 +8522,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34143",
     "registered_at": null,
@@ -7525,6 +8539,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29019",
     "registered_at": null,
@@ -7540,6 +8556,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29103",
     "registered_at": null,
@@ -7555,6 +8573,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33935",
     "registered_at": null,
@@ -7570,6 +8590,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29122",
     "registered_at": null,
@@ -7585,6 +8607,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29104",
     "registered_at": null,
@@ -7600,6 +8624,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31953",
     "registered_at": null,
@@ -7615,6 +8641,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28443",
     "registered_at": null,
@@ -7630,6 +8658,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28419",
     "registered_at": null,
@@ -7645,6 +8675,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32936",
     "registered_at": null,
@@ -7660,6 +8692,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28439",
     "registered_at": null,
@@ -7675,6 +8709,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28471",
     "registered_at": null,
@@ -7690,6 +8726,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32038",
     "registered_at": null,
@@ -7705,6 +8743,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28394",
     "registered_at": null,
@@ -7720,6 +8760,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32333",
     "registered_at": null,
@@ -7735,6 +8777,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33165",
     "registered_at": null,
@@ -7750,6 +8794,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29144",
     "registered_at": null,
@@ -7765,6 +8811,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28491",
     "registered_at": null,
@@ -7780,6 +8828,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28947",
     "registered_at": null,
@@ -7795,6 +8845,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34008",
     "registered_at": null,
@@ -7810,6 +8862,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31961",
     "registered_at": null,
@@ -7825,6 +8879,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32082",
     "registered_at": null,
@@ -7840,6 +8896,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29016",
     "registered_at": null,
@@ -7855,6 +8913,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28506",
     "registered_at": null,
@@ -7870,6 +8930,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29008",
     "registered_at": null,
@@ -7885,6 +8947,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29022",
     "registered_at": null,
@@ -7900,6 +8964,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28434",
     "registered_at": null,
@@ -7915,6 +8981,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32270",
     "registered_at": null,
@@ -7930,6 +8998,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32052",
     "registered_at": null,
@@ -7945,6 +9015,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34099",
     "registered_at": null,
@@ -7960,6 +9032,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28466",
     "registered_at": null,
@@ -7975,6 +9049,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28114",
     "registered_at": null,
@@ -7990,6 +9066,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29060",
     "registered_at": null,
@@ -8005,6 +9083,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34022",
     "registered_at": null,
@@ -8020,6 +9100,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29020",
     "registered_at": null,
@@ -8035,6 +9117,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33924",
     "registered_at": null,
@@ -8050,6 +9134,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32171",
     "registered_at": null,
@@ -8065,6 +9151,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32122",
     "registered_at": null,
@@ -8080,6 +9168,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34105",
     "registered_at": null,
@@ -8095,6 +9185,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32312",
     "registered_at": null,
@@ -8110,6 +9202,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29013",
     "registered_at": null,
@@ -8125,6 +9219,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29118",
     "registered_at": null,
@@ -8140,6 +9236,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29158",
     "registered_at": null,
@@ -8155,6 +9253,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33982",
     "registered_at": null,
@@ -8170,6 +9270,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32329",
     "registered_at": null,
@@ -8185,6 +9287,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29119",
     "registered_at": null,
@@ -8200,6 +9304,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31764",
     "registered_at": null,
@@ -8215,6 +9321,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31869",
     "registered_at": null,
@@ -8230,6 +9338,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32092",
     "registered_at": null,
@@ -8245,6 +9355,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31792",
     "registered_at": null,
@@ -8260,6 +9372,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29021",
     "registered_at": null,
@@ -8275,6 +9389,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31977",
     "registered_at": null,
@@ -8290,6 +9406,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28502",
     "registered_at": null,
@@ -8305,6 +9423,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28448",
     "registered_at": null,
@@ -8320,6 +9440,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34249",
     "registered_at": null,
@@ -8335,6 +9457,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28444",
     "registered_at": null,
@@ -8350,6 +9474,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31865",
     "registered_at": null,
@@ -8365,6 +9491,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32134",
     "registered_at": null,
@@ -8380,6 +9508,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28515",
     "registered_at": null,
@@ -8395,6 +9525,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28424",
     "registered_at": null,
@@ -8410,6 +9542,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34127",
     "registered_at": null,
@@ -8425,6 +9559,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28490",
     "registered_at": null,
@@ -8440,6 +9576,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32316",
     "registered_at": null,
@@ -8455,6 +9593,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32142",
     "registered_at": null,
@@ -8470,6 +9610,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29111",
     "registered_at": null,
@@ -8485,6 +9627,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32140",
     "registered_at": null,
@@ -8500,6 +9644,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28693",
     "registered_at": null,
@@ -8515,6 +9661,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28691",
     "registered_at": null,
@@ -8530,6 +9678,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29099",
     "registered_at": null,
@@ -8545,6 +9695,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31650",
     "registered_at": null,
@@ -8560,6 +9712,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29107",
     "registered_at": null,
@@ -8575,6 +9729,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28499",
     "registered_at": null,
@@ -8590,6 +9746,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31957",
     "registered_at": null,
@@ -8605,6 +9763,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29169",
     "registered_at": null,
@@ -8620,6 +9780,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28364",
     "registered_at": null,
@@ -8635,6 +9797,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28460",
     "registered_at": null,
@@ -8650,6 +9814,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29126",
     "registered_at": null,
@@ -8665,6 +9831,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29155",
     "registered_at": null,
@@ -8680,6 +9848,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28442",
     "registered_at": null,
@@ -8695,6 +9865,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31868",
     "registered_at": null,
@@ -8710,6 +9882,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34089",
     "registered_at": null,
@@ -8725,6 +9899,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28528",
     "registered_at": null,
@@ -8740,6 +9916,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32350",
     "registered_at": null,
@@ -8755,6 +9933,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32229",
     "registered_at": null,
@@ -8770,6 +9950,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29083",
     "registered_at": null,
@@ -8785,6 +9967,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31959",
     "registered_at": null,
@@ -8800,6 +9984,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32871",
     "registered_at": null,
@@ -8815,6 +10001,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34299",
     "registered_at": null,
@@ -8830,6 +10018,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28937",
     "registered_at": null,
@@ -8845,6 +10035,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29034",
     "registered_at": null,
@@ -8860,6 +10052,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33973",
     "registered_at": null,
@@ -8875,6 +10069,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29116",
     "registered_at": null,
@@ -8890,6 +10086,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29029",
     "registered_at": null,
@@ -8905,6 +10103,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29026",
     "registered_at": null,
@@ -8920,6 +10120,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34248",
     "registered_at": null,
@@ -8935,6 +10137,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31892",
     "registered_at": null,
@@ -8950,6 +10154,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31880",
     "registered_at": null,
@@ -8965,6 +10171,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31894",
     "registered_at": null,
@@ -8980,6 +10188,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32083",
     "registered_at": null,
@@ -8995,6 +10205,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28692",
     "registered_at": null,
@@ -9010,6 +10222,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31895",
     "registered_at": null,
@@ -9025,6 +10239,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28483",
     "registered_at": null,
@@ -9040,6 +10256,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29146",
     "registered_at": null,
@@ -9055,6 +10273,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28527",
     "registered_at": null,
@@ -9070,6 +10290,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31882",
     "registered_at": null,
@@ -9085,6 +10307,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31960",
     "registered_at": null,
@@ -9100,6 +10324,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28545",
     "registered_at": null,
@@ -9115,6 +10341,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34141",
     "registered_at": null,
@@ -9130,6 +10358,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28468",
     "registered_at": null,
@@ -9145,6 +10375,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31973",
     "registered_at": null,
@@ -9160,6 +10392,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28445",
     "registered_at": null,
@@ -9175,6 +10409,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32113",
     "registered_at": null,
@@ -9190,6 +10426,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28676",
     "registered_at": null,
@@ -9205,6 +10443,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34138",
     "registered_at": null,
@@ -9220,6 +10460,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33972",
     "registered_at": null,
@@ -9235,6 +10477,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32094",
     "registered_at": null,
@@ -9250,6 +10494,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31775",
     "registered_at": null,
@@ -9265,6 +10511,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34136",
     "registered_at": null,
@@ -9280,6 +10528,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31874",
     "registered_at": null,
@@ -9295,6 +10545,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32141",
     "registered_at": null,
@@ -9310,6 +10562,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31780",
     "registered_at": null,
@@ -9325,6 +10579,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34418",
     "registered_at": null,
@@ -9340,6 +10596,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32090",
     "registered_at": null,
@@ -9355,6 +10613,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33530",
     "registered_at": null,
@@ -9370,6 +10630,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32150",
     "registered_at": null,
@@ -9385,6 +10647,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32125",
     "registered_at": null,
@@ -9400,6 +10664,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29092",
     "registered_at": null,
@@ -9415,6 +10681,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31879",
     "registered_at": null,
@@ -9430,6 +10698,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28685",
     "registered_at": null,
@@ -9445,6 +10715,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31761",
     "registered_at": null,
@@ -9460,6 +10732,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31849",
     "registered_at": null,
@@ -9475,6 +10749,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31779",
     "registered_at": null,
@@ -9490,6 +10766,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34128",
     "registered_at": null,
@@ -9505,6 +10783,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32088",
     "registered_at": null,
@@ -9520,6 +10800,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28433",
     "registered_at": null,
@@ -9535,6 +10817,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28463",
     "registered_at": null,
@@ -9550,6 +10834,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31975",
     "registered_at": null,
@@ -9565,6 +10851,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32129",
     "registered_at": null,
@@ -9580,6 +10868,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34300",
     "registered_at": null,
@@ -9595,6 +10885,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32070",
     "registered_at": null,
@@ -9610,6 +10902,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34342",
     "registered_at": null,
@@ -9625,6 +10919,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28426",
     "registered_at": null,
@@ -9640,6 +10936,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29033",
     "registered_at": null,
@@ -9655,6 +10953,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_33660",
     "registered_at": null,
@@ -9670,6 +10970,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32948",
     "registered_at": null,
@@ -9685,6 +10987,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29094",
     "registered_at": null,
@@ -9700,6 +11004,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28675",
     "registered_at": null,
@@ -9715,6 +11021,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31825",
     "registered_at": null,
@@ -9730,6 +11038,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29032",
     "registered_at": null,
@@ -9745,6 +11055,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34348",
     "registered_at": null,
@@ -9760,6 +11072,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34333",
     "registered_at": null,
@@ -9775,6 +11089,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29035",
     "registered_at": null,
@@ -9790,6 +11106,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32915",
     "registered_at": null,
@@ -9805,6 +11123,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29001",
     "registered_at": null,
@@ -9820,6 +11140,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29007",
     "registered_at": null,
@@ -9835,6 +11157,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29108",
     "registered_at": null,
@@ -9850,6 +11174,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32138",
     "registered_at": null,
@@ -9865,6 +11191,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32112",
     "registered_at": null,
@@ -9880,6 +11208,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31989",
     "registered_at": null,
@@ -9895,6 +11225,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28428",
     "registered_at": null,
@@ -9910,6 +11242,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29064",
     "registered_at": null,
@@ -9925,6 +11259,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29065",
     "registered_at": null,
@@ -9940,6 +11276,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31988",
     "registered_at": null,
@@ -9955,6 +11293,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28510",
     "registered_at": null,
@@ -9970,6 +11310,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34369",
     "registered_at": null,
@@ -9985,6 +11327,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28681",
     "registered_at": null,
@@ -10000,6 +11344,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32123",
     "registered_at": null,
@@ -10015,6 +11361,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32313",
     "registered_at": null,
@@ -10030,6 +11378,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28509",
     "registered_at": null,
@@ -10045,6 +11395,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28514",
     "registered_at": null,
@@ -10060,6 +11412,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31803",
     "registered_at": null,
@@ -10075,6 +11429,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28526",
     "registered_at": null,
@@ -10090,6 +11446,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32135",
     "registered_at": null,
@@ -10105,6 +11463,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31955",
     "registered_at": null,
@@ -10120,6 +11480,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28535",
     "registered_at": null,
@@ -10135,6 +11497,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34001",
     "registered_at": null,
@@ -10150,6 +11514,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28493",
     "registered_at": null,
@@ -10165,6 +11531,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28524",
     "registered_at": null,
@@ -10180,6 +11548,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32131",
     "registered_at": null,
@@ -10195,6 +11565,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31806",
     "registered_at": null,
@@ -10210,6 +11582,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32159",
     "registered_at": null,
@@ -10225,6 +11599,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28776",
     "registered_at": null,
@@ -10240,6 +11616,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31878",
     "registered_at": null,
@@ -10255,6 +11633,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28949",
     "registered_at": null,
@@ -10270,6 +11650,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_29031",
     "registered_at": null,
@@ -10285,6 +11667,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34373",
     "registered_at": null,
@@ -10300,6 +11684,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31948",
     "registered_at": null,
@@ -10315,6 +11701,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31897",
     "registered_at": null,
@@ -10330,6 +11718,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32004",
     "registered_at": null,
@@ -10345,6 +11735,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32127",
     "registered_at": null,
@@ -10360,6 +11752,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28476",
     "registered_at": null,
@@ -10375,6 +11769,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28500",
     "registered_at": null,
@@ -10390,6 +11786,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32037",
     "registered_at": null,
@@ -10405,6 +11803,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34289",
     "registered_at": null,
@@ -10420,6 +11820,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_31765",
     "registered_at": null,
@@ -10435,6 +11837,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28501",
     "registered_at": null,
@@ -10450,6 +11854,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32939",
     "registered_at": null,
@@ -10465,6 +11871,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32115",
     "registered_at": null,
@@ -10480,6 +11888,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32075",
     "registered_at": null,
@@ -10495,6 +11905,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_28525",
     "registered_at": null,
@@ -10510,6 +11922,8 @@
       "mcp"
     ],
     "endpoint": "https://www.zyf.ai",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_32323",
     "registered_at": null,
@@ -10524,6 +11938,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/52",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7215",
     "registered_at": null,
@@ -10538,6 +11954,8 @@
       "web"
     ],
     "endpoint": "https://marketplace.olas.network/ethereum/ai-agents/6",
+    "ens": "",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_7163",
     "registered_at": null,
@@ -10553,6 +11971,8 @@
       "ens"
     ],
     "endpoint": "https://lenabooks.online/",
+    "ens": "sozvuchie.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34100",
     "registered_at": null,
@@ -10568,6 +11988,8 @@
       "ens"
     ],
     "endpoint": "https://lenabooks.online/",
+    "ens": "sozvuchie.eth",
+    "skills_count": 0,
     "source": "thewalletshift",
     "tx_hash": "tws_34101",
     "registered_at": null,

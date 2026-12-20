@@ -42,6 +42,10 @@ jobs:
         run: |
           python -m trustlayer.validate_samples
 
+      - name: 自验证 + 公开数据算分（征信模式，不依赖种子）
+        run: |
+          python -m trustlayer.self_verify
+
       - name: 提交数据变更（形成时序历史）
         run: |
           git config user.name "TRUST-Collector"

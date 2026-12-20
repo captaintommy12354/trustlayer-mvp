@@ -9,7 +9,7 @@ compatibility_date = "2026-01-01"
 # KV：存每日采集快照 + 心跳（免费 10 万读/天）
 [[kv_namespaces]]
 binding = "TRUST_KV"
-id = "REPLACE_WITH_KV_ID"   # wrangler kv namespace create TRUST_KV 返回的 id
+id = "6aa3e840d88f4148a0368ccc6b660c33"
 
 # Cron Trigger：每天 UTC 05:00（= Riyadh 08:00）自动采集
 # 免费档限制：每账号最多 5 个 cron，单 Worker 最多 3 个；只认 UTC

@@ -130,6 +130,8 @@ def normalize_wallet_shift(raw: dict) -> dict:
         "x402": raw.get("x402", False),
         "protos": raw.get("protos", []),
         "endpoint": endpoint,
+        "ens": raw.get("ens") or "",
+        "skills_count": raw.get("skills_count", 0) or 0,
         "source": "thewalletshift",
         "tx_hash": f"tws_{raw.get('id')}",  # 稳定去重键
         "registered_at": None,
