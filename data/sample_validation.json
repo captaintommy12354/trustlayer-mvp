@@ -6,8 +6,8 @@
     "endpoint_coverage": 0.93,
     "x402": 105,
     "x402_ratio": 0.148,
-    "with_ens": 0,
-    "empty_shells_detected": 35,
+    "with_ens": 19,
+    "empty_shells_detected": 32,
     "top_categories": [
       [
         "defi-yield-rebalancing",
@@ -32,11 +32,11 @@
     ]
   },
   "distinction": {
-    "SAFE": 0,
-    "REVIEW": 676,
-    "BLOCK": 35,
-    "safe_ratio": 0.0,
-    "block_ratio": 0.049
+    "SAFE": 12,
+    "REVIEW": 667,
+    "BLOCK": 32,
+    "safe_ratio": 0.017,
+    "block_ratio": 0.045
   },
   "anti_fake": {
     "empty_shell_ids": [
@@ -44,31 +44,31 @@
       "29142",
       "24055",
       "22693",
-      "22671",
       "13447",
       "23020",
       "22987",
       "23040",
       "24350",
-      "34376",
       "12518",
       "31787",
       "31788",
       "34441",
       "20019",
-      "28211",
       "20020",
       "20021",
-      "20022"
+      "20022",
+      "20014",
+      "23018",
+      "22990"
     ],
-    "detected": 35
+    "detected": 32
   },
   "verdict": {
     "coverage_ok": true,
-    "distinction_ok": false,
+    "distinction_ok": true,
     "anti_fake_ok": true,
-    "solid": false,
-    "note": "小样尚不扎实：需补数据或关系边（等种子接入后沉淀真实关系）"
+    "solid": true,
+    "note": "小样扎实：数据真实可采 + 分有区分度，可作为敲门砖"
   },
   "honest_note": "代理分基于公开属性（x402/端点/skills/ENS），非最终 TrustRank；最终分依赖真实关系图谱。"
 }
