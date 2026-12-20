@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yiwo.me/schemas/agent-capability-0.1.json",
+  "title": "AgentCapability v0.1",
+  "description": "YIWO（互操作工具链）与 TRUST（信任计算层）共用的中间表示。归 TRUST 主线定版；YIWO 工具链只负责填充 protocol_adapters 与 capabilities，永不写 trust_signals。",
+  "type": "object",
+  "required": ["schema_version", "agent_id", "identity"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "agent_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "跨协议稳定锚点：A2A Card / MCP 工具清单 / ERC-8004 注册（若有）全部挂到同一 agent_id"
+    },
+    "identity": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "provider": {"type": "string"},
+        "version": {"type": "string"},
+        "description": {"type": "string"},
+        "urls": {
+          "type": "object",
+          "additionalProperties": {"type": "string"}
+        },
+        "erc8004_ref": {
+          "type": ["string", "null"],
+          "description": "可选：ERC-8004 链上注册引用。缺失不致命——A2A/MCP/OpenAPI 任一源即可入库；存在时证据强度升权为 chain-registered"
+        },
+        "source": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["a2a_card", "mcp_tools", "openapi", "erc8004", "self_declared"]
+          },
+          "minItems": 1,
+          "description": "本条描述摄入自哪个源（YIWO 摄入层标注）"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": {"type": "string"},
+              "description": {"type": "string"},
+              "io": {
+                "type": "object",
+                "properties": {
+                  "input_media": {"type": "array", "items": {"type": "string"}},
+                  "output_media": {"type": "array", "items": {"type": "string"}}
+                }
+              },
+              "security_schemes": {"type": "array", "items": {"type": "string"}},
+              "confidence": {
+                "type": "string",
+                "enum": ["self_declared", "third_party_verified", "chain_registered"],
+                "default": "self_declared",
+                "description": "TRUST 按此降权/升权证据强度"
+              }
+            }
+          }
+        },
+        "interfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {"type": "string"},
+              "op": {"type": "string"},
+              "openapi_ref": {"type": "string"}
+            }
+          }
+        },
+        "protocol_adapters": {
+          "type": "object",
+          "description": "YIWO Generator/Validator/Converter 的主数据。status 三态 = YIWO §4.3 转换结果三状态",
+          "properties": {
+            "a2a_card": {"$ref": "#/$defs/adapter_status"},
+            "mcp_tools": {"$ref": "#/$defs/adapter_status"},
+            "openapi": {"$ref": "#/$defs/adapter_status"}
+          }
+        }
+      }
+    },
+    "trust_signals": {
+      "type": "object",
+      "description": "TRUST 专属字段。YIWO 工具链永不写、永不读——YIWO §10.6 红线（不担保/不认证）靠此字段物理隔离。",
+      "properties": {
+        "human_vouch": {"type": "array"},
+        "complaints": {"type": "array"},
+        "payment_flows": {"type": "array"},
+        "trust_rank": {
+          "type": ["number", "null"],
+          "description": "由 EigenTrust 计算回填，YIWO 不产生此值"
+        },
+        "trust_rank_updated": {"type": ["string", "null"], "format": "date-time"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "adapter_status": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["direct", "approximate", "manual_review"],
+          "description": "direct=直接映射 / approximate=近似映射（必须显示警告）/ manual_review=不支持或需人工确认"
+        },
+        "losses": {"type": "array", "items": {"type": "string"}, "description": "转换中丢失/无法表达的内容"},
+        "warnings": {"type": "array", "items": {"type": "string"}},
+        "missing": {"type": "array", "items": {"type": "string"}, "description": "缺失且无法推导的字段"},
+        "extra": {"type": "object"}
+      },
+      "required": ["status"]
+    }
+  }
+}

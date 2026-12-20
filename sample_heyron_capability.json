@@ -1,0 +1,42 @@
+{
+  "schema_version": "0.1",
+  "agent_id": "heyron-001",
+  "identity": {
+    "name": "Heyron",
+    "provider": "Robby Houston",
+    "version": "1.4.0",
+    "description": "AI accounting & bookkeeping agent（Stripe-verified $326,618 收入 + 531 订阅，S06 种子）",
+    "urls": {"api": "https://api.example.com/a2a", "docs": "https://example.com/docs"},
+    "erc8004_ref": null,
+    "source": ["a2a_card", "self_declared"]
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "name": "invoice_audit",
+        "description": "对发票进行 OCR + 合规校验",
+        "io": {
+          "input_media": ["application/pdf"],
+          "output_media": ["application/json"]
+        },
+        "security_schemes": ["oauth2"],
+        "confidence": "self_declared"
+      }
+    ],
+    "interfaces": [
+      {"kind": "http", "op": "POST /audit", "openapi_ref": "paths./audit.post"}
+    ],
+    "protocol_adapters": {
+      "a2a_card": {"status": "direct", "losses": [], "warnings": []},
+      "mcp_tools": {"status": "approximate", "losses": ["task_lifecycle", "streaming"], "warnings": ["MCP 工具输出语义靠约定，非显式声明"]},
+      "openapi": {"status": "manual_review", "missing": ["oauth_flow", "webhook"]}
+    }
+  },
+  "trust_signals": {
+    "human_vouch": ["stripe_verified_revenue"],
+    "complaints": [],
+    "payment_flows": ["stripe_mrr_15424"],
+    "trust_rank": null,
+    "trust_rank_updated": null
+  }
+}

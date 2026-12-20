@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Node / wrangler
+node_modules/
+.wrangler/
+.wrangler.toml
+
+# 本地采集数据（可选：若不希望数据进 git 可保留；若希望时序历史则不忽略）
+# data/
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# 敏感信息（绝不入库）
+*.pem
+*.key
+.env
+*secret*

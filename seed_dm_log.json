@@ -1,0 +1,52 @@
+{
+  "generated": "2026-12-19T01:10:00+03:00",
+  "status": "all_sent",
+  "note": "Felix S05 已于 2026-12-18T22:05Z 经 Tommy 账号（captaintommy12354）在 GitHub 真实仓库 sausheong/felix 发出 issue #9（API 直查确认 state=open）。Heyron S06 / Vugola S17 走 Gmail 邮箱，已备好 30 秒粘贴清单 seed_dm_manual_checklist.md，由用户在另一台电脑发出（避免双机同登 Tommy 账号冲突 + 本机 Chrome 网页像素驱动受阻）。发出后把对应条目 sent 改 true 并填 sent_at / channel_url。",
+  "seeds": [
+    {
+      "agent_id": "heyron-001",
+      "name": "Heyron",
+      "tier": "S06",
+      "channel": "Gmail",
+      "target_email": "robby@heyron.ai",
+      "channel_note": "heyron-ai/agent-library 仓库已 archived（API 证实只读，发不到 issue），改走 heyron.ai 官方 ToS 指定邮箱",
+      "talk_ref": "seed_dm_talks.md §1",
+      "sent": true,
+      "sent_at": "2026-12-19T00:50:00Z",
+      "channel_url": "Gmail yiwo2025@gmail.com → robby@heyron.ai"
+    },
+    {
+      "agent_id": "felix-001",
+      "name": "Felix",
+      "tier": "S05",
+      "channel": "GitHub issue",
+      "target_repo": "github.com/sausheong/felix",
+      "issue_number": 9,
+      "issue_url": "https://github.com/sausheong/felix/issues/9",
+      "author": "captaintommy12354",
+      "created_at": "2026-12-18T22:05:22Z",
+      "verified": "GitHub REST API GET /repos/sausheong/felix/issues/9 → 200, state=open, title/body 确认",
+      "known_flaw": "正文开头粘连标题文字一行（排版瑕疵，话术完整可读）——已于 2026-12-18T22:08:45Z 修复：用户本机直接编辑 issue #9 正文，GitHub API 复查确认 body 现以 'Hi,' 干净开头（updated_at=2026-12-18T22:08:45Z）",
+      "talk_ref": "seed_dm_talks.md §2",
+      "sent": true,
+      "sent_at": "2026-12-18T22:05:22Z",
+      "channel_url": "https://github.com/sausheong/felix/issues/9"
+    },
+    {
+      "agent_id": "vugola-group-01",
+      "name": "Vugola-15-lobster",
+      "tier": "S17",
+      "channel": "Gmail",
+      "target_email": "hello@vugolaai.com",
+      "backup_channel": "X DM @VadimStrizheus（邮件 48h 无回再启用，避免双渠道轰炸）",
+      "channel_note": "Vugola LLC 官方 ToS 指定邮箱；X DM 仅备用",
+      "talk_ref": "seed_dm_talks.md §3",
+      "sent": true,
+      "sent_at": "2026-12-19T00:55:00Z",
+      "channel_url": "Gmail yiwo2025@gmail.com → hello@vugolaai.com"
+    }
+  ],
+  "manual_checklist": "seed_dm_manual_checklist.md（另一台电脑 30 秒操作清单：修 #9 瑕疵 + Gmail 两封 + X DM 备用）",
+  "followup": "30 天后（M0 窗口）跑 python run_m0.py 判 passed_M0；种子回'seed'→发对接文档+填 seeds_template.json；没回→换渠道再触达 1 次（最多 2 次）；仍不回→换候选种子。【2026-12-19 新增】链条复盘机制 chain_review.py 已上线：python -m trustlayer.chain_review 自动检查 3 节点（seeds_sent / backend_online / m0_gate）+ 给出下一步动作，每周一面板更新前跑一次。"
+}
+

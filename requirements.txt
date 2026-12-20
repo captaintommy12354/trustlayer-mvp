@@ -1,0 +1,4 @@
+# 本 MVP 零第三方依赖（纯标准库）。生产扩展时再加：
+# - bigquery / google-cloud-bigquery：扫 ERC-8004 主网 34k agent 流水 + x402 结算日志（M0 生产版数据源）
+# - fastapi + uvicorn：把 TrustAPI 包成 HTTP 端点（x402 402/200 语义直接映射）
+# - pnpm/node 侧：x402 调用方钱包自动付 $0.005（生产里走 Coinbase/CDP x402）

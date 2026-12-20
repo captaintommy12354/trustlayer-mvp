@@ -1,0 +1,48 @@
+{
+  "$id": "https://yiwo.me/rules/mapping-rules-0.1.json",
+  "title": "YIWO 映射规则表 v0.1（YIWO 护城河资产：规则积累，不是代码）",
+  "description": "跨协议映射规则表 + 回归样例库的骨架。W5-W8 期间逐条填实。这是 YIWO 真正的差异化壁垒（§4.3：'护城河在规则积累，不在代码'）。",
+  "rules": [
+    {
+      "id": "R001",
+      "pair": ["a2a_card", "mcp_tools"],
+      "field_map": {
+        "a2a.skills[].name": "mcp.tools[].name",
+        "a2a.skills[].description": "mcp.tools[].description",
+        "a2a.skills[].io.input_media": "mcp.tools[].inputSchema",
+        "a2a.skills[].io.output_media": "(无对应——MCP 工具输出靠约定，非显式声明)"
+      },
+      "losses": ["a2a task 生命周期", "流式行为", "认证流程", "扩展语义"],
+      "status": "approximate",
+      "note": "A2A Skill ≠ MCP Tool 严格同义；输出语义与任务编排不可静态推导，必须 warning",
+      "test_cases": ["tc_r001_a2a_to_mcp_basic.json", "tc_r001_mcp_to_a2a_basic.json"]
+    },
+    {
+      "id": "R002",
+      "pair": ["openapi", "mcp_tools"],
+      "field_map": {
+        "openapi.paths[.][method].operationId": "mcp.tools[].name",
+        "openapi.paths[.][method].description": "mcp.tools[].description",
+        "openapi.components.schemas": "mcp.tools[].inputSchema（按请求体映射）"
+      },
+      "losses": ["OAuth 流程", "回调", "Webhook", "流式响应", "复杂分页", "文件传输", "业务副作用"],
+      "status": "manual_review",
+      "note": "OpenAPI 的鉴权/异步语义无法静态映射到 MCP Tool，一律 manual_review + 人工确认项",
+      "test_cases": []
+    },
+    {
+      "id": "R003",
+      "pair": ["a2a_card", "openapi"],
+      "field_map": {},
+      "losses": ["Agent 任务编排（非同步 HTTP 请求）"],
+      "status": "manual_review",
+      "note": "MVP 不做 A2A↔OpenAPI 直转，仅经 agent_capability 中间表示 + 人工确认",
+      "test_cases": []
+    }
+  ],
+  "regression_suite": {
+    "description": "固定版本测试样例库。每条规则对应 2-5 个真实脱敏样本（YIWO §13.2 第4项：10 个 A2A Agent Card + 10 个 MCP Tool）。",
+    "samples_dir": "./samples/",
+    "count": 0
+  }
+}

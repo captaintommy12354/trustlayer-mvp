@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-20T14:35:54.089554+00:00",
+  "chain_ok": true,
+  "nodes": {
+    "seeds_sent": {
+      "node": "seeds_sent",
+      "status": "ok",
+      "all_sent": true,
+      "sent": [
+        "Heyron",
+        "Felix",
+        "Vugola-15-lobster"
+      ],
+      "pending": [],
+      "replied": [],
+      "not_replied": [
+        "Heyron",
+        "Felix",
+        "Vugola-15-lobster"
+      ],
+      "observation_window_end": "2026-12-20T22:05:22+00:00",
+      "in_window": true,
+      "next_action": "48h 观察期内，等待回执 → 暂不发 X DM 备用渠道"
+    },
+    "backend_online": {
+      "node": "backend_online",
+      "status": "ok",
+      "online": true,
+      "mock_settlement": true,
+      "tx_count": 2,
+      "total_usd": 0.01,
+      "detail": "mock 阶段：settled=simulated 属正常，真钱需等 W3-W4 CDP 接入",
+      "error": null
+    },
+    "m0_gate": {
+      "node": "m0_gate",
+      "status": "passed",
+      "passed_M0": true,
+      "pass_ratio": 0.889,
+      "genuine_active": 8,
+      "flagged": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "verdict": "通过 → 扩到 200 个真实 agent"
+    }
+  },
+  "next_actions": [
+    "[seeds_sent] 48h 观察期内，等待回执 → 暂不发 X DM 备用渠道"
+  ],
+  "review_rule": "每次面板更新前跑一次本脚本；任一节点 degraded/down/stop_loss 时立即介入，不等到 30 天窗口结束"
+}

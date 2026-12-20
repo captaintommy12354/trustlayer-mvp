@@ -1,0 +1,63 @@
+name: TRUST每日数据采集
+
+# 云端免费自动采集：电脑关机也能跑
+# 主方案：GitHub Actions（公开仓库完全免费、不计费分钟）
+# 时区说明：cron 用 UTC。05:00 UTC = 北京 13:00 = Riyadh 08:00（用户本地时间）
+
+on:
+  schedule:
+    - cron: "0 5 * * *"      # 每天 UTC 05:00（Riyadh 08:00）
+  workflow_dispatch:         # 支持手动触发
+
+permissions:
+  contents: write            # 允许提交数据变更到仓库
+
+jobs:
+  collect:
+    name: 采集真实服务 + 反向验算
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "20261220 TRUST信任层MVP-梁涛"   # 仓库内子目录
+
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖（纯标准库，无需第三方）
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt || true   # 采集/验算用标准库，requirements 非必需
+
+      - name: 增量采集真实服务（公开源 The Wallet Shift，幂等去重）
+        run: |
+          python -m trustlayer.data_collector --real
+
+      - name: 反向验算（小样扎实度）
+        run: |
+          python -m trustlayer.validate_samples
+
+      - name: 提交数据变更（形成时序历史）
+        run: |
+          git config user.name "TRUST-Collector"
+          git config user.email "collector@trustlayer.local"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "数据无变化，跳过提交"
+          else
+            git commit -m "TRUST 每日采集: $(date -u +%Y-%m-%d) 增量数据"
+            git push
+            echo "已提交并推送最新数据"
+          fi
+
+      - name: 上传采集结果（供检查）
+        uses: actions/upload-artifact@v4
+        with:
+          name: trust-data-$(date -u +%Y%m%d)
+          path: "20261220 TRUST信任层MVP-梁涛/data/"
+          retention-days: 7

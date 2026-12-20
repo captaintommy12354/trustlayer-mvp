@@ -1,0 +1,13 @@
+name = "trust-x402-backend"
+main = "trust-x402-backend.js"
+compatibility_date = "2026-01-01"
+
+# KV 持久化 x402 结算流水（Worker 重启不丢）
+[[kv_namespaces]]
+binding = "TRUST_LEDGER"
+id = "8b30fb21fb8f456f9edab53b08b8dc76"
+# 创建方式：wrangler kv namespace create TRUST_LEDGER → 拿到的 id 填这里
+# 不创建 KV 也能跑（代码里 env.TRUST_LEDGER?. 兜底，无 KV = 纯内存流水）
+
+# 部署：wrangler deploy
+# 创建 KV：wrangler kv namespace create TRUST_LEDGER
