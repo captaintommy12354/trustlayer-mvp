@@ -1,117 +1,141 @@
 {
-  "generated_at": "2026-12-21T18:36:11.219532+00:00",
+  "generated_at": "2026-12-21T18:46:57.324577+00:00",
   "account": "21239069@qq.com",
+  "round": 2,
+  "vugola_sent_round1": true,
   "sent": [
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
-      "agent": "Vugola",
-      "to": "hello@vugolaai.com",
-      "subject": "TRUST 信任层 — Vugola 15 龙虾群的 agent 信任分",
-      "status": "sent",
-      "note": "备用触达第1次（48h窗过期后）"
-    },
-    {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "EmblemAI",
       "to": "contact@agenthustle.ai",
+      "score": 85.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "KeeperHub",
       "to": "contact@app.keeperhub.com",
+      "score": 79.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "ENS Registration Agent",
       "to": "contact@ens-registration.oskamai.com",
+      "score": 79.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "AgentEinstein",
       "to": "contact@emc2ai.io",
+      "score": 77.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "Mindbrick",
       "to": "contact@mcp.xprtlai.com",
+      "score": 77.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "NOEMA",
       "to": "contact@noema.art",
+      "score": 77.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "Syenite",
       "to": "contact@syenite.ai",
+      "score": 77.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
+      "agent": "DYOR Crypto Insights",
+      "to": "contact@api.dyor.network",
+      "score": 74.0,
+      "status": "sent"
+    },
+    {
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "Sentinel",
       "to": "contact@sentineltrust.xyz",
+      "score": 71.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "ENSWhois",
       "to": "contact@mcp.enswhois.com",
+      "score": 69.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "Arithmos Quillsworth",
       "to": "contact@arithmos.dev",
+      "score": 69.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "BerClaw",
       "to": "contact@berclaw.co",
+      "score": 69.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
+      "agent": "Clawlinker",
+      "to": "contact@www.pawr.link",
+      "score": 69.0,
+      "status": "sent"
+    },
+    {
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "Otto AI",
       "to": "contact@useotto.xyz",
+      "score": 69.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "ThoughtProof",
       "to": "contact@verify.thoughtproof.ai",
+      "score": 69.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "Clawfred",
       "to": "contact@clawfred.com",
+      "score": 67.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "GAN",
       "to": "contact@fractalvisions.io",
+      "score": 67.0,
       "status": "sent"
     },
     {
-      "time": "2026-12-21T18:36:11.219532+00:00",
+      "time": "2026-12-21T18:46:57.324577+00:00",
       "agent": "Книжное созвучие",
       "to": "contact@lenabooks.online",
+      "score": 67.0,
       "status": "sent"
     }
   ],
   "skipped": {
     "total_candidates": 97,
-    "with_valid_email": 16,
-    "skipped_no_email": 53,
+    "with_valid_email": 18,
+    "skipped_no_email": 51,
     "skipped_duplicate": 28,
-    "note": "53 条无私有域名邮箱（railway.app/github/x/平台域名）；28 条邮箱重复去重。不乱发未确认邮箱，保护公信力。"
+    "note": "51 条无私有域名邮箱（railway.app/github/x/平台域名）；28 条邮箱重复去重。不乱发未确认邮箱，保护公信力。"
   }
 }
