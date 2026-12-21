@@ -1,0 +1,456 @@
+[
+  {
+    "agent_id": "28268",
+    "name": "EmblemAI",
+    "category": "defi-trade-execution",
+    "x402": true,
+    "ens": "EmblemAI.eth",
+    "endpoint": "https://agenthustle.ai",
+    "score": 85.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有ENS链上身份",
+      "有服务描述",
+      "24个技能"
+    ],
+    "email_guess": "contact@agenthustle.ai",
+    "has_email": true,
+    "mx_ok_domains": [
+      "agenthustle.ai"
+    ]
+  },
+  {
+    "agent_id": "31875",
+    "name": "KeeperHub",
+    "category": "builder-infra-tooling",
+    "x402": true,
+    "ens": "keeperhub.eth",
+    "endpoint": "https://app.keeperhub.com/.well-known/agent-card.json",
+    "score": 79.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有ENS链上身份",
+      "有服务描述",
+      "8个技能"
+    ],
+    "email_guess": "contact@app.keeperhub.com",
+    "has_email": true,
+    "mx_ok_domains": [
+      "app.keeperhub.com"
+    ]
+  },
+  {
+    "agent_id": "26433",
+    "name": "ENS Registration Agent",
+    "category": "identity-naming",
+    "x402": true,
+    "ens": "ens-registration-agent.ses.eth",
+    "endpoint": "https://ens-registration.oskamai.com/mcp",
+    "score": 79.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有ENS链上身份",
+      "有服务描述",
+      "3个技能"
+    ],
+    "email_guess": "contact@ens-registration.oskamai.com",
+    "has_email": true,
+    "mx_ok_domains": [
+      "ens-registration.oskamai.com"
+    ]
+  },
+  {
+    "agent_id": "22838",
+    "name": "AgentEinstein",
+    "category": "defi-trade-execution",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://emc2ai.io/api/a2a",
+    "score": 77.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "24个技能"
+    ],
+    "email_guess": "contact@emc2ai.io",
+    "has_email": true,
+    "mx_ok_domains": [
+      "emc2ai.io"
+    ]
+  },
+  {
+    "agent_id": "25056",
+    "name": "Mindbrick",
+    "category": "task-execution-services",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://mcp.xprtlai.com/mcp",
+    "score": 77.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "24个技能"
+    ],
+    "email_guess": "contact@mcp.xprtlai.com",
+    "has_email": true,
+    "mx_ok_domains": [
+      "mcp.xprtlai.com"
+    ]
+  },
+  {
+    "agent_id": "22883",
+    "name": "NOEMA",
+    "category": "content-creative-generation",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://noema.art",
+    "score": 77.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "24个技能"
+    ],
+    "email_guess": "contact@noema.art",
+    "has_email": true,
+    "mx_ok_domains": [
+      "noema.art"
+    ]
+  },
+  {
+    "agent_id": "29082",
+    "name": "Syenite",
+    "category": "defi-trade-execution",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://syenite.ai/mcp",
+    "score": 77.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "24个技能"
+    ],
+    "email_guess": "contact@syenite.ai",
+    "has_email": true,
+    "mx_ok_domains": [
+      "syenite.ai"
+    ]
+  },
+  {
+    "agent_id": "13025",
+    "name": "XPRTL MCP",
+    "category": "builder-infra-tooling",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://mcp.xprtlai.com/",
+    "score": 77.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "20个技能"
+    ],
+    "email_guess": "contact@mcp.xprtlai.com",
+    "has_email": true,
+    "mx_ok_domains": [
+      "mcp.xprtlai.com"
+    ]
+  },
+  {
+    "agent_id": "32007",
+    "name": "DYOR Crypto Insights Knowledge Graph",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://api.dyor.network/mcp",
+    "score": 74.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "13个技能"
+    ],
+    "email_guess": "contact@api.dyor.network",
+    "has_email": true,
+    "mx_ok_domains": [
+      "api.dyor.network"
+    ]
+  },
+  {
+    "agent_id": "27911",
+    "name": "Sentinel",
+    "category": "builder-infra-tooling",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://sentineltrust.xyz/",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "1个技能"
+    ],
+    "email_guess": "contact@sentineltrust.xyz",
+    "has_email": true,
+    "mx_ok_domains": [
+      "sentineltrust.xyz"
+    ]
+  },
+  {
+    "agent_id": "34339",
+    "name": "ENSWhois.eth",
+    "category": "identity-naming",
+    "x402": false,
+    "ens": "enswhois.eth",
+    "endpoint": "https://mcp.enswhois.com/mcp",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "有ENS链上身份",
+      "有服务描述",
+      "8个技能"
+    ],
+    "email_guess": "contact@mcp.enswhois.com",
+    "has_email": true,
+    "mx_ok_domains": [
+      "mcp.enswhois.com"
+    ]
+  },
+  {
+    "agent_id": "23994",
+    "name": "Arithmos Quillsworth",
+    "category": "builder-infra-tooling",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://arithmos.dev",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ],
+    "email_guess": "contact@arithmos.dev",
+    "has_email": true,
+    "mx_ok_domains": [
+      "arithmos.dev"
+    ]
+  },
+  {
+    "agent_id": "29027",
+    "name": "BerClaw",
+    "category": "conversational-assistant-general",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://berclaw.co/",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ],
+    "email_guess": "contact@berclaw.co",
+    "has_email": true,
+    "mx_ok_domains": [
+      "berclaw.co"
+    ]
+  },
+  {
+    "agent_id": "22945",
+    "name": "Clawlinker",
+    "category": "builder-infra-tooling",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://www.pawr.link/clawlinker",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ],
+    "email_guess": "contact@www.pawr.link",
+    "has_email": true,
+    "mx_ok_domains": [
+      "www.pawr.link"
+    ]
+  },
+  {
+    "agent_id": "6817",
+    "name": "Otto AI - Market Alpha Agent",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://useotto.xyz/.well-known/a2a/market-alpha-agent.json",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ],
+    "email_guess": "contact@useotto.xyz",
+    "has_email": true,
+    "mx_ok_domains": [
+      "useotto.xyz"
+    ]
+  },
+  {
+    "agent_id": "6996",
+    "name": "Otto AI - Tools Agent",
+    "category": "content-creative-generation",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://useotto.xyz/.well-known/a2a/tools-agent.json",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ],
+    "email_guess": "contact@useotto.xyz",
+    "has_email": true,
+    "mx_ok_domains": [
+      "useotto.xyz"
+    ]
+  },
+  {
+    "agent_id": "28387",
+    "name": "ThoughtProof",
+    "category": "security-risk-scoring",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://verify.thoughtproof.ai/v2/health",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ],
+    "email_guess": "contact@verify.thoughtproof.ai",
+    "has_email": true,
+    "mx_ok_domains": [
+      "verify.thoughtproof.ai"
+    ]
+  },
+  {
+    "agent_id": "28388",
+    "name": "ThoughtProof",
+    "category": "security-risk-scoring",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://verify.thoughtproof.ai/v2/health",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ],
+    "email_guess": "contact@verify.thoughtproof.ai",
+    "has_email": true,
+    "mx_ok_domains": [
+      "verify.thoughtproof.ai"
+    ]
+  },
+  {
+    "agent_id": "25060",
+    "name": "Clawfred",
+    "category": "conversational-assistant-general",
+    "x402": false,
+    "ens": "clawfred.eth",
+    "endpoint": "https://clawfred.com",
+    "score": 67.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "有ENS链上身份",
+      "有服务描述"
+    ],
+    "email_guess": "contact@clawfred.com",
+    "has_email": true,
+    "mx_ok_domains": [
+      "clawfred.com"
+    ]
+  },
+  {
+    "agent_id": "22691",
+    "name": "GAN",
+    "category": "content-creative-generation",
+    "x402": false,
+    "ens": "ganland.eth",
+    "endpoint": "https://fractalvisions.io",
+    "score": 67.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "有ENS链上身份",
+      "有服务描述"
+    ],
+    "email_guess": "contact@fractalvisions.io",
+    "has_email": true,
+    "mx_ok_domains": [
+      "fractalvisions.io"
+    ]
+  },
+  {
+    "agent_id": "34100",
+    "name": "Книжное созвучие",
+    "category": "task-execution-services",
+    "x402": false,
+    "ens": "sozvuchie.eth",
+    "endpoint": "https://lenabooks.online/",
+    "score": 67.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "有ENS链上身份",
+      "有服务描述"
+    ],
+    "email_guess": "contact@lenabooks.online",
+    "has_email": true,
+    "mx_ok_domains": [
+      "lenabooks.online"
+    ]
+  },
+  {
+    "agent_id": "34101",
+    "name": "Книжное созвучие",
+    "category": "task-execution-services",
+    "x402": false,
+    "ens": "sozvuchie.eth",
+    "endpoint": "https://lenabooks.online/",
+    "score": 67.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "有ENS链上身份",
+      "有服务描述"
+    ],
+    "email_guess": "contact@lenabooks.online",
+    "has_email": true,
+    "mx_ok_domains": [
+      "lenabooks.online"
+    ]
+  }
+]

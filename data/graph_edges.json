@@ -1,0 +1,58 @@
+[
+  {
+    "src": "HUMAN",
+    "dst": "heyron-001",
+    "type": "HUMAN_VOUCH",
+    "weight": 2.0,
+    "timestamp": "2026-12-21",
+    "note": "真人背书（接入）"
+  },
+  {
+    "src": "heyron-001",
+    "dst": "felix-001",
+    "type": "VOUCH",
+    "weight": 1.0,
+    "timestamp": "2026-12-21",
+    "note": "种子接入测试"
+  },
+  {
+    "src": "felix-001",
+    "dst": "heyron-001",
+    "type": "VOUCH",
+    "weight": 1.0,
+    "timestamp": "2026-12-21",
+    "note": "种子接入测试"
+  },
+  {
+    "src": "heyron-001",
+    "dst": "vugola-group-01",
+    "type": "VOUCH",
+    "weight": 1.0,
+    "timestamp": "2026-12-21",
+    "note": "种子接入测试"
+  },
+  {
+    "src": "vugola-group-01",
+    "dst": "heyron-001",
+    "type": "VOUCH",
+    "weight": 1.0,
+    "timestamp": "2026-12-21",
+    "note": "种子接入测试"
+  },
+  {
+    "src": "heyron-001",
+    "dst": "felix-001",
+    "type": "COLLAB",
+    "weight": 0.5,
+    "timestamp": "2026-12-21",
+    "note": "种子接入测试"
+  },
+  {
+    "src": "felix-001",
+    "dst": "heyron-001",
+    "type": "COLLAB",
+    "weight": 0.5,
+    "timestamp": "2026-12-21",
+    "note": "种子接入测试"
+  }
+]
