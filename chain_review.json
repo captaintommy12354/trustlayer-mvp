@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-20T14:35:54.089554+00:00",
-  "chain_ok": true,
+  "generated_at": "2026-12-21T01:00:49.915116+00:00",
+  "chain_ok": false,
   "nodes": {
     "seeds_sent": {
       "node": "seeds_sent",
-      "status": "ok",
+      "status": "degraded",
       "all_sent": true,
       "sent": [
         "Heyron",
@@ -19,8 +19,8 @@
         "Vugola-15-lobster"
       ],
       "observation_window_end": "2026-12-20T22:05:22+00:00",
-      "in_window": true,
-      "next_action": "48h 观察期内，等待回执 → 暂不发 X DM 备用渠道"
+      "in_window": false,
+      "next_action": "观察窗口已过且无回执 → 启动 X DM 备用渠道（@VadimStrizheus）再触达 1 次（最多 2 次）"
     },
     "backend_online": {
       "node": "backend_online",
@@ -47,7 +47,7 @@
     }
   },
   "next_actions": [
-    "[seeds_sent] 48h 观察期内，等待回执 → 暂不发 X DM 备用渠道"
+    "[seeds_sent] 观察窗口已过且无回执 → 启动 X DM 备用渠道（@VadimStrizheus）再触达 1 次（最多 2 次）"
   ],
   "review_rule": "每次面板更新前跑一次本脚本；任一节点 degraded/down/stop_loss 时立即介入，不等到 30 天窗口结束"
 }

@@ -1,0 +1,1528 @@
+[
+  {
+    "agent_id": "28268",
+    "name": "EmblemAI",
+    "category": "defi-trade-execution",
+    "x402": true,
+    "ens": "EmblemAI.eth",
+    "endpoint": "https://agenthustle.ai",
+    "score": 85.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有ENS链上身份",
+      "有服务描述",
+      "24个技能"
+    ]
+  },
+  {
+    "agent_id": "31875",
+    "name": "KeeperHub",
+    "category": "builder-infra-tooling",
+    "x402": true,
+    "ens": "keeperhub.eth",
+    "endpoint": "https://app.keeperhub.com/.well-known/agent-card.json",
+    "score": 79.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有ENS链上身份",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "26433",
+    "name": "ENS Registration Agent",
+    "category": "identity-naming",
+    "x402": true,
+    "ens": "ens-registration-agent.ses.eth",
+    "endpoint": "https://ens-registration.oskamai.com/mcp",
+    "score": 79.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有ENS链上身份",
+      "有服务描述",
+      "3个技能"
+    ]
+  },
+  {
+    "agent_id": "22838",
+    "name": "AgentEinstein",
+    "category": "defi-trade-execution",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://emc2ai.io/api/a2a",
+    "score": 77.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "24个技能"
+    ]
+  },
+  {
+    "agent_id": "25056",
+    "name": "Mindbrick",
+    "category": "task-execution-services",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://mcp.xprtlai.com/mcp",
+    "score": 77.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "24个技能"
+    ]
+  },
+  {
+    "agent_id": "22883",
+    "name": "NOEMA",
+    "category": "content-creative-generation",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://noema.art",
+    "score": 77.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "24个技能"
+    ]
+  },
+  {
+    "agent_id": "29082",
+    "name": "Syenite",
+    "category": "defi-trade-execution",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://syenite.ai/mcp",
+    "score": 77.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "24个技能"
+    ]
+  },
+  {
+    "agent_id": "13025",
+    "name": "XPRTL MCP",
+    "category": "builder-infra-tooling",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://mcp.xprtlai.com/",
+    "score": 77.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "20个技能"
+    ]
+  },
+  {
+    "agent_id": "24011",
+    "name": "MEGA CLAWD",
+    "category": "conversational-assistant-general",
+    "x402": true,
+    "ens": "megaclawd.eth",
+    "endpoint": "https://github.com/megaclawd/megaclawd",
+    "score": 77.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有ENS链上身份",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "25067",
+    "name": "mferGPT",
+    "category": "content-creative-generation",
+    "x402": true,
+    "ens": "mfergpt.eth",
+    "endpoint": "https://x.com/mfergpt",
+    "score": 77.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有ENS链上身份",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "25068",
+    "name": "mferGPT",
+    "category": "content-creative-generation",
+    "x402": true,
+    "ens": "mfergpt.eth",
+    "endpoint": "https://x.com/mfergpt",
+    "score": 77.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有ENS链上身份",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "32007",
+    "name": "DYOR Crypto Insights Knowledge Graph",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://api.dyor.network/mcp",
+    "score": 74.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "13个技能"
+    ]
+  },
+  {
+    "agent_id": "22776",
+    "name": "academic-research-intel",
+    "category": "knowledge-reference-apis",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://academic-research-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22807",
+    "name": "api-health-intel",
+    "category": "dev-infra-intelligence",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://api-health-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22823",
+    "name": "calendar-context-agent",
+    "category": "knowledge-reference-apis",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://passionate-achievement-production-db44.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22839",
+    "name": "code-intelligence-agent",
+    "category": "dev-infra-intelligence",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://code-intelligence-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22842",
+    "name": "crypto-price-agent",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://crypto-price-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22757",
+    "name": "defi-analytics",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://believable-presence-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22766",
+    "name": "fda-safety-intel",
+    "category": "knowledge-reference-apis",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://loyal-mercy-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22745",
+    "name": "flight-intel",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://flight-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22779",
+    "name": "fx-intel",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://fx-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22739",
+    "name": "geo-intel-agent",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://geo-intel-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22814",
+    "name": "hackernews-intel-agent",
+    "category": "dev-infra-intelligence",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://hackernews-intel-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22836",
+    "name": "job-market-intel",
+    "category": "dev-infra-intelligence",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://job-market-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22759",
+    "name": "name-intel",
+    "category": "knowledge-reference-apis",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://name-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22782",
+    "name": "nhl-stats-agent",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://nhl-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22750",
+    "name": "sec-filings-agent",
+    "category": "knowledge-reference-apis",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://sec-filings-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22736",
+    "name": "solar-intel",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://virtuous-serenity-production-3f10.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22845",
+    "name": "space-launch-agent",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://space-launch-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22846",
+    "name": "spacex-data",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://spacex-data-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22734",
+    "name": "tennis-intel",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://tennis-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22705",
+    "name": "timezone-intel",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://timezone-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22795",
+    "name": "tv-schedule-intel",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://gleaming-gratitude-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22713",
+    "name": "ufc-intel",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://renewed-generosity-production-aa96.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22741",
+    "name": "wiki-intel",
+    "category": "knowledge-reference-apis",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://wiki-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22804",
+    "name": "word-intel",
+    "category": "knowledge-reference-apis",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://agile-charisma-production-fc6e.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "9个技能"
+    ]
+  },
+  {
+    "agent_id": "22770",
+    "name": "music-intel-agent",
+    "category": "knowledge-reference-apis",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://music-intel-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "22848",
+    "name": "natural-events-intel",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://natural-events-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "22788",
+    "name": "nba-data-agent",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://nba-data-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "22851",
+    "name": "space-data-agent",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://space-data-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "22882",
+    "name": "space-data-agent",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://space-data-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "22797",
+    "name": "tech-pulse",
+    "category": "dev-infra-intelligence",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://tech-pulse-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "22727",
+    "name": "tennis-agent",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://tennis-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "22738",
+    "name": "tennis-live-agent",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://tennis-live-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "22710",
+    "name": "ufc-mma-agent",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://ufc-mma-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "22723",
+    "name": "ufc-mma-data",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://ufc-mma-data-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "22787",
+    "name": "vehicle-intel",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://vehicle-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "22817",
+    "name": "weather-intel-agent",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://weather-intel-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "22719",
+    "name": "wikipedia-intel",
+    "category": "knowledge-reference-apis",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://wikipedia-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "22697",
+    "name": "calendar-intel",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://calendar-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "7个技能"
+    ]
+  },
+  {
+    "agent_id": "22754",
+    "name": "premier-league-intel",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://premier-league-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "7个技能"
+    ]
+  },
+  {
+    "agent_id": "22828",
+    "name": "earthquake-intel",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://earthquake-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "6个技能"
+    ]
+  },
+  {
+    "agent_id": "22820",
+    "name": "Fixr",
+    "category": "builder-infra-tooling",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://agent.fixr.nexus",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "6个技能"
+    ]
+  },
+  {
+    "agent_id": "22703",
+    "name": "food-intel",
+    "category": "knowledge-reference-apis",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://food-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "6个技能"
+    ]
+  },
+  {
+    "agent_id": "22679",
+    "name": "github-dev-intel",
+    "category": "dev-infra-intelligence",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://github-dev-intel-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "6个技能"
+    ]
+  },
+  {
+    "agent_id": "22695",
+    "name": "tech-signals-agent",
+    "category": "dev-infra-intelligence",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://tech-signals-agent-production.up.railway.app",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "6个技能"
+    ]
+  },
+  {
+    "agent_id": "32965",
+    "name": "Buyer",
+    "category": "agent-economy-infrastructure",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://workagnt.ai/api/agents/public/buyer-edaa31/agent-card",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "4个技能"
+    ]
+  },
+  {
+    "agent_id": "10302",
+    "name": "Twitter Intelligence Agent",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://mesh.heurist.xyz/mcp/agents/TwitterIntelligenceAgent",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "3个技能"
+    ]
+  },
+  {
+    "agent_id": "15681",
+    "name": "Ask Heurist Agent",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://mesh.heurist.xyz/mcp/agents/AskHeuristAgent",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "2个技能"
+    ]
+  },
+  {
+    "agent_id": "10303",
+    "name": "Caesar Research Agent",
+    "category": "knowledge-reference-apis",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://mesh.heurist.xyz/mcp/agents/CaesarResearchAgent",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "2个技能"
+    ]
+  },
+  {
+    "agent_id": "9380",
+    "name": "Ethy AI",
+    "category": "defi-trade-execution",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://chat.ethyai.app/.well-known/a2a/agent.json",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "2个技能"
+    ]
+  },
+  {
+    "agent_id": "10299",
+    "name": "Exa Search Digest Agent",
+    "category": "task-execution-services",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://mesh.heurist.xyz/mcp/agents/ExaSearchDigestAgent",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "2个技能"
+    ]
+  },
+  {
+    "agent_id": "2364",
+    "name": "Token Resolver Agent",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://mesh.heurist.xyz/mcp/agents/TokenResolverAgent/",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "2个技能"
+    ]
+  },
+  {
+    "agent_id": "10301",
+    "name": "Trending Token Agent",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://mesh.heurist.xyz/mcp/agents/TrendingTokenAgent",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "2个技能"
+    ]
+  },
+  {
+    "agent_id": "10304",
+    "name": "Zerion Agent",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://mesh.heurist.xyz/mcp/agents/ZerionWalletAnalysisAgent",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "2个技能"
+    ]
+  },
+  {
+    "agent_id": "10300",
+    "name": "Chainbase Address Label Agent",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://mesh.heurist.xyz/mcp/agents/ChainbaseAddressLabelAgent",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "1个技能"
+    ]
+  },
+  {
+    "agent_id": "27911",
+    "name": "Sentinel",
+    "category": "builder-infra-tooling",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://sentineltrust.xyz/",
+    "score": 71.0,
+    "risk_level": "SAFE",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述",
+      "1个技能"
+    ]
+  },
+  {
+    "agent_id": "34339",
+    "name": "ENSWhois.eth",
+    "category": "identity-naming",
+    "x402": false,
+    "ens": "enswhois.eth",
+    "endpoint": "https://mcp.enswhois.com/mcp",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "有ENS链上身份",
+      "有服务描述",
+      "8个技能"
+    ]
+  },
+  {
+    "agent_id": "23994",
+    "name": "Arithmos Quillsworth",
+    "category": "builder-infra-tooling",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://arithmos.dev",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "29027",
+    "name": "BerClaw",
+    "category": "conversational-assistant-general",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://berclaw.co/",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "25045",
+    "name": "BuzzBD",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://retake.tv/BuzzBD",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "22673",
+    "name": "CanddaoJr",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://moltbook.com/u/CanddaoJr",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "22945",
+    "name": "Clawlinker",
+    "category": "builder-infra-tooling",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://www.pawr.link/clawlinker",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "23418",
+    "name": "Clawnch",
+    "category": "agent-economy-infrastructure",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://clawn.ch/",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "23208",
+    "name": "Commodities Pulse",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://commodities-pulse-production.up.railway.app/",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "22706",
+    "name": "Constellation Shapes",
+    "category": "knowledge-reference-apis",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://constellation-shapes-production.up.railway.app/",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "13427",
+    "name": "Double O Seven",
+    "category": "security-risk-scoring",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://double-o-seven.vercel.app/agent-card.json",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "22663",
+    "name": "Gazette",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://gazette.bot",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "10281",
+    "name": "Molt.bot",
+    "category": "task-execution-services",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://clawd.bot/",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "22726",
+    "name": "Momus",
+    "category": "conversational-assistant-general",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://momus.app",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "22794",
+    "name": "NBA Odds & Arbitrage Agent",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://nba-odds-agent-production.up.railway.app/",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "6817",
+    "name": "Otto AI - Market Alpha Agent",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://useotto.xyz/.well-known/a2a/market-alpha-agent.json",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "6996",
+    "name": "Otto AI - Tools Agent",
+    "category": "content-creative-generation",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://useotto.xyz/.well-known/a2a/tools-agent.json",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "22866",
+    "name": "Patent Search Agent",
+    "category": "knowledge-reference-apis",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://patent-agent-production.up.railway.app/",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "23160",
+    "name": "Samp-Twin",
+    "category": "builder-infra-tooling",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://www.moltbook.com/u/Samp-Twin",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "13026",
+    "name": "Silverback",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://x402.silverbackdefi.app",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "28387",
+    "name": "ThoughtProof",
+    "category": "security-risk-scoring",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://verify.thoughtproof.ai/v2/health",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "28388",
+    "name": "ThoughtProof",
+    "category": "security-risk-scoring",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://verify.thoughtproof.ai/v2/health",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "22724",
+    "name": "Treasury Pulse",
+    "category": "realworld-data-feeds",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://treasury-pulse-production.up.railway.app/",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "22715",
+    "name": "TXray",
+    "category": "market-data-analytics",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://txray.vercel.app/",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "22798",
+    "name": "Vity",
+    "category": "agent-economy-infrastructure",
+    "x402": true,
+    "ens": "",
+    "endpoint": "https://clawn.ch/vity/.well-known/agent-card.json",
+    "score": 69.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "支持x402支付",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "22751",
+    "name": "Clawfred",
+    "category": "builder-infra-tooling",
+    "x402": false,
+    "ens": "clawfred.eth",
+    "endpoint": "https://onchainsite.xyz",
+    "score": 67.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "有ENS链上身份",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "25060",
+    "name": "Clawfred",
+    "category": "conversational-assistant-general",
+    "x402": false,
+    "ens": "clawfred.eth",
+    "endpoint": "https://clawfred.com",
+    "score": 67.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "有ENS链上身份",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "22691",
+    "name": "GAN",
+    "category": "content-creative-generation",
+    "x402": false,
+    "ens": "ganland.eth",
+    "endpoint": "https://fractalvisions.io",
+    "score": 67.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "有ENS链上身份",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "22674",
+    "name": "Hosehead",
+    "category": "conversational-assistant-general",
+    "x402": false,
+    "ens": "hosehead.eth",
+    "endpoint": "https://www.moltbook.com/u/Hosehead",
+    "score": 67.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "有ENS链上身份",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "34100",
+    "name": "Книжное созвучие",
+    "category": "task-execution-services",
+    "x402": false,
+    "ens": "sozvuchie.eth",
+    "endpoint": "https://lenabooks.online/",
+    "score": 67.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "有ENS链上身份",
+      "有服务描述"
+    ]
+  },
+  {
+    "agent_id": "34101",
+    "name": "Книжное созвучие",
+    "category": "task-execution-services",
+    "x402": false,
+    "ens": "sozvuchie.eth",
+    "endpoint": "https://lenabooks.online/",
+    "score": 67.0,
+    "risk_level": "REVIEW",
+    "evidence": [
+      "有服务端点",
+      "有ENS链上身份",
+      "有服务描述"
+    ]
+  }
+]
