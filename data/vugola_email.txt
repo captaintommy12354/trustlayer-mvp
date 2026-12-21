@@ -1,0 +1,30 @@
+
+
+---
+
+## Vugola 专属邮件（@VadimStrizheus，备用渠道，3 种子无回执后第 1 次/最多 2 次）
+
+Subject: TRUST 信任层 — Vugola 15 龙虾群的 agent 信任分
+
+Hi Vadim,
+
+我们在做 TRUST 信任层：给 agent 算"信任分"（TrustRank 0-100），
+让调用方在调用前知道"这个 agent 靠不靠谱"。
+
+关键是我们不要求你同意才评你（征信模式）：
+基于公开链上数据（ERC-8004、x402 支付、ENS、端点、技能），
+我们已经给 711 个 agent 算了分，其中 Vugola 15 龙虾群相关的 agent 已被采集评估。
+
+Vugola 15 群的 15 个龙虾是我们看到的活体协作样本（多 agent 互协作），
+这类关系正是我们图谱里最值钱的（协作边 + 真人背书）。
+
+你不必做任何事就有分。如果你想：
+1. 提升分数（接入后补充协作/背书关系）
+2. 让被更多调用方看到（挂到 Agent Card）
+3. 修正任何错误
+
+回一个信号（哪怕是"感兴趣"/"问题"/"拒绝原因"），我发对接文档。
+前 30 次查询免费。
+
+后端（demo）：https://trust-x402-backend.yiwo2025.workers.dev/health
+—— TRUST trust layer

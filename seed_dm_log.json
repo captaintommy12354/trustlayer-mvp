@@ -43,10 +43,17 @@
       "talk_ref": "seed_dm_talks.md §3",
       "sent": true,
       "sent_at": "2026-12-19T00:55:00Z",
-      "channel_url": "Gmail yiwo2025@gmail.com → hello@vugolaai.com"
+      "channel_url": "Gmail yiwo2025@gmail.com → hello@vugolaai.com",
+      "backup_contact_1": {
+        "channel": "QQ邮箱（agent 邮箱）",
+        "to": "hello@vugolaai.com",
+        "time": "2026-12-21T18:36:11.219532+00:00",
+        "status": "sent",
+        "messageId": "<mxxlzrmh.f7icchvo@qq.com>",
+        "note": "48h 窗过期无回执，启动备用渠道第 1 次/最多 2 次"
+      }
     }
   ],
   "manual_checklist": "seed_dm_manual_checklist.md（另一台电脑 30 秒操作清单：修 #9 瑕疵 + Gmail 两封 + X DM 备用）",
   "followup": "30 天后（M0 窗口）跑 python run_m0.py 判 passed_M0；种子回'seed'→发对接文档+填 seeds_template.json；没回→换渠道再触达 1 次（最多 2 次）；仍不回→换候选种子。【2026-12-19 新增】链条复盘机制 chain_review.py 已上线：python -m trustlayer.chain_review 自动检查 3 节点（seeds_sent / backend_online / m0_gate）+ 给出下一步动作，每周一面板更新前跑一次。"
 }
-
