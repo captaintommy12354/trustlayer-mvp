@@ -1,0 +1,32 @@
+[
+  {
+    "agent_id": "bigq_1",
+    "name": "MockAgent-A",
+    "endpoint": "https://mocka.example/api",
+    "x402": true,
+    "ens": "mocka.eth",
+    "source": "bigquery_direct",
+    "tx_hash": "bq_bigq_1",
+    "metadata": ""
+  },
+  {
+    "agent_id": "bigq_2",
+    "name": "MockAgent-B",
+    "endpoint": "https://mockb.example/api",
+    "x402": false,
+    "ens": "",
+    "source": "bigquery_direct",
+    "tx_hash": "bq_bigq_2",
+    "metadata": ""
+  },
+  {
+    "agent_id": "bigq_3",
+    "name": "MockAgent-C",
+    "endpoint": "",
+    "x402": false,
+    "ens": "",
+    "source": "bigquery_direct",
+    "tx_hash": "bq_bigq_3",
+    "metadata": ""
+  }
+]
