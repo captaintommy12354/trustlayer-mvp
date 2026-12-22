@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-22T12:59:13.539328+00:00",
+  "account": "21239069@qq.com",
+  "emails_sent": [
+    {
+      "to": "maintainers@altresear.ch",
+      "platform": "8004scan",
+      "subject": "合作提案：TRUST 信任分接入 8004scan（agent 目录加信任分列）",
+      "messageId": "<mxypidy8.kcoxlkmn@qq.com>",
+      "status": "sent",
+      "mx_verified": true,
+      "note": "主动联系 8004scan 运营方，提议目录加信任分列"
+    },
+    {
+      "to": "support@x402hub.ai",
+      "platform": "x402hub",
+      "subject": "合作提案：TRUST 信任分与 x402hub 声誉数据互补",
+      "messageId": "<mxypih37.y4obrdlv@qq.com>",
+      "status": "sent",
+      "mx_verified": true,
+      "note": "主动联系 x402hub，提议信任分与运行指标互补"
+    }
+  ],
+  "strategy": "主动推广（非被动）：直接联系目录站/平台方运营方，MX 验证邮箱避免退信"
+}
