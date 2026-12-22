@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-22T01:04:33.294252+00:00",
+  "account": "21239069@qq.com",
+  "seeds_reply": {
+    "Vugola": "无回执（备用触达第1次已发，退信：hello@vugolaai.com 域名无MX）",
+    "Heyron": "无回执（原始 DM 已发，无回复）",
+    "Felix": "无回执（GitHub issue #9 open，无回复）"
+  },
+  "candidates_reply": "0 条回执（18 条候选邮件均未收到回复）",
+  "bounce_status": {
+    "total_bounces": 60,
+    "latest": "DYOR contact@api.dyor.network 退信（No Mx Record Found，2026-12-22 04:09）",
+    "root_cause": "从 endpoint 拼 contact@xxx.com 多为无效邮箱（域名无MX/邮箱不存在）"
+  },
+  "decision": "停止批量邮件触达，转向有效触达（种子官方渠道/Agent Card挂载/目录站）"
+}

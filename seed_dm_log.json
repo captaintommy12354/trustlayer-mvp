@@ -13,7 +13,8 @@
       "talk_ref": "seed_dm_talks.md §1",
       "sent": true,
       "sent_at": "2026-12-19T00:50:00Z",
-      "channel_url": "Gmail yiwo2025@gmail.com → robby@heyron.ai"
+      "channel_url": "Gmail yiwo2025@gmail.com → robby@heyron.ai",
+      "reply_status": "无回执"
     },
     {
       "agent_id": "felix-001",
@@ -30,7 +31,8 @@
       "talk_ref": "seed_dm_talks.md §2",
       "sent": true,
       "sent_at": "2026-12-18T22:05:22Z",
-      "channel_url": "https://github.com/sausheong/felix/issues/9"
+      "channel_url": "https://github.com/sausheong/felix/issues/9",
+      "reply_status": "无回执（GitHub issue #9 open，无回复）"
     },
     {
       "agent_id": "vugola-group-01",
@@ -50,8 +52,10 @@
         "time": "2026-12-21T18:36:11.219532+00:00",
         "status": "sent",
         "messageId": "<mxxlzrmh.f7icchvo@qq.com>",
-        "note": "48h 窗过期无回执，启动备用渠道第 1 次/最多 2 次"
-      }
+        "note": "48h 窗过期无回执，启动备用渠道第 1 次/最多 2 次",
+        "result": "退信：hello@vugolaai.com 域名无MX或邮箱不存在"
+      },
+      "reply_status": "无回执（备用触达第1次已发，退信确认无有效邮箱）"
     }
   ],
   "manual_checklist": "seed_dm_manual_checklist.md（另一台电脑 30 秒操作清单：修 #9 瑕疵 + Gmail 两封 + X DM 备用）",
