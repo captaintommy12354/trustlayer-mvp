@@ -1,0 +1,33 @@
+{
+  "name": "Otto AI - Trading Agent",
+  "description": "Retired on 2026-10-22. This card exposes no swap, bridge, deposit, withdrawal, or trading service. The trading routes now answer 410. Historical account records and assets have not migrated automatically.",
+  "url": "https://docs.useotto.xyz/acp-swarm/x402",
+  "version": "2.1",
+  "active": false,
+  "status": "retired",
+  "retiredAt": "2026-10-22",
+  "capabilities": {
+    "skills": [],
+    "domains": [
+      "finance/cryptocurrency"
+    ],
+    "protocols": []
+  },
+  "services": [],
+  "replacement": {
+    "scope": "market research and data only",
+    "protocol": "x402",
+    "docs": "https://docs.useotto.xyz/acp-swarm/x402"
+  },
+  "contact": {
+    "twitter": "@useOttoAI",
+    "website": "https://useotto.xyz",
+    "docs": "https://docs.useotto.xyz/acp-swarm/x402"
+  },
+  "_trust_layer": {
+    "query_endpoint": "https://trust-x402-backend.yiwo2025.workers.dev/query",
+    "agent_id": "6940",
+    "name": "Otto AI - Trading Agent",
+    "note": "由 TRUST 信任层挂载的信任查询 skill（协议级被动发现）"
+  }
+}

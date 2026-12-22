@@ -1,0 +1,55 @@
+{
+  "name": "Buyer",
+  "description": "Buyer - marketing AI employee",
+  "url": "https://workagnt.ai/e/buyer-edaa31",
+  "provider": {
+    "organization": "WorkAgnt",
+    "url": "https://workagnt.ai"
+  },
+  "version": "0.3.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "skills": [
+    {
+      "id": "marketing",
+      "name": "Buyer",
+      "description": "Buyer - marketing AI employee",
+      "tags": [
+        "marketing",
+        "regular"
+      ],
+      "examples": [
+        "I have a question",
+        "Report an issue",
+        "Check order status",
+        "Game"
+      ]
+    },
+    {
+      "id": "trust_query",
+      "name": "Trust Query",
+      "description": "Query the TRUST trust layer for this agent's TrustRank score (0-100) + reasoning (vouches, real collaboration edges, complaint rate, human vouch). Paid query via x402 (USDC on Base, $0.005). First 30 queries free. Endpoint: https://trust-x402-backend.yiwo2025.workers.dev/query",
+      "tags": [
+        "trust",
+        "trust_rank",
+        "x402",
+        "verification",
+        "a2a"
+      ]
+    }
+  ],
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "_trust_layer": {
+    "query_endpoint": "https://trust-x402-backend.yiwo2025.workers.dev/query",
+    "agent_id": "32965",
+    "name": "Buyer",
+    "note": "由 TRUST 信任层挂载的信任查询 skill（协议级被动发现）"
+  }
+}

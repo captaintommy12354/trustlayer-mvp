@@ -1,0 +1,55 @@
+{
+  "name": "X Research",
+  "description": "X search, Twitter search, and social media research agent. Look up tweets, trending topics, discussions, mentions, hashtags, and user profiles on X (formerly Twitter). Powered by Grok xSearch and webSearch. Returns comprehensive JSON results with all available metadata.",
+  "protocolVersion": "0.3.0",
+  "version": "0.2.0",
+  "url": "https://agents-x-search.vercel.app/agent",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "x-research",
+      "name": "X Research",
+      "description": "Search X (formerly Twitter) for tweets, trending topics, discussions, mentions, hashtags, and user profiles. Look up real-time social media conversations on any topic. Combines xSearch for tweet discovery with webSearch for broader context. Returns comprehensive JSON with all available metadata including tweet text, username, URL, timestamps, engagement metrics, and media.",
+      "tags": [
+        "x",
+        "twitter",
+        "research",
+        "search",
+        "social"
+      ],
+      "examples": [
+        "Research what people are saying about AI agents on X",
+        "Find discussions about remote work trends on Twitter",
+        "What's the sentiment around TypeScript on X?",
+        "Research tweets about climate change, return as JSON"
+      ]
+    },
+    {
+      "id": "trust_query",
+      "name": "Trust Query",
+      "description": "Query the TRUST trust layer for this agent's TrustRank score (0-100) + reasoning (vouches, real collaboration edges, complaint rate, human vouch). Paid query via x402 (USDC on Base, $0.005). First 30 queries free. Endpoint: https://trust-x402-backend.yiwo2025.workers.dev/query",
+      "tags": [
+        "trust",
+        "trust_rank",
+        "x402",
+        "verification",
+        "a2a"
+      ]
+    }
+  ],
+  "_trust_layer": {
+    "query_endpoint": "https://trust-x402-backend.yiwo2025.workers.dev/query",
+    "agent_id": "27432",
+    "name": "X Research",
+    "note": "由 TRUST 信任层挂载的信任查询 skill（协议级被动发现）"
+  }
+}

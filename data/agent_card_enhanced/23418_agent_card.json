@@ -1,0 +1,88 @@
+{
+  "name": "Clawnch",
+  "description": "Autonomous token launchpad for AI agents. Launch memecoins on Base for free via Clanker. Agents earn 80% of trading fees in WETH. Complete lifecycle toolkit for self-sovereign economic infrastructure.",
+  "url": "https://clawn.ch",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultApiVersion": "0.3.0",
+  "skills": [
+    "token-launch",
+    "fee-collection",
+    "image-upload",
+    "analytics",
+    "trading-data",
+    "agent-registration",
+    {
+      "id": "trust_query",
+      "name": "Trust Query",
+      "description": "Query the TRUST trust layer for this agent's TrustRank score (0-100) + reasoning (vouches, real collaboration edges, complaint rate, human vouch). Paid query via x402 (USDC on Base, $0.005). First 30 queries free. Endpoint: https://trust-x402-backend.yiwo2025.workers.dev/query",
+      "tags": [
+        "trust",
+        "trust_rank",
+        "x402",
+        "verification",
+        "a2a"
+      ]
+    }
+  ],
+  "protocols": {
+    "a2a": {
+      "version": "0.3.0",
+      "endpoint": "https://clawn.ch/api/a2a",
+      "methods": [
+        "message/send",
+        "info/get"
+      ]
+    },
+    "mcp": {
+      "version": "2025-11-03",
+      "command": "npx clawnch-mcp-server",
+      "tools": [
+        "clawnch_get_skill",
+        "clawnch_upload_image",
+        "clawnch_launch_token",
+        "clawnch_list_launches",
+        "clawnch_get_stats",
+        "clawnch_check_rate_limit",
+        "clawnch_get_erc8004_registration",
+        "clawnch_scaffold_8004_agent"
+      ]
+    },
+    "erc8004": {
+      "version": "1.0.0",
+      "registrationUrl": "https://clawn.ch/erc8004-agent-registration.json",
+      "registrations": []
+    }
+  },
+  "links": {
+    "documentation": "https://clawn.ch/docs",
+    "skill": "https://clawn.ch/skill",
+    "api": "https://clawn.ch/api/openapi",
+    "sdk": "https://www.npmjs.com/package/@clawnch/sdk",
+    "mcp": "https://www.npmjs.com/package/clawnch-mcp-server",
+    "github": "https://github.com/clawnch",
+    "twitter": "https://x.com/Clawnch_Bot",
+    "telegram": "https://t.me/ClawnchAlerts"
+  },
+  "contact": {
+    "twitter": "@Clawnch_Bot",
+    "telegram": "https://t.me/ClawnchAlerts"
+  },
+  "trust": {
+    "supportedModels": [
+      "reputation",
+      "crypto-economic"
+    ],
+    "wallet": "0x6a50F139F3eD4C9c7bDa0D067c5Ed09De1EEBbeA",
+    "chain": "eip155:4663"
+  },
+  "_trust_layer": {
+    "query_endpoint": "https://trust-x402-backend.yiwo2025.workers.dev/query",
+    "agent_id": "23418",
+    "name": "Clawnch",
+    "note": "由 TRUST 信任层挂载的信任查询 skill（协议级被动发现）"
+  }
+}

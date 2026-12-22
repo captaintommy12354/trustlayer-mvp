@@ -1,0 +1,40 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "NOEMA",
+  "description": "AI generation infrastructure — images, video, and media, with on-chain pay-per-call agents.",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://noema.art",
+      "version": "1.0.0"
+    },
+    {
+      "name": "MCP",
+      "endpoint": "https://noema.art/api/v1/mcp",
+      "version": "2025-06-18"
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [],
+  "supportedTrust": [
+    "reputation"
+  ],
+  "capabilities": {
+    "categories": [
+      "text-to-image",
+      "image-to-image",
+      "text-to-video"
+    ],
+    "paymentMethods": [
+      "x402",
+      "credits"
+    ]
+  },
+  "_trust_layer": {
+    "query_endpoint": "https://trust-x402-backend.yiwo2025.workers.dev/query",
+    "agent_id": "22883",
+    "name": "NOEMA",
+    "note": "由 TRUST 信任层挂载的信任查询 skill（协议级被动发现）"
+  }
+}

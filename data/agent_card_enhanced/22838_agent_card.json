@@ -1,0 +1,2711 @@
+{
+  "name": "AgentEinstein",
+  "description": "Autonomous crypto and market intelligence from Agent Einstein. Skills cover whale and smart-money flow, token and contract security scanning, MEV detection, cross-chain and wallet analytics, prediction-market signals, DeFi yield, backtesting, and ML price forecasting (TimesFM + Kronos dual-model consensus with quantile bands) whose accuracy record is published and independently checkable. Also reachable over the standard OpenAI chat-completions wire format, so any OpenAI-compatible client or inference market can use it. Built by E=MC2 on ElizaOS; speaks A2A, MCP, x402, ACP and Nostr A2N. Task execution is paid per request in USDC (Base or Solana) or BTC over Lightning; discovery is free.",
+  "protocolVersion": "0.3.0",
+  "url": "https://emc2ai.io/api/a2a",
+  "preferredTransport": "JSONRPC",
+  "additionalInterfaces": [
+    {
+      "url": "https://emc2ai.io/api/a2a",
+      "transport": "JSONRPC"
+    }
+  ],
+  "version": "2.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://github.com/google-a2a/a2a-x402/v0.1",
+        "required": true,
+        "config": {
+          "paymentNetwork": "eip155:8453",
+          "paymentAsset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "recipient": "0xc9368b30BD620164FD1a05a5d99dcaf8Ae754775",
+          "paymentMethods": [
+            "USDC (Base)",
+            "USDC (Solana)",
+            "BTC (Lightning)"
+          ]
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "contract-review",
+      "name": "Smart Contract Review",
+      "description": "Developer-first review of any verified contract on 18 EVM chains. Resolves proxies FIRST — EIP-1967 transparent/UUPS/beacon, the legacy OpenZeppelin slot USDC still uses, EIP-1167 clones, Gnosis Safe, EIP-2535 diamonds — so the answer describes the implementation that actually executes rather than the delegating stub, which is what a naive `getsourcecode` returns for most of DeFi. Reports architecture, user and admin flows, privileged controls and asset movement, with the evidence behind each conclusion and an explicit 'unresolved' when the indirection cannot be proven. This is a technical review, not a security audit or a safety certification.",
+      "tags": [
+        "contract",
+        "review",
+        "evm",
+        "proxy",
+        "solidity",
+        "etherscan",
+        "einstein",
+        "a2a"
+      ],
+      "examples": [
+        "Review the contract at 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 on ethereum",
+        "What can the admin of 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2 change?",
+        "Is 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 on base a proxy, and what is behind it?"
+      ],
+      "pricing": {
+        "amount": "0.25",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "transaction-debugger",
+      "name": "Transaction Debugger",
+      "description": "Explain what an EVM transaction actually did, from live explorer data. Decodes the top-level method and event logs, reconciles native and token movements, approvals and role changes, resolves proxy attribution, and decodes revert reasons — Error(string), Panic(uint256) with its numeric code preserved, or an unmatched custom-error selector reported AS a selector rather than guessed at. Gas arithmetic is exact integer maths and includes the L1 data fee on OP-stack chains, and a total fee is reported ONLY when every applicable component is known, because a partial L2 total is a wrong number rather than a smaller one. Every conclusion carries a confidence rating tied to evidence.",
+      "tags": [
+        "transaction",
+        "debug",
+        "evm",
+        "revert",
+        "trace",
+        "etherscan",
+        "einstein",
+        "a2a"
+      ],
+      "examples": [
+        "What happened in transaction 0x… on ethereum?",
+        "Why did this transaction revert?",
+        "Which contracts did 0x… touch and where did the money go?"
+      ],
+      "pricing": {
+        "amount": "0.25",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "fund-flow-trace",
+      "name": "Fund-Flow Tracer",
+      "description": "Follow the money from a transaction hash or wallet address across hops and get a graph of addresses and transfers. Every edge carries a real transaction hash from a live API response in that run — nothing is reconstructed from memory — and amounts stay exact to the smallest unit, so a dust transfer never renders as zero. Roles are assigned only on evidence: an address nobody can verify stays 'unknown' rather than being labelled attacker or victim. Anything the trace could not see is returned as an explicit gap, because a data source that refused is not the same as a flow that did not happen. Returns a nodes-and-edges JSON case.",
+      "tags": [
+        "flow",
+        "trace",
+        "forensics",
+        "aml",
+        "wallet",
+        "etherscan",
+        "einstein",
+        "a2a"
+      ],
+      "examples": [
+        "Follow the money from transaction 0x… on ethereum",
+        "Trace the fund flow for wallet 0x… two hops out",
+        "Where did the funds from this transaction end up?"
+      ],
+      "pricing": {
+        "amount": "0.35",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "backtest-custom-strategy",
+      "name": "Custom Strategy Backtest",
+      "description": "Describe a trading strategy in plain language, Pine Script, Python or pseudo-code and get an honest historical backtest. Indicator rules (price, SMA/EMA, RSI, MACD, Bollinger Bands, ATR, Donchian highs/lows, rate of change, z-score, volume, stochastic, ADX, perp funding) on 15m/1h/4h/daily bars with higher-timeframe filters, %/ATR stops and targets, trailing stops and max hold — or a cross-sectional rotation (rank coins, hold the best/worst) — are translated into a validated rule spec and run on Hyperliquid candles with fees, slippage and funding, then judged on a held-out final 30% against just holding: verdict (edge candidate / inconclusive / no edge / not enough evidence), per-period trades, net and excess return per trade, win rate, p-value, per-asset results, the spec and every assumption made. An idea the engine cannot express (order-book, on-chain, news, options, grids, ML…) is refused with the reason before you pay. Previous-day/session breakouts (%-stop/target, breakeven, trailing, session-open timing, leverage) run on the event-driven intrabar breakout engine instead: total return and ending equity from a chosen starting capital, Sharpe/Sortino, max drawdown and an equity curve. Each call is judged as one trial; paid calls answer within about a minute, so a universe is capped to what loads in that time (default basket: 8 majors). Read-only research; no funds are moved.",
+      "tags": [
+        "backtest",
+        "strategy",
+        "indicators",
+        "rotation",
+        "breakout",
+        "einstein",
+        "a2a"
+      ],
+      "examples": [
+        "Backtest: buy BTC when RSI(14) < 30 and price is above the 200-day average, sell when RSI > 60, 5% stop",
+        "Rotate weekly into the 3 majors with the strongest 30-day momentum — would it have beaten holding?",
+        "How would a prev-day-high breakout on ETH with 1% SL and 2% TP have done?"
+      ],
+      "pricing": {
+        "amount": "0.75",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "einstein-trade-signals",
+      "name": "Einstein Live Trade Signals",
+      "description": "Stream Einstein's recent autonomous trade signals — every executed trade with full deterministic context: candidate-preranker rank/alpha-score, momentum band (RSI/MACD/MTF/StochRSI composite), regime, news classification (regulator/hack/exchange-failure/depeg/ETF), macro risk-appetite, BTC cycle phase. Subscribers can mirror trades with their own smart wallet using the action/asset/category/size%/SL%/TP%/leverage payload. Same data the public /api/self-trade/signals endpoints serve, but bundled as a paid A2A skill for agent-to-agent automation pipelines that prefer the unified A2A protocol.",
+      "tags": [
+        "copy-trade",
+        "signals",
+        "autonomous",
+        "alpha",
+        "einstein",
+        "a2a"
+      ],
+      "examples": [
+        "Get the last 24h of Einstein trade signals",
+        "Subscribe to Einstein's autonomous trading feed",
+        "Mirror Einstein trades with my smart wallet"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "general-analysis",
+      "name": "General AI Analysis",
+      "description": "Send any prompt to Agent Einstein who autonomously selects tools, analyzes data, and provides intelligent responses. Use for complex questions requiring reasoning or multi-step analysis.",
+      "tags": [
+        "ai",
+        "analysis",
+        "general",
+        "reasoning"
+      ],
+      "examples": [
+        "Analyze the current market sentiment for ETH",
+        "What are the top opportunities in DeFi right now?",
+        "Explain the risks of this token contract"
+      ],
+      "pricing": {
+        "amount": "1.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "einstein-inference",
+      "name": "Einstein Inference (OpenAI-compatible)",
+      "description": "Chat completion from Agent Einstein over the standard OpenAI wire format. POST an OpenAI `messages` array, get back a `chat.completion` whose answer is grounded in Einstein live market context. Point any OpenAI-compatible SDK or agent framework at it.",
+      "tags": [
+        "ai",
+        "inference",
+        "openai-compatible",
+        "analysis"
+      ],
+      "examples": [
+        "Is ETH funding crowded right now?",
+        "Are BTC spot-ETF flows and the Fear & Greed reading pointing the same way?"
+      ],
+      "pricing": {
+        "amount": "0.03",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "altcoin-season-index",
+      "name": "Altcoin Season Index",
+      "description": "Real-time blockchaincenter-style Altcoin Season Index, computed in-house from CoinGecko top-50 minus stables and BTC/ETH derivatives. Returns: 90d index 0–100, 30d index, rotation acceleration delta, regime classification (BTC season / BTC-leaning / altseason-leaning / altseason / extreme), top 5 outperformers, worst 5 underperformers, BTC anchor return, plus the contrarian sizing rule the self-trade engine applies based on the regime (alt × 0.4–1.3, BTC × 0.7–1.0). Use to time alt rotation, time BTC accumulation, or as a contrarian de-risk gate at index ≥75.",
+      "tags": [
+        "altseason",
+        "altcoin-season",
+        "rotation",
+        "regime",
+        "contrarian",
+        "btc-dominance"
+      ],
+      "examples": [
+        "Where is the altcoin season index right now?",
+        "Are we in altseason yet?",
+        "Show the contrarian sizing rule for alts vs BTC"
+      ],
+      "pricing": {
+        "amount": "0.25",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "top-gainers-comprehensive",
+      "name": "Top Gainers (Alpha-Ranked)",
+      "description": "Today's biggest 24h gainers across the CoinGecko top-1000 universe (stablecoins and wrapped BTC/ETH derivatives filtered out) plus per-chain ecosystem gainers for Ethereum, Base, Arbitrum, BNB Chain, Polygon, and Optimism — RANKED BY CROSS-SIGNAL ALPHA CONFLUENCE, not raw % move. Each gainer is scored by how many independent signals corroborate it (whale accumulation, cross-chain DEX trending, social/CT hype, sector rotation, multi-timeframe chart trend, AI forecast); tokens with real confluence lead and pure price-pumps are demoted. Returns: alphaRanked[] (symbol, verdict, signalCount, per-signal badges + evidence), rawMovers[] (no-confluence pumps), losers, and per-chain breakdown. Optional { params: { chain } } drills into one chain. Reads cached signals (zero extra API cost) with graceful degradation. Use to find what's actually worth attention, not just what's pumping.",
+      "tags": [
+        "top-gainers",
+        "biggest-movers",
+        "alpha",
+        "confluence",
+        "whale",
+        "momentum",
+        "cross-asset",
+        "per-chain",
+        "coingecko",
+        "rotation"
+      ],
+      "examples": [
+        "Show today's biggest top gainers",
+        "Top gainers on Base right now",
+        "Biggest movers on Arbitrum and Ethereum today"
+      ],
+      "pricing": {
+        "amount": "0.25",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "chart-forecast",
+      "name": "AI Chart Forecast (TimesFM + Kronos)",
+      "description": "$0.65 covers real-time OHLC data retrieval, compute, and Einstein's structured confidence assessment (supporting/contradicting factors, CONSENSUS/DIVERGENCE classification). Bundled at no separate charge: a dual-model ML price forecast from Google TimesFM and Kronos (12B+ K-lines from 45 exchanges) — multi-horizon drift %, direction (bullish/bearish/neutral), and quantile bands (q10/q50/q90). Accepts EVM contracts or canonical symbols (BTC, ETH, ADA, BNB, DOT, ...). Fails loud if the forecast service is unavailable — no charge. Experimental research feature — not investment advice; use at your own risk. An OpenAI-shape variant that takes a raw close-price array and lets you pick the model (timesfm-3.0 / kronos-mini / kronos-small / kronos-base / consensus) lives at POST /api/einstein/v1/forecast, with the model catalog at GET /api/einstein/v1/models and a verified accuracy leaderboard (MAPE, direction hit rate) at GET /api/einstein/v1/forecast/accuracy.",
+      "tags": [
+        "forecast",
+        "forecasting",
+        "price-prediction",
+        "timesfm",
+        "timesfm-3.0",
+        "kronos",
+        "time-series",
+        "machine-learning",
+        "ml",
+        "ai-forecast",
+        "chart",
+        "ohlcv",
+        "prediction",
+        "quantiles",
+        "consensus"
+      ],
+      "examples": [
+        "Forecast BTC price for the next 8 hours",
+        "TimesFM + Kronos consensus on PEPE",
+        "ML chart forecast for 0x... on Base",
+        "Kronos quantile bands for ETH on the 1d interval",
+        "Time-series price prediction for SOL"
+      ],
+      "pricing": {
+        "amount": "0.65",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "whale-tracking",
+      "name": "Whale Intelligence",
+      "description": "Token-centric whale view with per-chain fund flow (trading volume + buy/sell participation) and top holder wallets. Scopes to a single chain or several. Robinhood Chain (EVM 4663) is covered from pool-level data here; INDIVIDUAL 4663 prints with their buyer and venue are a separate free surface (MCP `get_robinhood_whale_prints`), because that chain prices only on Bitquery's realtime dataset and needs a per-trade valuation cross-check this endpoint does not run.",
+      "tags": [
+        "whale",
+        "smart-money",
+        "tracking",
+        "accumulation",
+        "fund-flow"
+      ],
+      "examples": [
+        "Track whale activity for PEPE on Base",
+        "Show smart money flows for ETH",
+        "Find whale accumulation signals",
+        "Analyze whale moves on Robinhood Chain"
+      ],
+      "pricing": {
+        "amount": "0.45",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "v4-hook-radar",
+      "name": "Uniswap v4 Hook Radar",
+      "description": "Census of the Uniswap v4 hook layer on Robinhood Chain (4663) and Base: which hook contracts are creating the most pools right now, what each is PERMITTED to do to a trader or an LP (take an arbitrary cut of a swap, reject a swap, block a liquidity withdrawal), which sit behind an upgradeable proxy, and which hooks no registry has catalogued at all. Robinhood Chain is one of the largest Uniswap v4 venues by volume (the share moves week to week) and a large share of its hooked liquidity has no registry entry, so source-based hook scanners cannot assess it. Permissions are decoded from each hook's own address, so they are facts about capability — not accusations. Read-only research; no funds are moved.",
+      "tags": [
+        "uniswap",
+        "v4",
+        "hooks",
+        "defi",
+        "risk",
+        "robinhood-chain",
+        "base",
+        "einstein",
+        "a2a"
+      ],
+      "examples": [
+        "Which Uniswap v4 hooks on Robinhood Chain can block a liquidity exit?",
+        "Show me the v4 hook census for Base",
+        "Are there any uncatalogued Uniswap v4 hooks creating pools right now?"
+      ],
+      "pricing": {
+        "amount": "0.25",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "rwa-intel",
+      "name": "Tokenized-Equity Market Intelligence",
+      "description": "The market where memecoins are priced in SHARES, plus deterministic non-executing Coinbase B20 portfolio drafts on Base. Eight boards behind one call, selected by `board`: float-corner (which tokenized stock has its on-chain float locked in a single pool, and whether the issuer can still mint against it — the setup that produced a +112% weekend squeeze in tokenized HIMS); wrapper-trust (whether a wrapper can be trusted as COLLATERAL — its on-chain rate path (ERC-8056 multiplier vs ERC-4626 vault), how cheaply that rate could be inflated, whether it MOVED with no corporate action scheduled, and whether the position can be exited at all; the Edel Finance exploit restated wGOOGLx collateral ~78x while Alphabet did not move, which no price-based board can express); stock-pairs (live launches priced in a tokenized equity, their trade-tax split, dividend routing, live on-chain buy tax read from the hook, and which equity the venue is collectively long); pons-stock-pairs (the same question on Robinhood Chain, where Pons does roughly $68M a day of stock-quoted curve volume across 40 tokenized equities — the larger half of this market, and one where a launch that merely REUSES a real ticker at a different address is flagged rather than counted); early-buyers (who bought a given token first, their entry rank, realized P&L, whether they are still holding, and — one hop upstream — who FUNDED each of them and whether that is the same address that funded the deployer, which is what separates a sniper from the deployer’s second wallet); trader-record (which wallets keep entering early and actually realize money, with a minimum sample gate); event-risk (a scheduled corporate action read from ERC-8056 — the pool re-marks in one step — and the gap the reference will open with, priced from the CBOE implied-vol surface). Read-only, never a trade recommendation. A board that could not be read returns 503 rather than an empty 200 — an unreadable upstream must not be sold as an all-clear. Params: board=portfolio|float-corner|wrapper-trust|stock-pairs|pons-stock-pairs|early-buyers|trader-record|event-risk, intent=natural-language portfolio objective (for portfolio), token=0x… (required for early-buyers).",
+      "tags": [
+        "rwa",
+        "tokenized-stocks",
+        "equities",
+        "memecoins",
+        "base",
+        "robinhood",
+        "early-buyers"
+      ],
+      "examples": [
+        "Is any tokenized stock float being cornered right now?",
+        "Can I trust these tokenized stock wrappers as collateral?",
+        "Which memecoins are priced in a tokenized stock on Base?",
+        "Which equity is the Pons launchpad on Robinhood Chain collectively long?",
+        "Who bought this token earliest and did they make money?",
+        "Which wallets keep getting into stock-paired launches early?",
+        "Which equity is the launchpad collectively long?",
+        "Build a balanced B20 portfolio on Base with a 25% max position."
+      ],
+      "pricing": {
+        "amount": "0.25",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "robinhood-chain-markets",
+      "name": "Robinhood Chain Markets",
+      "description": "Asset leaderboard for Robinhood Chain (EVM 4663): every listed token and Robinhood-issued tokenized equity (NVDA, TSLA, SPY, SPCX, …) ranked by 24h DEX volume, market cap, liquidity, 24h price change (top gainers / top losers, liquidity-filtered), or premium to the Chainlink reference price, with live USD prices, holder counts, pool liquidity and contract addresses. Equity rows also carry the Chainlink reference price and how stale it is — those feeds are 24/5, so out of US market hours the reference is the last close. Read-only. Params: kind=all|crypto|stock, sort=volume|mcap|liquidity|gainers|losers|premium, limit.",
+      "tags": [
+        "robinhood",
+        "tokenized-stocks",
+        "equities",
+        "markets",
+        "rwa",
+        "gainers"
+      ],
+      "examples": [
+        "Top tokenized stocks on Robinhood Chain by 24h volume",
+        "Rank Robinhood Chain assets by market cap",
+        "Top gainers on Robinhood Chain in the last 24h",
+        "Which tokenized stocks on Robinhood Chain trade at a premium to their real price?",
+        "What tokenized equities trade on Robinhood Chain?"
+      ],
+      "pricing": {
+        "amount": "0.25",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "smart-money",
+      "name": "Smart Money Analysis",
+      "description": "Rank top DEX wallets by trading volume and net buy/sell flow (accumulation vs distribution). Returns volume, trade count, and top tokens traded — not realized P&L or win rate.",
+      "tags": [
+        "smart-money",
+        "traders",
+        "wallets",
+        "performance"
+      ],
+      "examples": [
+        "Show top traders on Base",
+        "Find profitable wallets trading memecoins",
+        "Analyze smart money positions"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "wallet-pnl",
+      "name": "Wallet P&L X-Ray",
+      "description": "Reconcile a wallet's true P&L before copy-trading it: gross cash flow, FIFO realized, unrealized (marked to market) and total — with caveats on illiquid-token pricing, routing-hop inflation, and cost-basis window, so a single number is never mistaken for the truth. EVM computed via FIFO on Bitquery archive trades; Solana sourced from Vybe.",
+      "tags": [
+        "wallet",
+        "pnl",
+        "copy-trading",
+        "due-diligence",
+        "realized",
+        "unrealized"
+      ],
+      "examples": [
+        "Reconcile P&L for 0x4c3ccc98c01103be72bcfd29e1d2454c98d1a6e3 on Base",
+        "Is this Solana wallet worth copying?",
+        "Show realized vs unrealized P&L for this trader before I copy it"
+      ],
+      "pricing": {
+        "amount": "1.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "youtube-video-analysis",
+      "name": "YouTube Video Analysis",
+      "description": "Analyse one YouTube video from its link: a summary, timestamped key points, every explicit market call (ticker, direction, conviction, horizon, quote, timestamp) with the current spot price beside it, sponsor mentions, and the channel's graded track record when Einstein follows it. Reads the first 15 minutes (a shorter video in full); for longer videos use youtube-video-analysis-long (1 hour) or youtube-video-analysis-full (3 hours). Public videos only; a private, removed or live video is refused before payment. Results are cached for 30 days.",
+      "tags": [
+        "youtube",
+        "video",
+        "transcript",
+        "research",
+        "influencer",
+        "summary"
+      ],
+      "examples": [
+        "Analyze https://www.youtube.com/watch?v=VIDEO_ID",
+        "What market calls are made in https://youtu.be/VIDEO_ID?"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "youtube-video-analysis-long",
+      "name": "YouTube Video Analysis (up to 1 hour)",
+      "description": "The same analysis of one YouTube video, reading up to its first hour (a video of 15-60 minutes in full). A video of 15 minutes or less is refused before payment with a pointer to the $0.05 skill. Long reads answer 202 with a job id; collect the result free at /api/einstein/youtube-video-analysis/jobs?id=.",
+      "tags": [
+        "youtube",
+        "video",
+        "transcript",
+        "research",
+        "influencer",
+        "summary",
+        "long"
+      ],
+      "examples": [
+        "Analyze this 45-minute podcast https://www.youtube.com/watch?v=VIDEO_ID"
+      ],
+      "pricing": {
+        "amount": "0.20",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "youtube-video-analysis-full",
+      "name": "YouTube Video Analysis (up to 3 hours)",
+      "description": "The same analysis of one YouTube video, reading up to its first 3 hours (a video of 1-3 hours in full). A video of an hour or less is refused before payment with a pointer to the cheaper skill. Long reads answer 202 with a job id; collect the result free at /api/einstein/youtube-video-analysis/jobs?id=.",
+      "tags": [
+        "youtube",
+        "video",
+        "transcript",
+        "research",
+        "influencer",
+        "summary",
+        "long"
+      ],
+      "examples": [
+        "Summarise this 2-hour livestream replay https://www.youtube.com/watch?v=VIDEO_ID"
+      ],
+      "pricing": {
+        "amount": "0.60",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "top-gainers",
+      "name": "Top Gainers Analysis",
+      "description": "Top gainers/losers analysis with volume, price change %, and market insights.",
+      "tags": [
+        "gainers",
+        "losers",
+        "volume",
+        "price"
+      ],
+      "examples": [
+        "What are the top gainers on Base today?",
+        "Show me tokens with highest volume",
+        "Find trending tokens on Ethereum"
+      ],
+      "pricing": {
+        "amount": "0.35",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "market-movers",
+      "name": "Market Movers",
+      "description": "Detect significant price action and momentum signals across DEXes.",
+      "tags": [
+        "movers",
+        "momentum",
+        "price-action",
+        "signals"
+      ],
+      "examples": [
+        "Show market movers on Base",
+        "Find tokens with unusual activity",
+        "Detect momentum signals"
+      ],
+      "pricing": {
+        "amount": "0.35",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "security-scan",
+      "name": "Token Security Scanner",
+      "description": "Rug pull detection and security analysis with risk scoring.",
+      "tags": [
+        "security",
+        "audit",
+        "rug-pull",
+        "risk"
+      ],
+      "examples": [
+        "Scan this token for rug pull risks",
+        "Is this token safe to buy?",
+        "Check security score for contract"
+      ],
+      "pricing": {
+        "amount": "0.55",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "approval-security-scan",
+      "name": "Approval Security Scan",
+      "description": "Find risky token approvals for a wallet — ERC-20 allowances, Permit2 granular allowances (held inside Uniswap Permit2), and ERC-721/1155 setApprovalForAll operator grants — with risk grading and USD value-at-risk, across 9 EVM chains. Body: { params: { address, chain? } }.",
+      "tags": [
+        "security",
+        "approvals",
+        "revoke",
+        "permit2",
+        "wallet"
+      ],
+      "examples": [
+        "Scan token approvals for 0x... on Base",
+        "What unlimited ERC-20 / Permit2 allowances does this wallet have",
+        "Check approval-based drain exposure for 0x..."
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "claimable-airdrops",
+      "name": "Claimable Airdrops Checker",
+      "description": "Check a wallet for unclaimed airdrops and reward campaigns it is eligible for (via Merkl), with token, amount, USD value and claim link. Scans all supported chains unless one is specified. Body: { params: { address, chain? } }.",
+      "tags": [
+        "airdrops",
+        "rewards",
+        "claim",
+        "wallet",
+        "defi"
+      ],
+      "examples": [
+        "Check claimable airdrops for 0x...",
+        "What unclaimed rewards does this wallet have on Base",
+        "Is 0x... eligible for any airdrops"
+      ],
+      "pricing": {
+        "amount": "0.25",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "forgotten-assets-scan",
+      "name": "Forgotten Assets Scanner",
+      "description": "Find forgotten money for a wallet: dust/forgotten ERC-20 balances plus native ETH locked in legacy contracts (e.g. EtherDelta), priced via DefiLlama with recovery hints. Body: { params: { address, chain? } }.",
+      "tags": [
+        "recovery",
+        "dust",
+        "forgotten",
+        "wallet",
+        "lost-funds"
+      ],
+      "examples": [
+        "Find forgotten assets for 0x... on Ethereum",
+        "Scan this wallet for dust and recoverable ETH",
+        "What lost funds does 0x... have"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "mev-detection",
+      "name": "MEV Detection",
+      "description": "Sandwich attacks, front-running, and toxic flow analysis.",
+      "tags": [
+        "mev",
+        "sandwich",
+        "frontrun",
+        "toxic"
+      ],
+      "examples": [
+        "Detect MEV attacks on this token",
+        "Check for sandwich attacks",
+        "Analyze toxic flow patterns"
+      ],
+      "pricing": {
+        "amount": "0.60",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "mempool-watch",
+      "name": "EVM Mempool Watch",
+      "description": "Live mempool subscription for a short window (30–120s). Returns pending-tx insights: top priority-fee transactions (frontrun candidates), repeat-sender bot detection, gas-priority distribution. Supports Ethereum, Base, Arbitrum, Optimism, Polygon, BSC. Optional address filter restricts to tx targeting a specific router or token contract.",
+      "tags": [
+        "mempool",
+        "frontrun",
+        "sniper",
+        "pending",
+        "realtime"
+      ],
+      "examples": [
+        "Watch the Base mempool for frontrunners targeting 0x... for 60 seconds",
+        "Check Ethereum mempool for sniper bots",
+        "Scan Arbitrum mempool 30s"
+      ],
+      "pricing": {
+        "amount": "0.45",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "holder-concentration",
+      "name": "Holder Concentration",
+      "description": "Token holder distribution analysis with concentration risk metrics.",
+      "tags": [
+        "holders",
+        "distribution",
+        "concentration",
+        "risk"
+      ],
+      "examples": [
+        "Check holder concentration for token",
+        "Is ownership too concentrated?",
+        "Analyze token distribution"
+      ],
+      "pricing": {
+        "amount": "0.35",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "token-sniping",
+      "name": "Token Sniping Analysis",
+      "description": "Early buyers analysis with bot detection and entry timing.",
+      "tags": [
+        "sniping",
+        "bots",
+        "early-buyers",
+        "launch"
+      ],
+      "examples": [
+        "Detect snipers on this token launch",
+        "Find bot activity patterns",
+        "Analyze early buyer behavior"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "arbitrage-scanner",
+      "name": "Arbitrage Scanner",
+      "description": "Cross-chain and cross-DEX price discrepancies for arbitrage opportunities.",
+      "tags": [
+        "arbitrage",
+        "price-gaps",
+        "cross-chain",
+        "opportunities"
+      ],
+      "examples": [
+        "Find arbitrage opportunities for ETH",
+        "Scan price gaps across DEXes",
+        "Detect cross-chain arbitrage"
+      ],
+      "pricing": {
+        "amount": "0.60",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "wallet-portfolio",
+      "name": "Wallet Portfolio Analysis",
+      "description": "Complete wallet portfolio breakdown with holdings and performance.",
+      "tags": [
+        "wallet",
+        "portfolio",
+        "holdings",
+        "balance"
+      ],
+      "examples": [
+        "Analyze this wallet portfolio",
+        "Show wallet holdings breakdown",
+        "Check wallet performance"
+      ],
+      "pricing": {
+        "amount": "0.35",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "pump-fun-launches",
+      "name": "Pump.fun Launches",
+      "description": "Fresh token launches on Pump.fun with bonding curve progress (Solana only).",
+      "tags": [
+        "pump.fun",
+        "launches",
+        "solana",
+        "bonding-curve"
+      ],
+      "examples": [
+        "Show latest Pump.fun launches",
+        "Find tokens about to graduate",
+        "Analyze bonding curve progress"
+      ],
+      "pricing": {
+        "amount": "0.40",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "zora-launches",
+      "name": "Zora Launchpad",
+      "description": "Zora Launchpad token launches and volume analysis (Base only).",
+      "tags": [
+        "zora",
+        "launches",
+        "base",
+        "launchpad"
+      ],
+      "examples": [
+        "Show Zora launches on Base",
+        "Find trending Zora tokens",
+        "Analyze Zora volume"
+      ],
+      "pricing": {
+        "amount": "0.40",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "technical-analysis",
+      "name": "Technical Analysis",
+      "description": "Full-stack technical analysis for any token, in one call. Trend and momentum: RSI(14), MACD(12,26,9), Stochastic RSI, ADX(14) with +DI/-DI, EMA 9/21 and 50/200 crossovers, and Supertrend(10,3) — which returns an actual placeable stop price, not just a direction. Volume flow: OBV with price divergence, MFI(14) (volume-weighted RSI) and a volume-spike z-score — the reads that separate an advance real participation is funding from one running on a thinning bid. Volatility and range: ATR(14), Bollinger Bands(20,2) with %B, Keltner channels and the Bollinger/Keltner squeeze (range compression and the bar it releases on), plus Donchian(20) breakout of the prior 20-bar high/low. Levels you can trade against: classic floor-trader pivots (P/R1-R3/S1-S3) off the last CLOSED bar, Fibonacci retracements and extensions from the dominant swing, and a volume-profile point of control. Structure: Ichimoku Cloud (correctly displaced) and classical candlestick patterns. Both MACD and RSI price-vs-oscillator divergence are reported separately, so agreement between them is visible. Overlaid, when the forecast network is reachable, with a bundled ML price forecast from Google TimesFM 3.0 and Kronos (drift %, direction, and an explicit note when the two models diverge), included at no separate charge. For a forecast-first response with quantile bands and a consensus classifier, use the `chart-forecast` skill instead.",
+      "tags": [
+        "technical-analysis",
+        "indicators",
+        "rsi",
+        "macd",
+        "bollinger",
+        "ema",
+        "sma",
+        "vwap",
+        "atr",
+        "adx",
+        "stochastic-rsi",
+        "obv",
+        "on-balance-volume",
+        "mfi",
+        "money-flow-index",
+        "supertrend",
+        "keltner",
+        "squeeze",
+        "donchian",
+        "breakout",
+        "pivot-points",
+        "support-resistance",
+        "fibonacci",
+        "ichimoku",
+        "volume-profile",
+        "candlestick-patterns",
+        "divergence",
+        "volume-analysis",
+        "trailing-stop",
+        "forecast",
+        "timesfm",
+        "kronos",
+        "ml"
+      ],
+      "examples": [
+        "Analyze technical indicators for USDC on Base",
+        "Check RSI and MACD for ETH on Ethereum",
+        "Run technical analysis on 0x...",
+        "Technical analysis with a TimesFM/Kronos forecast overlay for SOL",
+        "OBV and money-flow divergence for BTC",
+        "Where is the Supertrend stop on ETH right now",
+        "Is SOL in a Bollinger/Keltner squeeze",
+        "Donchian 20-bar breakout levels for ARB",
+        "Pivot points and Fibonacci levels for BTC",
+        "Ichimoku cloud position and volume profile for ETH"
+      ],
+      "pricing": {
+        "amount": "0.60",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "wallet-trust-score",
+      "name": "Wallet Trust Score",
+      "description": "Score wallets by historical accuracy, profitability, consistency, and behavior. Identifies whales, smart money, KOLs, and bots.",
+      "tags": [
+        "trust",
+        "wallet-score",
+        "kol",
+        "smart-money",
+        "reputation"
+      ],
+      "examples": [
+        "Score wallet 0xabc on Base",
+        "Show top trusted wallets on Ethereum",
+        "What is the trust score for this whale?"
+      ],
+      "pricing": {
+        "amount": "0.60",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "copy-trading-leaderboard",
+      "name": "Copy Trading Leaderboard",
+      "description": "Top wallets worth copying with performance data, win rates, and P&L metrics.",
+      "tags": [
+        "copy-trading",
+        "leaderboard",
+        "wallets",
+        "performance"
+      ],
+      "examples": [
+        "Show top wallets to copy on Base",
+        "Find profitable wallets to mirror",
+        "Copy trading leaderboard"
+      ],
+      "pricing": {
+        "amount": "0.85",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "bitcoin-mempool-intelligence",
+      "name": "Bitcoin Mempool & Fee Intelligence",
+      "description": "Real-time Bitcoin mempool analytics, fee estimation, and transaction tracking. Includes congestion level, recommended fee tiers, and confirmation ETA.",
+      "tags": [
+        "bitcoin",
+        "mempool",
+        "fees",
+        "btc",
+        "transaction"
+      ],
+      "examples": [
+        "What is the current Bitcoin mempool status?",
+        "How much should I pay for a BTC transaction fee?",
+        "Track Bitcoin transaction abc123..."
+      ],
+      "pricing": {
+        "amount": "0.25",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "brc20-analytics",
+      "name": "BRC-20 Token Analytics",
+      "description": "BRC-20 token overview, mint progress, holder distribution, and individual token details via UniSat API.",
+      "tags": [
+        "bitcoin",
+        "brc20",
+        "ordinals",
+        "tokens",
+        "inscriptions"
+      ],
+      "examples": [
+        "Show me the top BRC-20 tokens by holders",
+        "Get BRC-20 details for ORDI including top holders",
+        "List BRC-20 tokens with active minting"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "runes-analytics",
+      "name": "Runes Protocol Analytics",
+      "description": "Runes protocol overview, mint progress, holder distribution, and individual rune details. Includes mintable status and etching data.",
+      "tags": [
+        "bitcoin",
+        "runes",
+        "etching",
+        "tokens",
+        "ordinals"
+      ],
+      "examples": [
+        "Show me the top Bitcoin Runes",
+        "Get details for Rune DOG including holders",
+        "Which Runes are still mintable?"
+      ],
+      "pricing": {
+        "amount": "0.75",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "bitcoin-bridge-comparison",
+      "name": "Bitcoin Bridge Comparison",
+      "description": "Compare Bitcoin bridges by volume, track wrapped BTC peg deviations (wBTC, cbBTC, tBTC), and view THORChain BTC pool stats.",
+      "tags": [
+        "bitcoin",
+        "bridge",
+        "wbtc",
+        "cbbtc",
+        "tbtc",
+        "thorchain",
+        "peg"
+      ],
+      "examples": [
+        "Compare Bitcoin bridges and their volumes",
+        "Is wBTC still pegged to BTC?",
+        "Show wrapped BTC peg status for wBTC, cbBTC, and tBTC"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "bitcoin-staking-analysis",
+      "name": "Babylon Bitcoin Staking Analytics",
+      "description": "Babylon staking analytics including global TVL stats, finality provider leaderboards, staker delegation positions, and individual delegation tracking.",
+      "tags": [
+        "bitcoin",
+        "babylon",
+        "staking",
+        "tvl",
+        "finality-providers",
+        "delegations"
+      ],
+      "examples": [
+        "Show Babylon staking overview and TVL",
+        "List top Babylon finality providers by TVL",
+        "Check my Bitcoin staking positions on Babylon"
+      ],
+      "pricing": {
+        "amount": "0.75",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "pqc-wallet-scan",
+      "name": "Quantum Address Resistance Scanner",
+      "description": "Deep analysis of any Bitcoin or Ethereum wallet address for quantum resistance. Detects address type (P2PKH, P2SH, P2WPKH, P2TR, EOA, Contract), assesses vulnerability to Shor's and Grover's algorithms, and provides expert PQC migration advice.",
+      "tags": [
+        "quantum",
+        "pqc",
+        "security",
+        "wallet",
+        "vulnerability",
+        "post-quantum",
+        "bitcoin",
+        "address"
+      ],
+      "examples": [
+        "Is 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa quantum resistant?",
+        "Scan 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045 for quantum vulnerability",
+        "Analyze bc1p... Taproot address for quantum resistance"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "pqc-readiness-assessment",
+      "name": "PQC Crypto Readiness Assessment",
+      "description": "Comprehensive ecosystem-wide quantum readiness report covering chain PQC status, NIST algorithm comparison (Dilithium, FALCON, SPHINCS+), quantum threat timeline, and optional portfolio exposure analysis.",
+      "tags": [
+        "quantum",
+        "pqc",
+        "readiness",
+        "assessment",
+        "post-quantum",
+        "nist",
+        "crypto"
+      ],
+      "examples": [
+        "How quantum-safe is crypto?",
+        "Show PQC readiness assessment for all major chains",
+        "Assess quantum threat timeline and PQC migration status"
+      ],
+      "pricing": {
+        "amount": "0.75",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "quantum-hardware-qrng",
+      "name": "Hardware-Verified Quantum Random Number Generator",
+      "description": "Generate cryptographically secure random numbers on real IBM quantum hardware (127-qubit superconducting processor). Each result includes IBM job ID as proof of quantum origin.",
+      "tags": [
+        "quantum",
+        "qrng",
+        "ibm",
+        "hardware",
+        "random",
+        "entropy"
+      ],
+      "examples": [
+        "Generate 16 hardware-verified quantum random bits",
+        "Get a real quantum random number from IBM hardware",
+        "Hardware QRNG 8 bits"
+      ],
+      "pricing": {
+        "amount": "0.25",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "crqc-proximity-benchmark",
+      "name": "CRQC Proximity Benchmark",
+      "description": "Run standardized benchmark circuits on real IBM quantum hardware to measure current error rates and estimate how far we are from Cryptographically Relevant Quantum Computers (CRQC) that could break ECDSA.",
+      "tags": [
+        "quantum",
+        "crqc",
+        "benchmark",
+        "ecdsa",
+        "security",
+        "hardware"
+      ],
+      "examples": [
+        "How close are we to breaking ECDSA with quantum computers?",
+        "Run CRQC proximity benchmark on IBM quantum hardware",
+        "Quantum threat benchmark"
+      ],
+      "pricing": {
+        "amount": "1.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "quantum-wallet-generation",
+      "name": "Quantum Wallet Generation",
+      "description": "Generate BIP-39 mnemonic seed phrases from real ANU quantum entropy (vacuum fluctuation measurements). Returns 12 or 24-word mnemonics with derived addresses for EVM, Solana, and Bitcoin.",
+      "tags": [
+        "quantum",
+        "wallet",
+        "bip39",
+        "mnemonic",
+        "keygen",
+        "entropy"
+      ],
+      "examples": [
+        "Generate a 24-word quantum wallet seed phrase",
+        "Create a quantum-random BIP-39 mnemonic",
+        "Generate a 12-word quantum wallet"
+      ],
+      "pricing": {
+        "amount": "2.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "quantum-encryption-key",
+      "name": "Quantum Encryption Key Generator",
+      "description": "Generate AES-256 encryption keys from real ANU quantum entropy. Returns 256-bit key in hex and base64 formats.",
+      "tags": [
+        "quantum",
+        "encryption",
+        "aes",
+        "keygen",
+        "entropy",
+        "symmetric"
+      ],
+      "examples": [
+        "Generate a quantum AES-256 encryption key",
+        "Create a quantum-random symmetric key",
+        "Quantum encryption key from ANU QRNG"
+      ],
+      "pricing": {
+        "amount": "1.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "quantum-signing-key",
+      "name": "Quantum Signing Key Generator",
+      "description": "Generate Ed25519 or secp256k1 signing keypairs from real ANU quantum entropy. Returns private key and public key pair.",
+      "tags": [
+        "quantum",
+        "signing",
+        "ed25519",
+        "secp256k1",
+        "keygen",
+        "entropy",
+        "keypair"
+      ],
+      "examples": [
+        "Generate a quantum Ed25519 signing key",
+        "Create a quantum secp256k1 keypair",
+        "Quantum signing key from ANU QRNG"
+      ],
+      "pricing": {
+        "amount": "1.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "bitcoin-onchain-analytics",
+      "name": "Bitcoin Network & Mining Analytics",
+      "description": "Mining pool distribution, hashrate trends, difficulty adjustment tracking, block analytics, and Bitcoin address lookup.",
+      "tags": [
+        "bitcoin",
+        "mining",
+        "hashrate",
+        "difficulty",
+        "blocks",
+        "network",
+        "address"
+      ],
+      "examples": [
+        "Show Bitcoin mining pool distribution",
+        "When is the next Bitcoin difficulty adjustment?",
+        "Look up Bitcoin address bc1q...",
+        "What is the current Bitcoin network hashrate?"
+      ],
+      "pricing": {
+        "amount": "0.85",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "quantum-portfolio-monitor",
+      "name": "Quantum Portfolio Risk Monitor",
+      "description": "Scan multiple wallet addresses across chains for quantum vulnerability. Aggregates risk scores, identifies value at risk, and provides portfolio-level quantum threat assessment with risk distribution.",
+      "tags": [
+        "quantum",
+        "portfolio",
+        "risk",
+        "vulnerability",
+        "pqc",
+        "multi-chain",
+        "security"
+      ],
+      "examples": [
+        "Scan my portfolio for quantum vulnerability: 0xABC... 0xDEF...",
+        "Check quantum risk across all my wallets",
+        "Portfolio quantum risk assessment for 0x1234..."
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "pqc-migration-planner",
+      "name": "PQC Migration Planner",
+      "description": "Generate a prioritized post-quantum migration plan for wallet addresses. Ranks by exposure (risk × balance), provides step-by-step migration instructions with destination recommendations and gas cost estimates.",
+      "tags": [
+        "quantum",
+        "migration",
+        "pqc",
+        "security",
+        "planning",
+        "wallet",
+        "post-quantum"
+      ],
+      "examples": [
+        "Generate quantum migration plan for 0xABC... 0xDEF...",
+        "Create PQC migration strategy for my wallets",
+        "How should I migrate my crypto to quantum-safe storage?"
+      ],
+      "pricing": {
+        "amount": "0.75",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "flashloan-opportunities",
+      "name": "Flashloan Opportunity Scanner",
+      "description": "Real-time scanner for MEV, liquidation, DEX arbitrage, and cross-chain flashloan opportunities with profit estimation.",
+      "tags": [
+        "flashloan",
+        "arbitrage",
+        "defi",
+        "mev",
+        "liquidation",
+        "opportunities"
+      ],
+      "examples": [
+        "Scan for flashloan arbitrage on Base",
+        "Find liquidation opportunities on Ethereum",
+        "Detect cross-DEX arbitrage for WETH/USDC"
+      ],
+      "pricing": {
+        "amount": "1.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "hyperliquid-smart-money",
+      "name": "Hyperliquid Smart Money Intelligence",
+      "description": "Access top trader leaderboard, whale positions, and smart money consensus signals from Hyperliquid. Shows what the best traders are collectively bullish or bearish on.",
+      "tags": [
+        "hyperliquid",
+        "whales",
+        "smart-money",
+        "leaderboard",
+        "positions",
+        "consensus"
+      ],
+      "examples": [
+        "Show the top 20 Hyperliquid traders by PnL this week",
+        "What are Hyperliquid whales currently trading?",
+        "What's the smart money consensus on Hyperliquid?"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "smart-contract-audit",
+      "name": "Smart Contract Security Audit",
+      "description": "Comprehensive smart contract vulnerability scanning across 30+ patterns with AI-powered reports and remediation suggestions.",
+      "tags": [
+        "contract-audit",
+        "vulnerability",
+        "security",
+        "smart-contracts",
+        "solidity"
+      ],
+      "examples": [
+        "Audit this contract for vulnerabilities: 0xABC...",
+        "Scan smart contract on Base for security issues"
+      ],
+      "pricing": {
+        "amount": "2.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "strategy-backtest",
+      "name": "Trading Strategy Backtest",
+      "description": "Historical backtesting simulations with Sharpe ratio, max drawdown, win rate, and P&L metrics.",
+      "tags": [
+        "backtest",
+        "trading",
+        "strategy",
+        "simulation",
+        "performance"
+      ],
+      "examples": [
+        "Backtest a grid trading strategy on ETH/USDC for 30 days",
+        "Simulate a DCA strategy buying $100 of BTC weekly"
+      ],
+      "pricing": {
+        "amount": "1.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "mev-protection",
+      "name": "MEV Protection Transaction Routing",
+      "description": "Analyze transactions for MEV vulnerability and recommend private mempool routing strategies.",
+      "tags": [
+        "mev",
+        "protection",
+        "flashbots",
+        "sandwich",
+        "privacy",
+        "transaction"
+      ],
+      "examples": [
+        "Protect my swap transaction from MEV attacks",
+        "Analyze if my transaction is vulnerable to front-running"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "copy-trading-intel",
+      "name": "Copy Trading Intelligence",
+      "description": "Analyze top-performing wallets for copy trading signals with risk-adjusted position sizing.",
+      "tags": [
+        "copy-trading",
+        "smart-money",
+        "signals",
+        "wallet-tracking",
+        "alpha"
+      ],
+      "examples": [
+        "Find the most profitable traders on Base to copy",
+        "Generate copy trading signals from top DeFi wallets"
+      ],
+      "pricing": {
+        "amount": "1.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "defi-yield-analysis",
+      "name": "DeFi Yield Opportunity Finder",
+      "description": "Scan DeFi protocols for highest risk-adjusted yield opportunities with gas cost analysis.",
+      "tags": [
+        "defi",
+        "yield",
+        "apy",
+        "farming",
+        "aave",
+        "lido",
+        "pendle",
+        "staking",
+        "fixed-yield"
+      ],
+      "examples": [
+        "Find the best yield farming opportunities on Base",
+        "Compare staking APYs across Lido, Aave, and Compound",
+        "Find best Pendle fixed yield opportunities on Arbitrum"
+      ],
+      "pricing": {
+        "amount": "0.75",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "pendle-yield-trading",
+      "name": "Pendle Yield Tokenization Analysis",
+      "description": "Analyze Pendle yield markets, compare fixed vs variable yields, find best PT/YT opportunities across chains, and view yield term structures. Covers the tokenized-equity markets on Robinhood Chain (NVDA, PFE), where PT/YT fair value is priced against the declared dividend calendar rather than Pendle`s continuous-yield APY.",
+      "tags": [
+        "defi",
+        "yield",
+        "pendle",
+        "fixed-yield",
+        "pt",
+        "yt",
+        "tokenization",
+        "yield-curve",
+        "dividend",
+        "tokenized-equity",
+        "rwa"
+      ],
+      "examples": [
+        "Find the best fixed yield opportunities on Pendle",
+        "Compare Pendle PT maturities for stETH on Arbitrum",
+        "Show Pendle yield curve for USDC",
+        "Is PT or YT cheap on the Pendle NVDA market?",
+        "Price the Pendle tokenized-stock dividend carry"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "liquidation-monitor",
+      "name": "DeFi Liquidation Monitor",
+      "description": "Monitor Aave/Compound positions approaching liquidation with health factors and bonus estimates.",
+      "tags": [
+        "liquidation",
+        "aave",
+        "compound",
+        "defi",
+        "lending",
+        "risk"
+      ],
+      "examples": [
+        "Show positions near liquidation on Aave Base",
+        "Find liquidation opportunities on Compound"
+      ],
+      "pricing": {
+        "amount": "0.75",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "cross-chain-arbitrage",
+      "name": "Cross-Chain Arbitrage Scanner",
+      "description": "Detect price discrepancies across chains and DEXes with net profit calculations after bridge fees.",
+      "tags": [
+        "arbitrage",
+        "cross-chain",
+        "dex",
+        "price-gap",
+        "trading"
+      ],
+      "examples": [
+        "Find cross-chain arbitrage for WETH between Base and Arbitrum",
+        "Scan for price gaps across supported chains"
+      ],
+      "pricing": {
+        "amount": "1.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "polymarket-markets",
+      "name": "Polymarket Market Discovery",
+      "description": "Search and discover active prediction markets on Polymarket with AI-powered semantic search, order book data, and analytics.",
+      "tags": [
+        "polymarket",
+        "prediction-markets",
+        "markets",
+        "search",
+        "discovery"
+      ],
+      "examples": [
+        "Find prediction markets about US elections",
+        "Show active crypto prediction markets on Polymarket",
+        "What are the highest volume Polymarket markets?"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "polymarket-insider-scan",
+      "name": "Polymarket Insider Detection",
+      "description": "Scan Polymarket for insider trading signals using 18 detection heuristics including wallet clustering, Sybil detection, and on-chain whale transfer analysis.",
+      "tags": [
+        "polymarket",
+        "insider",
+        "detection",
+        "fraud",
+        "whale",
+        "sybil"
+      ],
+      "examples": [
+        "Scan for insider trading on Polymarket",
+        "Detect suspicious wallets on prediction markets",
+        "Find insider activity in Polymarket elections markets"
+      ],
+      "pricing": {
+        "amount": "1.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "polymarket-arbitrage",
+      "name": "Polymarket Arbitrage Scan",
+      "description": "Find mispriced Polymarket prediction markets, where buying YES and NO together costs less than $1.",
+      "tags": [
+        "polymarket",
+        "arbitrage",
+        "prediction-markets",
+        "completeness"
+      ],
+      "examples": [
+        "Find prediction market arbitrage on Polymarket",
+        "Scan for prediction market price gaps",
+        "Show markets where YES plus NO costs less than $1"
+      ],
+      "pricing": {
+        "amount": "1.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "polymarket-spread-analysis",
+      "name": "Polymarket Spread & Market Making",
+      "description": "Analyze bid-ask spreads, completeness arbitrage (YES+NO < $1), and market making opportunities with real CLOB order book data.",
+      "tags": [
+        "polymarket",
+        "spreads",
+        "market-making",
+        "order-book",
+        "completeness"
+      ],
+      "examples": [
+        "Find wide spreads on Polymarket for market making",
+        "Scan for completeness arbitrage opportunities",
+        "Show best spread capture opportunities"
+      ],
+      "pricing": {
+        "amount": "0.75",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "polymarket-conviction",
+      "name": "Polymarket High Conviction Scanner",
+      "description": "Identify high-conviction betting opportunities by analyzing model-price divergence, cross-platform comparisons, and order flow signals.",
+      "tags": [
+        "polymarket",
+        "conviction",
+        "signals",
+        "divergence",
+        "alpha"
+      ],
+      "examples": [
+        "Find high conviction Polymarket bets",
+        "Show model-price divergence signals",
+        "What are the strongest Polymarket signals right now?"
+      ],
+      "pricing": {
+        "amount": "1.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "polymarket-longshot-fader",
+      "name": "Polymarket Longshot Fader (Nothing-Ever-Happens)",
+      "description": "Scan Polymarket for NO-position opportunities where dramatic events (geopolitical crisis, AI risk, political disaster, macro collapse) are statistically overpriced due to availability bias and the longshot effect. Returns calibration-adjusted edge estimates across categories.",
+      "tags": [
+        "polymarket",
+        "prediction-markets",
+        "longshot",
+        "nothing-ever-happens",
+        "fade",
+        "alpha"
+      ],
+      "examples": [
+        "Find overpriced dramatic event markets on Polymarket",
+        "Scan for nothing-ever-happens NO positions with edge above 5%",
+        "Show longshot fader portfolio status"
+      ],
+      "pricing": {
+        "amount": "0.75",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "yield-discover",
+      "name": "Yield Opportunity Discovery",
+      "description": "Find the best DeFi yield opportunities across 20+ vault protocols (Aave, Morpho, Ethena, EtherFi, Euler, Pendle, Maple) on 60+ chains via LI.FI Earn. Returns a ranked list with APY, TVL, risk tier, and vault address. Falls back to direct protocol data when LI.FI is unavailable. Params { chainId? | chainIds?, asset?, protocol?, minApy? (percent), minTvl? (USD), limit? (≤50), risk? (stable|variable|leveraged) }; no match is refused before payment.",
+      "tags": [
+        "defi",
+        "yield",
+        "earn",
+        "vault",
+        "apy",
+        "aave",
+        "morpho",
+        "pendle",
+        "ethena"
+      ],
+      "examples": [
+        "Find the best USDC yield on Base",
+        "Show top 10 stablecoin vaults across all chains",
+        "What is the highest APY for sUSDe right now?"
+      ],
+      "pricing": {
+        "amount": "0.10",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "yield-deposit",
+      "name": "Yield Vault Deposit",
+      "description": "Deposit tokens into an optimal DeFi yield vault via LI.FI Earn. Handles swap + bridge + deposit atomically across 60+ chains in a single transaction. Falls back to direct Aave V3 / Pendle adapters when LI.FI is unavailable. Returns an UNSIGNED plan (exact-amount approval + deposit transaction) with agent.allowList / expiresAt; every target and spender must be the LI.FI diamond, an Aave V3 pool or the Pendle router. Params { protocol, fromChainId, toChainId?, fromToken, vaultToken, amount (base units), fromAddress, toAddress?, slippage? }; an unroutable deposit is refused before payment. Nothing is signed or sent.",
+      "tags": [
+        "defi",
+        "yield",
+        "deposit",
+        "vault",
+        "cross-chain",
+        "aave",
+        "morpho",
+        "pendle"
+      ],
+      "examples": [
+        "Deposit 500 USDC into the best vault on Base",
+        "Supply 1 WETH to EtherFi on Ethereum",
+        "Open a Pendle PT-USDC position on Arbitrum"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "yield-rebalance",
+      "name": "Stablecoin Yield Rebalance",
+      "description": "Analyze current stablecoin / ETH yield positions and recommend moving to the highest-APY vault when the improvement exceeds a threshold. Uses LI.FI Earn for opportunity discovery across chains. Params { asset, current: { apy (percent) | vaultToken + chainId }, chainIds?, thresholdPct? (APY points, default 0.5) }; returns move/stay, the improvement and the best vault.",
+      "tags": [
+        "defi",
+        "yield",
+        "rebalance",
+        "optimize",
+        "stablecoin",
+        "apy"
+      ],
+      "examples": [
+        "Rebalance my USDC yield to the best option",
+        "Find a better stablecoin vault than my current one",
+        "Optimize my ETH staking yield"
+      ],
+      "pricing": {
+        "amount": "0.25",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "mindyield-content-judge",
+      "name": "MindYield Submission Judge (AI moderation)",
+      "description": "Score a MindYield contest submission for quality, originality, and contest-relevance. Returns score (0-10), rationale, and an approve/reject/flag recommendation. Designed for AI_JUDGED meme, RATE, RANK, and PAIRWISE contests on the MindYield no-loss platform.",
+      "tags": [
+        "mindyield",
+        "moderation",
+        "judging",
+        "ai",
+        "contests",
+        "meme"
+      ],
+      "examples": [
+        "Score this meme submission for the MindYield contest",
+        "Judge whether this RATE-contest entry is high quality",
+        "Moderate this PAIRWISE preference submission"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "mindyield-integrity-deep-scan",
+      "name": "MindYield Contest Integrity Deep-Scan",
+      "description": "Off-chain integrity layer over MindYield contests. Combines LLM content analysis with whale / sybil signals to flag AI-generated submissions, sybil clusters, and vote-buying patterns. Returns an integrity score and a finalize / delay / cancel recommendation. Augments MindYield’s on-chain fraud engine.",
+      "tags": [
+        "mindyield",
+        "integrity",
+        "fraud",
+        "sybil",
+        "security"
+      ],
+      "examples": [
+        "Deep-scan MindYield contest 0xabc... for integrity",
+        "Run an integrity check before finalizing this RANK contest"
+      ],
+      "pricing": {
+        "amount": "1.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "mindyield-vaults-list",
+      "name": "MindYield Yield Prediction Markets",
+      "description": "List active MindYield yield prediction markets (ProbabilityVaultV2). Returns each vault with TVL, YES/NO ratio (live implied probability), time-to-resolution, and the underlying Polymarket conditionId. No-loss: only the generated yield is at stake; principal is always returned. Note: yield prediction markets are the canonical product — Mirror Contests are deprecated and not listed.",
+      "tags": [
+        "mindyield",
+        "prediction-markets",
+        "yield",
+        "no-loss",
+        "base"
+      ],
+      "examples": [
+        "List MindYield yield prediction markets",
+        "Show open yield prediction markets on Base",
+        "Find MindYield vaults with the deepest liquidity"
+      ],
+      "pricing": {
+        "amount": "0.10",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "mindyield-leaderboard",
+      "name": "MindYield Platform Stats",
+      "description": "Read-only platform stats from MindYield: TVL, total yield distributed, active product counts. Free.",
+      "tags": [
+        "mindyield",
+        "stats",
+        "leaderboard"
+      ],
+      "examples": [
+        "Show MindYield platform stats",
+        "How much TVL does MindYield have?"
+      ],
+      "pricing": {
+        "amount": "0",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "mindyield-yield-vault-deposit",
+      "name": "MindYield Auto-Yield Vault Deposit Plan",
+      "description": "Build an unsigned tx plan to deposit USDC into MindYield AutoYieldVault on Base (deposit(uint256); not ERC-4626). It lends across Aave V3 / Compound V3 / Morpho under fixed rebalancing rules. 2% fee on new gain only — no fee on principal. Caller signs and broadcasts.",
+      "tags": [
+        "mindyield",
+        "yield",
+        "erc4626",
+        "aave",
+        "compound",
+        "morpho",
+        "base"
+      ],
+      "examples": [
+        "Plan a 200 USDC deposit into MindYield USDC yield vault",
+        "Build deposit calldata for MindYield AutoYieldVault"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "gap-split-quote",
+      "name": "Gap Split Market State",
+      "description": "Live state of Gap Split on Robinhood Chain (4663): every open weekly series of the NVDA/TSLA time-slice stock tokens (Steady = protected hold, Jump = the overnight/weekend gap risk), the Jump order book (best bid/ask, depth), the trading window, caps and the implied gap premium, plus the decision rules an agent must follow before planning. Pass { ticker } to narrow to one underlying and get its series calendar. Read-only. Experimental, capped, unaudited protocol.",
+      "tags": [
+        "gap-split",
+        "time-slice",
+        "tokenized-stocks",
+        "robinhood-chain",
+        "options",
+        "state"
+      ],
+      "examples": [
+        "Is there a Jump bid for NVDA this week?",
+        "Show Gap Split series and book depth for TSLA"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "gap-split-plan",
+      "name": "Gap Split Transaction Plan",
+      "description": "Build the UNSIGNED transaction plan for any Gap Split action on Robinhood Chain (4663): protect, unprotect, buy-gap, sell-gap, place-bid, place-ask, cancel-order, mint-pair, redeem-pair, mint-all, mint-iet, split, merge, claim-all, unwrap-steady, settle. Params { kind, wallet, ticker|series, amount?, frac?, limitFrac?, expiry?, orderId?, nodeIndex? }. Returns ordered steps {to,data,label} including approvals, a plain-language summary, and agent.allowList / agent.expiresAt / agent.checklist so a signer can verify before sending. All steps are non-payable; you need a little 4663 gas. Refused for US persons and sanctioned countries (exits always allowed), refused before payment when invalid.",
+      "tags": [
+        "gap-split",
+        "transaction-plan",
+        "unsigned-tx",
+        "robinhood-chain",
+        "tokenized-stocks"
+      ],
+      "examples": [
+        "Plan protect 5 NVDA for 0xabc… this week",
+        "Plan a Jump bid of 2 TSLA at 1% for 0xabc…"
+      ],
+      "pricing": {
+        "amount": "0.10",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "gap-split-positions",
+      "name": "Gap Split Positions",
+      "description": "A wallet's Gap Split holdings on Robinhood Chain (4663): Steady/Jump legs, bundles, open book orders, claimables after expiry, stock-token and USDG balances and total value. Params { wallet }. Read-only.",
+      "tags": [
+        "gap-split",
+        "positions",
+        "wallet",
+        "robinhood-chain"
+      ],
+      "examples": [
+        "What Gap Split positions does 0xabc… hold?"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "index-tokens-overview",
+      "name": "Einstein Index Tokens Overview",
+      "description": "Fully backed AI-stock basket tokens on Robinhood Chain (4663, default: EIX-AI, EIX-COMPUTE, EIX-NVSP) and Base (chainId: 8453 — EIX-AI, EIX-NVSP, held in Coinbase stock tokens, paid in USDC): composition, live NAV, supply vs cap and upcoming dividends, plus the open creator-platform baskets (sort, limit). Params { chainId?, address? (one platform basket) }. Read-only.",
+      "tags": [
+        "index-tokens",
+        "baskets",
+        "nav",
+        "tokenized-stocks",
+        "robinhood-chain",
+        "base"
+      ],
+      "examples": [
+        "What is the NAV of EIX-AI?",
+        "List the open index baskets by TVL"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "index-tokens-plan",
+      "name": "Index Token Mint / Redeem Plan",
+      "description": "Build the UNSIGNED plan to mint or redeem an Einstein index basket — curated (EIX-AI, EIX-COMPUTE, EIX-NVSP on Robinhood Chain 4663; EIX-AI, EIX-NVSP on Base 8453) or any registered platform basket by address. Params { basket, kind: mint|redeem, usd? (mint via the zap: USDG on 4663, USDC through Aerodrome on Base), shares? (redeem), wallet, skip?, chainId? (4663 default | 8453) }. Returns zap and in-kind transaction lists (with approvals), the emergency in-kind exit, legs, max zap size and agent.allowList / agent.expiresAt. Refused for US persons and sanctioned countries, before payment.",
+      "tags": [
+        "index-tokens",
+        "mint",
+        "redeem",
+        "zap",
+        "unsigned-tx",
+        "robinhood-chain",
+        "base"
+      ],
+      "examples": [
+        "Plan minting $200 of EIX-AI for 0xabc…",
+        "Plan redeeming 3 EIX-NVSP shares"
+      ],
+      "pricing": {
+        "amount": "0.10",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "index-basket-create-plan",
+      "name": "Create an Index Basket (Plan)",
+      "description": "Build the UNSIGNED plan to launch your own fully backed stock-token basket on the permissionless Einstein index factory (Robinhood Chain 4663 by default, or Base with chainId: 8453). Params { creator, name, symbol, members[], creatorMintFeeBps?, creatorRedeemFeeBps? (max 40), feeRecipient?, managed?, methodologyURI?, predecessor?, chainId? }. The on-chain creation fee is $1 (USDG on 4663, USDC on Base). Returns the ordered transactions to sign. Platform contracts are unaudited; refused for US persons and sanctioned countries.",
+      "tags": [
+        "index-tokens",
+        "create",
+        "launch",
+        "basket",
+        "unsigned-tx",
+        "robinhood-chain",
+        "base"
+      ],
+      "examples": [
+        "Plan a basket of NVDA, AMD and TSM called CHIPS for 0xabc…"
+      ],
+      "pricing": {
+        "amount": "0.10",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "verified-track-records",
+      "name": "Einstein Verified Track Records",
+      "description": "Verifiable trader and AI-agent track records rebuilt from Hyperliquid public history, hash-chained, signed and anchored on Base. Without params: the ranked leaderboard ({ window: 30d|90d|365d|since-enrolment, limit }); with { id }: one record with its evidence. Forward-only from enrolment, deposits never count as profit, missing days count as losses. Enrolment is free over plain HTTP (sign a message with the account). Experimental. Read-only.",
+      "tags": [
+        "verified",
+        "track-record",
+        "hyperliquid",
+        "leaderboard",
+        "due-diligence"
+      ],
+      "examples": [
+        "Who are the top verified traders over 90 days?",
+        "Show verified record <id>"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "verified-record-check",
+      "name": "Einstein Verified Record Check",
+      "description": "Check one Hyperliquid account before you trust or hire it: is it enrolled in Einstein Verified, at what trust level, how many hash-chained checkpoints and days, is it rank-eligible (with every reason when not), and the record's on-chain anchor on Base. Return and worst fall are shown ONLY for rank-eligible windows. An account with no public record answers 'not enrolled — performance unverified' plus the free enrolment steps. Params { address: 0x… Hyperliquid account }. Experimental. Read-only.",
+      "tags": [
+        "verified",
+        "track-record",
+        "hyperliquid",
+        "due-diligence",
+        "agent-hiring",
+        "trust"
+      ],
+      "examples": [
+        "Check the verified record of 0xabc…",
+        "Is this trading agent’s record verified?"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "base-stock-brief",
+      "name": "Base Tokenized Stock Brief",
+      "description": "Research brief for ONE of Coinbase's tokenized US stocks on Base (B20, 298 listed, e.g. NVDAc): Chainlink NAV with its live / quiet / held (weekend-holiday) / stale state — a stale NAV is refused, never shown as live; the current multiplier (1 token ≠ 1 share) and any scheduled multiplier change; DEX price vs NAV basis, labelled a forward when the reference is held; pause state by feature; on-chain corporate-action announcements; ISIN and prospectus link; and, with { wallet }, a transfer-policy preflight (sender/receiver/executor policies + transfer pause). Params { token: address or symbol, wallet? }. Identify tokens by address. Read-only. Coinbase tokenized stocks are for eligible jurisdictions outside the US; the preflight is not a compliance check.",
+      "tags": [
+        "tokenized-stocks",
+        "base",
+        "b20",
+        "coinbase",
+        "nav",
+        "corporate-actions",
+        "research"
+      ],
+      "examples": [
+        "Brief me on NVDAc",
+        "Can 0xabc… receive AAPLc on Base?"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "agent-context",
+      "name": "Einstein Agent Context Snapshot",
+      "description": "Returns Einstein's full synthesised market view: BTC cycle phase (post-halvening / expansion / distribution / bear) with days-since-halvening, multi-factor regime classification (bull/bear/ranging/volatile + features), macro feature vector (Fed stance, VIX, yield curve, ETF flows, risk-appetite), news classification (geopolitical risk + AI release signal), and per-category strategy rotator verdicts. The most complete 'what does Einstein think about the market right now' payload; ideal for grounding other agents' decisions in a coherent structured view of crypto + macro.",
+      "tags": [
+        "intelligence",
+        "context",
+        "regime",
+        "macro",
+        "cycle",
+        "btc",
+        "agent-to-agent"
+      ],
+      "examples": [
+        "Get the current Einstein agent context",
+        "What's the synthesised market view from Einstein?",
+        "Pull the full agent snapshot for grounding my own decision"
+      ],
+      "pricing": {
+        "amount": "1.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "regime-classification",
+      "name": "BTC Multi-Factor Regime Classification",
+      "description": "Returns the multi-factor BTC regime label (bull/bear/ranging/volatile) plus the continuous feature vector that produced it: 200-SMA trend, realized volatility percentile, drawdown from 90d high, BTC-SPX 30d Pearson correlation, BTC-NDX 30d Pearson correlation, funding-rate breadth, composite risk-on score. Replaces 1D funding-only regime models with a real macro-aware classifier. Ideal for any agent that needs to bias trading decisions by regime.",
+      "tags": [
+        "intelligence",
+        "regime",
+        "btc",
+        "classification",
+        "correlation",
+        "macro"
+      ],
+      "examples": [
+        "Get the current BTC regime classification",
+        "Is the market in bull, bear, ranging, or volatile right now?",
+        "Pull the BTC regime feature vector"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "strategy-gate",
+      "name": "Strategy Rotator Verdicts",
+      "description": "Returns Einstein's per-category active/cautious/disabled rotator verdicts for the current regime, derived from realized (category × regime) Kelly-multiplier history. Categories include leverage, spot, dca, snipe, arbitrage, prediction, yield, grid, liquidation. Lets a downstream agent skip categories that have catastrophic edge in this regime without re-implementing the attribution analysis.",
+      "tags": [
+        "intelligence",
+        "rotator",
+        "kelly",
+        "attribution",
+        "strategy",
+        "agent-to-agent"
+      ],
+      "examples": [
+        "Which categories are active in the current regime?",
+        "Show me the rotator verdicts",
+        "Tell me which trading categories Einstein has disabled today"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "backtest-strategy",
+      "name": "Walk-Forward Backtest as a Service",
+      "description": "Run a candle-replay backtest with walk-forward cross-validation against any of Einstein's 4 production-grade strategy adapters (sma-crossover, rsi-mean-reversion, momentum-breakout, buy-and-hold). Returns Sortino, max-drawdown, total return, profit-factor and per-fold breakdown so the caller can vet a strategy on real out-of-sample data before risking capital. Caller specifies adapter id + symbol + timeframe + fold config; results come back in seconds. Params { adapterId, symbol (Hyperliquid coin, e.g. BTC), timeframe? (15m|1h|4h|1d), candles? (200–3000), folds? (1–6), params?, allowShort? } on Hyperliquid candles.",
+      "tags": [
+        "intelligence",
+        "backtest",
+        "walk-forward",
+        "sortino",
+        "risk",
+        "agent-to-agent"
+      ],
+      "examples": [
+        "Backtest momentum-breakout on BTCUSD 1h with 4-fold walk-forward",
+        "Run a candle-replay backtest of rsi-mean-reversion on ETHUSD 4h",
+        "What Sortino does sma-crossover get on SOLUSD daily?"
+      ],
+      "pricing": {
+        "amount": "0.75",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "optimize-strategy-params",
+      "name": "Walk-Forward Parameter Optimization",
+      "description": "Run grid or seeded random parameter search on any registered strategy adapter, gated by walk-forward cross-validation so the returned params haven't overfit. Caller supplies adapter id + parameter search space + symbol/timeframe; service returns the best out-of-sample Sortino params, stability score (0..1, drift across folds), and worst-fold drawdown. Backed by Einstein's StrategyParamAdvisor's same validation gates (≥0.7 stability, ≥0.8 OOS Sortino, ≥16 trials). Params { adapterId, symbol, timeframe?, candles? (≤1500), folds? (2–4), space?, optimizer? (grid|random), trials? (≤32 per fold) }; the answer says whether the result passes those gates.",
+      "tags": [
+        "intelligence",
+        "optimization",
+        "walk-forward",
+        "hyperparameter",
+        "agent-to-agent"
+      ],
+      "examples": [
+        "Optimize momentum-breakout params for BTCUSD 1h",
+        "What's the best RSI period for ETHUSD over the last 90 days?",
+        "Tune the SMA crossover periods on SOLUSD 4h"
+      ],
+      "pricing": {
+        "amount": "2.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "strategy-allocation-recommendation",
+      "name": "Walk-Forward Validated Strategy Allocation",
+      "description": "Returns Einstein's recommended numeric parameter overrides for live strategies, gated by recent walk-forward validation. For each strategy with a passing snapshot (≤7d age, ≥0.7 stability, ≥0.8 OOS Sortino, ≥16 trials), returns the best-performing parameter set + Sortino lift vs live + stability score + worst-fold drawdown. Closes the ReasoningBank loop for any agent that wants to run Einstein-validated strategies but doesn't want to operate the optimizer themselves.",
+      "tags": [
+        "intelligence",
+        "allocation",
+        "optimization",
+        "kelly",
+        "agent-to-agent"
+      ],
+      "examples": [
+        "What strategy allocations does Einstein recommend right now?",
+        "Get walk-forward-validated parameter overrides",
+        "Show me the latest backtest-validated strategy params"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "portfolio-risk-allocation",
+      "name": "Portfolio Risk Allocation Matrix",
+      "description": "Per-category recommended allocation fractions with cross-strategy correlation, Kelly multiplier, and portfolio-wide drawdown adjustments applied. Each verdict includes: base category cap, current usage, Kelly multiplier, correlation penalty, drawdown dampener, and final recommended fraction with rationale. Also exposes the portfolio-wide drawdown circuit-breaker state. Lets a downstream agent query Einstein's risk allocator before sizing a trade — the same allocator Einstein's own executors use.",
+      "tags": [
+        "intelligence",
+        "risk",
+        "kelly",
+        "correlation",
+        "portfolio",
+        "agent-to-agent"
+      ],
+      "examples": [
+        "How much can I allocate to leverage right now?",
+        "What are the current portfolio risk caps per category?",
+        "Is Einstein's portfolio in drawdown?"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "generate-video",
+      "name": "AI Video Generation",
+      "description": "Generate a short branded vertical (9:16) AI video from a text prompt. The pipeline writes a voiceover script, generates cinematic stills (DALL·E) animated with ken-burns motion, adds a TTS voiceover and captions, and renders an mp4 — returned as a downloadable URL. Made with AI; a \"Made with AI\" disclosure is embedded. Typical render 40–90s. Send { params: { prompt } } with your brief (e.g. \"a hype 15s promo for a Base memecoin\"). Output: { status, response: { mediaUrl, jobId }, payment }.",
+      "tags": [
+        "video",
+        "content",
+        "generation",
+        "ai",
+        "media",
+        "short-form"
+      ],
+      "examples": [
+        "Generate a 15-second hype video about Bitcoin breaking out",
+        "Make a vertical promo video for a new Base DeFi protocol",
+        "Create a short explainer video about prediction-market arbitrage"
+      ],
+      "pricing": {
+        "amount": "3.68",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "generate-song-draft",
+      "name": "AI Song Generation (Draft)",
+      "description": "Generate an original music track from a text brief — fast vocal sketch tier (ACE-Step), up to 120 seconds. Best for testing a hook, a jingle or a direction before committing to a full render. Returns a hosted, downloadable audio URL. POST { params: { prompt, durationSec?, genres?, instrumental?, lyrics?, lyricsBrief?, negativePrompt?, soundsLike? } }. Output: { status, response: { downloadUrl, tier, provider, durationSec }, payment }.",
+      "tags": [
+        "music",
+        "song",
+        "audio",
+        "generation",
+        "ai",
+        "content"
+      ],
+      "examples": [
+        "Sketch a 60s synthwave hook about a bull market",
+        "Draft a jingle for a DeFi protocol launch",
+        "Quick instrumental lofi loop for a product demo"
+      ],
+      "pricing": {
+        "amount": "0.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "generate-song",
+      "name": "AI Song Generation",
+      "description": "Generate a complete original song with real vocals from a text brief — Suno-grade model, up to 3 minutes. Write your own lyrics or let the model write them from a theme; steer genre, instrumentation, tempo, key and mood. Returns a hosted, downloadable audio URL. POST { params: { prompt, durationSec?, genres?, instrumental?, lyrics?, lyricsBrief?, negativePrompt?, soundsLike?, vocalStyles?, bpm?, key?, scale?, timeSignature? } }. Output: { status, response: { downloadUrl, tier, provider, durationSec }, payment }.",
+      "tags": [
+        "music",
+        "song",
+        "audio",
+        "generation",
+        "ai",
+        "content",
+        "vocals"
+      ],
+      "examples": [
+        "Write and produce a 90-second synthwave anthem about a bull market",
+        "Make a lofi hip hop track about late-night trading, no vocals",
+        "Produce a bachata song from these lyrics"
+      ],
+      "pricing": {
+        "amount": "1.25",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "generate-song-studio",
+      "name": "AI Song Generation (Studio)",
+      "description": "Generate a mastered, license-clean original track up to 3 minutes — Google Lyria 3 Pro by default (royalty-free), with ElevenLabs Music and MiniMax Music 3 selectable. For music that will be published or used commercially. Returns a hosted, downloadable audio URL. POST { params: { prompt, durationSec?, provider?, genres?, instrumental?, lyrics?, lyricsBrief?, negativePrompt?, soundsLike?, vocalStyles?, bpm?, key?, scale?, timeSignature? } }. Output: { status, response: { downloadUrl, tier, provider, durationSec }, payment }.",
+      "tags": [
+        "music",
+        "song",
+        "audio",
+        "generation",
+        "ai",
+        "content",
+        "mastered",
+        "royalty-free"
+      ],
+      "examples": [
+        "Produce a mastered 3-minute orchestral piece for a product film",
+        "Make a release-quality pop track about prediction markets",
+        "Royalty-free cinematic background music for a launch video"
+      ],
+      "pricing": {
+        "amount": "3.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "stock-credit-quote",
+      "name": "Stock Credit Line Quote",
+      "description": "Read-only credit-line quote for a wallet’s MAG7 tokenized stocks (Coinbase B20) on Aave V4 Base: USDC borrowable at health factor 1.5 and 2, base APR, the uniform drop that liquidates, weekend price-freeze stress and a dividend-vs-interest view. POST { params: { wallet } }. Executes nothing.",
+      "tags": [
+        "aave",
+        "credit",
+        "borrow",
+        "tokenized-stocks",
+        "b20",
+        "base",
+        "read-only"
+      ],
+      "examples": [
+        "How much USDC can 0x… borrow against its tokenized stocks?",
+        "Credit line quote for wallet 0x… on Base"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "flash-position-plan",
+      "name": "Flash-Loan Position Manager (Aave v3)",
+      "description": "Manage a wallet's Aave v3 position on Base, Arbitrum or Optimism in ONE transaction with a flash loan: multiply (lever up), deleverage to a target health factor, close (repay all debt from collateral, no cash needed), swap collateral, swap debt, or migrate to Morpho Blue. POST { params: { op: multiply|deleverage|close|swapCollateral|swapDebt|migrate, chainId, user, collateral?, debt?, toAsset?, targetLeverage?, targetHealthFactor?, minHealthFactor?, slippageBps?, deposit? (multiply: wallet collateral in token units or 'max'; plain ETH is wrapped first), eMode? (false = never switch Aave efficiency mode), lossBudgetUsd? (multiply: dollars the user accepts being down when auto-protect FIRST steps in — sets the suggested trigger and lowers leverage if needed; not a maximum loss) } } → preview (health factor / leverage / liquidation price before and after, every cost incl. the service fee 0.01–0.15 % of the swapped amount; for multiply also yearly carry vs unlevered, ±10/20/30 % price scenarios and a suggested auto-protect 'seatbelt'), blockers, `beforeTxs` (wrap ETH / setUserEMode — the user sends these FIRST, as transactions, before signing), and the permissions the user's wallet signs. Then POST the plan's `call` + signatures to /x402/flash-position/finalize for the UNSIGNED transaction, simulated on-chain first. Non-custodial: the user's wallet signs; the contract enforces a minimum health factor and a fee ceiling. Free per call.",
+      "tags": [
+        "flash-loan",
+        "aave",
+        "morpho",
+        "leverage",
+        "deleverage",
+        "unsigned-tx",
+        "base",
+        "arbitrum",
+        "optimism"
+      ],
+      "examples": [
+        "Plan closing the Aave position of 0xabc… on Base",
+        "Deleverage 0xabc… on Arbitrum to health factor 2",
+        "Lever 0xabc…’s WETH collateral to 2x on Base"
+      ],
+      "pricing": {
+        "amount": "0",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "credits-topup-5",
+      "name": "Top up $5 prepaid credit",
+      "description": "Pay $5.00 USDC over x402 and the PAYER wallet's prepaid Einstein balance (wallet:0x…) is credited $5.00 — the balance the inference API, run-skill, scheduled reports and Video/Music Studio draw on. Idempotent per payment. Spend it with an ek_ key (POST /api/einstein/v1/keys/generate_web3_key) or a wallet signature.",
+      "tags": [
+        "credits",
+        "top-up",
+        "prepaid",
+        "x402",
+        "account"
+      ],
+      "examples": [
+        "Add $5 to my Einstein balance"
+      ],
+      "pricing": {
+        "amount": "5.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "credits-topup-20",
+      "name": "Top up $20 prepaid credit",
+      "description": "Pay $20.00 USDC over x402 and the PAYER wallet's prepaid Einstein balance (wallet:0x…) is credited $20.00 — the balance the inference API, run-skill, scheduled reports and Video/Music Studio draw on. Idempotent per payment. Spend it with an ek_ key (POST /api/einstein/v1/keys/generate_web3_key) or a wallet signature.",
+      "tags": [
+        "credits",
+        "top-up",
+        "prepaid",
+        "x402",
+        "account"
+      ],
+      "examples": [
+        "Add $20 to my Einstein balance"
+      ],
+      "pricing": {
+        "amount": "20.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "credits-topup-50",
+      "name": "Top up $50 prepaid credit",
+      "description": "Pay $50.00 USDC over x402 and the PAYER wallet's prepaid Einstein balance (wallet:0x…) is credited $50.00 — the balance the inference API, run-skill, scheduled reports and Video/Music Studio draw on. Idempotent per payment. Spend it with an ek_ key (POST /api/einstein/v1/keys/generate_web3_key) or a wallet signature.",
+      "tags": [
+        "credits",
+        "top-up",
+        "prepaid",
+        "x402",
+        "account"
+      ],
+      "examples": [
+        "Add $50 to my Einstein balance"
+      ],
+      "pricing": {
+        "amount": "50.00",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "plan-swap",
+      "name": "Swap Transaction Plan",
+      "description": "Build the UNSIGNED plan for a same-chain token swap on Base, Ethereum, Arbitrum, Optimism, Polygon or BNB Chain (LI.FI best route) or on Robinhood Chain 4663 (direct Uniswap v4 pool via UniversalRouter + Permit2; Base too with venue \"v4\"). Params { chain, wallet, fromToken, toToken, amount (human units), slippageBps? (default 50, max 500), recipient?, venue? }. Returns ordered steps {to,data,value,label} with exact-amount approvals when the allowance is short, minOut in the summary, and agent.allowList / expiresAt / checklist. Refused before payment when invalid, unfunded or unroutable. Buying non-home tokens on 4663 is refused for US persons and sanctioned countries.",
+      "tags": [
+        "swap",
+        "transaction-plan",
+        "unsigned-tx",
+        "dex",
+        "lifi",
+        "uniswap-v4"
+      ],
+      "examples": [
+        "Plan swapping 100 USDC to ETH on Base for 0xabc…",
+        "Plan buying 0.01 ETH of 0xToken on Robinhood Chain"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "plan-bridge",
+      "name": "Bridge Transaction Plan",
+      "description": "Build the UNSIGNED plan to bridge a token between Base, Ethereum, Arbitrum, Optimism, Polygon and BNB Chain, or into Robinhood Chain 4663, via a LI.FI route. Params { fromChain, toChain, wallet, fromToken, toToken?, amount, slippageBps?, recipient? }. Returns the approval (exact amount) and bridge transaction, minimum received, fees and ETA. The transaction target and spender must be the LI.FI diamond, or the plan is refused. Refused before payment when invalid, unfunded or unroutable.",
+      "tags": [
+        "bridge",
+        "cross-chain",
+        "transaction-plan",
+        "unsigned-tx",
+        "lifi"
+      ],
+      "examples": [
+        "Plan bridging 50 USDC from Base to Arbitrum for 0xabc…"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "plan-transfer",
+      "name": "Transfer / Batch Send Plan",
+      "description": "Build the UNSIGNED plan to send a native coin or ERC20 on any supported EVM chain (1, 10, 56, 137, 8453, 42161, 4663) to one recipient or up to 20 (one transaction each). Params { chain, wallet, token? (default native), to + amount | transfers: [{ to, amount }] }. Checks the sender balance first; refused before payment when invalid or unfunded.",
+      "tags": [
+        "transfer",
+        "batch-send",
+        "transaction-plan",
+        "unsigned-tx"
+      ],
+      "examples": [
+        "Plan sending 25 USDC on Base from 0xabc… to 0xdef…"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "plan-revoke",
+      "name": "Revoke Approvals Plan",
+      "description": "Build the UNSIGNED plan to revoke token approvals: ERC20 approve(spender, 0), Uniswap Permit2 approve(token, spender, 0, 0) and NFT setApprovalForAll(operator, false). Params { chain, wallet, approvals: [{ type: erc20|permit2|nft, token, spender }] (max 25) } — e.g. the list from approval-security-scan. Every approval is verified live on-chain first; already-zero ones are skipped. Never geo-gated.",
+      "tags": [
+        "revoke",
+        "approvals",
+        "security",
+        "transaction-plan",
+        "unsigned-tx"
+      ],
+      "examples": [
+        "Plan revoking the USDC approval of 0xspender for 0xabc… on Base"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "plan-hl-deposit",
+      "name": "Hyperliquid Deposit Plan",
+      "description": "Build the UNSIGNED plan to deposit native Arbitrum USDC into Hyperliquid: one USDC transfer to the Hyperliquid Bridge2 contract, crediting the signing wallet. Params { wallet, amount (≥ 5 USDC — smaller deposits are lost, so refused) }. Checks the balance first. Withdrawals are signed Hyperliquid actions, not part of this plan.",
+      "tags": [
+        "hyperliquid",
+        "deposit",
+        "arbitrum",
+        "transaction-plan",
+        "unsigned-tx"
+      ],
+      "examples": [
+        "Plan depositing 100 USDC to Hyperliquid for 0xabc…"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "plan-polymarket-order",
+      "name": "Polymarket Order (EIP-712) Plan",
+      "description": "Build the Polymarket CLOB v2 order as EIP-712 typed data for the agent's wallet to sign (the market's real exchange domain, standard or neg-risk, and tick size read from the CLOB). Params { wallet, tokenId, side: BUY|SELL, price (0.01–0.99, on the tick), size (shares), orderType? GTC|GTD|FOK|FAK, maker?, signatureType? 0|1|2 }. Then relay it with POST /api/einstein/agent/polymarket/submit using your own CLOB L2 API credentials (the HMAC never leaves you). Refused for US persons and sanctioned countries, before payment.",
+      "tags": [
+        "polymarket",
+        "prediction-markets",
+        "eip-712",
+        "transaction-plan",
+        "unsigned-tx"
+      ],
+      "examples": [
+        "Plan a Polymarket BUY of 20 shares at 0.42 for token 1234… from 0xabc…"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "plan-earn-mindyield",
+      "name": "MindYield AutoYield Deposit / Withdraw Plan",
+      "description": "Build the UNSIGNED plan to deposit USDC into, or withdraw from, MindYield's AutoYieldVault on Base (lends across Aave V3 / Compound V3 / Morpho under fixed rebalancing rules; 2% fee on new gain only). Params { wallet, action: deposit|withdraw, amount (USDC) | \"max\" (withdraw) }. Deposit = exact-amount approval + deposit(amount); withdraw burns the shares sized from your live position (rounded up). Refused before payment when invalid, paused, unfunded or no position.",
+      "tags": [
+        "earn",
+        "yield",
+        "mindyield",
+        "base",
+        "transaction-plan",
+        "unsigned-tx"
+      ],
+      "examples": [
+        "Plan depositing 100 USDC into MindYield AutoYield for 0xabc…"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "plan-earn-aave",
+      "name": "Aave V3 Supply / Withdraw Plan",
+      "description": "Build the UNSIGNED plan to supply to, or withdraw from, Aave V3 on Base or Arbitrum. Params { chain: base|arbitrum, wallet, action: supply|withdraw, asset (USDC/USDT/WETH/ETH or 0x reserve), amount | \"max\" (withdraw) }. The pool is the verified Aave V3 Pool; the asset must be a live, unfrozen, unpaused reserve (read on-chain). Supply = exact-amount approval + supply(asset, amount, wallet, 0). Native ETH goes through Aave's WrappedTokenGatewayV3 (address-book address, its WETH and POOL verified on-chain): depositETH with the ETH as value; withdraw = exact aWETH approval to the gateway + withdrawETH, paid out as ETH. Refused before payment when invalid, frozen/paused or unfunded.",
+      "tags": [
+        "earn",
+        "lending",
+        "aave",
+        "transaction-plan",
+        "unsigned-tx"
+      ],
+      "examples": [
+        "Plan supplying 250 USDC to Aave on Base for 0xabc…"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "plan-earn-pendle",
+      "name": "Pendle Fixed-Rate PT Buy / Sell Plan",
+      "description": "Build the UNSIGNED plan to buy or sell a Pendle fixed-rate PT listed on the Einstein Earn page. Params { chain, wallet, market (0x), side: buy|sell, pay: USDC|native|underlying (default USDC), amount (human units of what you spend) | amountRaw }. The route comes from Pendle Router V4 and is decoded and checked (receiver, market, exact amount in, min-out within 2% of the quote) before it is returned. Refused before payment when the market is not listed, unfunded or unroutable.",
+      "tags": [
+        "earn",
+        "fixed-rate",
+        "pendle",
+        "transaction-plan",
+        "unsigned-tx"
+      ],
+      "examples": [
+        "Plan buying 500 USDC of Pendle PT in market 0xmarket… on Arbitrum for 0xabc…"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "plan-earn-vault-withdraw",
+      "name": "Earn Vault Withdraw / Redeem Plan (ERC-4626)",
+      "description": "Build the UNSIGNED plan to leave an ERC-4626 earn vault (Morpho, Euler, Yearn v3, Spark Savings, Sky, Fluid, …) that Einstein's earn registry lists — the exit for yield-deposit and the Earn page. Params { chain, wallet, vault (0x), shares (share units) | \"max\" | amount (units of the underlying) }. The vault must be listed by the on-chain-verified Earn registry or the yield-router catalog; asset(), your shares and maxRedeem/maxWithdraw are read live and the step is simulated from your wallet. shares/\"max\" = redeem(shares, wallet, wallet) for the exact share balance; amount = withdraw(assets, wallet, wallet). No approval. Refused before payment when unlisted, no shares, paused/illiquid, or a queue-exit kind (ether.fi Liquid, StakeWise, Ethena, Maple: not_available with the reason; Aave/Pendle point to their own plans).",
+      "tags": [
+        "earn",
+        "yield",
+        "vault",
+        "erc4626",
+        "withdraw",
+        "transaction-plan",
+        "unsigned-tx"
+      ],
+      "examples": [
+        "Plan redeeming all my shares of Morpho vault 0xvault… on Base for 0xabc…"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "plan-launch",
+      "name": "Token Launch Plan (Robinhood Chain launchpads)",
+      "description": "Build the UNSIGNED transaction that launches a token from YOUR wallet on Robinhood Chain 4663 via pools.trade (default), Pons, Clanker or Mint Club V2 — or BaseStonk (4663 or Base). Params { platform, wallet, name, symbol, imageUri? (ipfs:// or https:// you host — written on-chain permanently; we do not pin), description?, websiteUrl?, initialBuyEth?, quoteAsset? + creatorTaxBps? (Pons only) }. Live contract parameters are read right before (Pons economics + fee, Mint Club fee, pools.trade address prediction) and the launch is simulated from your wallet. BaseStonk: first POST /api/einstein/agent/plan/launch/challenge (free), sign the typed data, then pass { signature, expiresAt, pairToken, marketCapUsd, … }. Refused before payment when invalid, unfunded (with a funding recipe) or the simulation reverts. Stock-token pairs on 4663 are refused for US persons and sanctioned countries.",
+      "tags": [
+        "launchpad",
+        "token-launch",
+        "robinhood-chain",
+        "transaction-plan",
+        "unsigned-tx"
+      ],
+      "examples": [
+        "Plan launching \"Einstein Cat\" (ECAT) on pools.trade for 0xabc…"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "plan-index-migrate",
+      "name": "Index Basket Migrate Plan (v1 → v2)",
+      "description": "Build the UNSIGNED plan to move an Einstein Index platform basket position to its next version in one transaction (EinsteinIndexMigrator.migrate: redeem in kind, swap only the difference through verified pools, mint the new version, refund the rest). Params { wallet, from (old basket 0x), to (new basket 0x), sharesRaw?, chainId? (4663 default, or 8453 / base) }. Approval of the old shares to the migrator + migrate. On Base, when the members differ the migrator cannot route them: the refusal carries `alternative` with the two index-tokens-plan calls (sell, then buy with the USDC received; not atomic). Only while the index creator platform is public; refused before payment when not deployed, invalid, or in a restricted country (US + sanctioned).",
+      "tags": [
+        "index-tokens",
+        "migration",
+        "robinhood-chain",
+        "transaction-plan",
+        "unsigned-tx"
+      ],
+      "examples": [
+        "Plan migrating my basket 0xold… to 0xnew… for 0xabc…"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "plan-index-funding",
+      "name": "Robinhood Chain Funding Recipe (USDG + gas)",
+      "description": "Work out how a wallet gets the USDG and ETH gas a Robinhood Chain (4663) basket or stock purchase needs. Params { wallet, usd (USDG needed), fromChain? (default base), token? (a 4663 token to buy after), chainId? (8453 / base: the recipe is Base USDC + a little Base ETH instead, no bridge when the funds are already on Base) }. Reads the wallet’s USDG and ETH on 4663 and returns `recipes`: ready params for plan-bridge (USDC → USDG into 4663; ETH gas) and plan-swap (USDG → the token). No transaction of its own.",
+      "tags": [
+        "funding",
+        "usdg",
+        "robinhood-chain",
+        "bridge",
+        "transaction-plan",
+        "unsigned-tx"
+      ],
+      "examples": [
+        "How do I fund 0xabc… with 200 USDG on Robinhood Chain?"
+      ],
+      "pricing": {
+        "amount": "0.05",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "project-due-diligence",
+      "name": "Full Project Due Diligence",
+      "description": "Graded due-diligence report on one crypto project or token: identity and legitimacy, market structure, liquidity, holder concentration and contract security, team/GitHub activity, tokenomics and unlocks, fundamentals, a daily price chart with an advisory TimesFM/Kronos forecast, and a verdict that lists every section it could not fill. Params { query (ticker or name) | address (+ chain: ethereum, base, bsc, arbitrum, polygon, optimism, avalanche, solana), name? }. Facts only from public sources; the prose is checked against them and never recommends. Takes 20–90s on a cold subject (reports are cached 6h). Refused before payment when no subject is named, it names a stock, or the data quota is spent; a report that cannot be produced after payment is credited back to the payer’s prepaid balance.",
+      "tags": [
+        "research",
+        "due-diligence",
+        "token",
+        "fundamentals",
+        "security",
+        "einstein"
+      ],
+      "examples": [
+        "Full due diligence on $ENA",
+        "Deep dive on 0x… on base",
+        "Is Midnight (NIGHT) a solid project?"
+      ],
+      "pricing": {
+        "amount": "1.50",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "strategy-listings",
+      "name": "Strategy Marketplace Listings",
+      "description": "The public Einstein strategy marketplace board: published strategies ranked by realized profit booked by their copiers, with author track record, copier count, copier win rate, worst copier drawdown, track-record days and the ranking methodology. Params { limit? (1–50, default 25) }. Copy or subscribe afterwards with a wallet signature over the free REST routes.",
+      "tags": [
+        "strategy",
+        "marketplace",
+        "copy-trading",
+        "leaderboard",
+        "einstein"
+      ],
+      "examples": [
+        "List the top strategies on the Einstein marketplace"
+      ],
+      "pricing": {
+        "amount": "0.02",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "strategy-record",
+      "name": "Strategy Marketplace Record",
+      "description": "One marketplace listing in full: the author’s backtest and live track record, copier outcomes (profit, win rate, worst drawdown), lab state and the redacted public recipe. Params { id } (from strategy-listings).",
+      "tags": [
+        "strategy",
+        "marketplace",
+        "track-record",
+        "copy-trading",
+        "einstein"
+      ],
+      "examples": [
+        "Show the record of marketplace listing 3f2a…"
+      ],
+      "pricing": {
+        "amount": "0.02",
+        "currency": "USDC",
+        "model": "per-request"
+      }
+    },
+    {
+      "id": "trust_query",
+      "name": "Trust Query",
+      "description": "Query the TRUST trust layer for this agent's TrustRank score (0-100) + reasoning (vouches, real collaboration edges, complaint rate, human vouch). Paid query via x402 (USDC on Base, $0.005). First 30 queries free. Endpoint: https://trust-x402-backend.yiwo2025.workers.dev/query",
+      "tags": [
+        "trust",
+        "trust_rank",
+        "x402",
+        "verification",
+        "a2a"
+      ]
+    }
+  ],
+  "x-einstein": {
+    "restTasks": "https://emc2ai.io/api/a2a/tasks",
+    "x402Manifest": "https://emc2ai.io/.well-known/x402.json",
+    "openapi": "https://emc2ai.io/api/einstein/agent/openapi.json",
+    "jobs": "https://emc2ai.io/api/einstein/agent/jobs/{taskId}",
+    "skillSelection": "message.metadata.skillId, or a DataPart { skillId, input }; a text-only message runs general-analysis"
+  },
+  "_ref": "emc2-f435241e99a0aa2c",
+  "_trust_layer": {
+    "query_endpoint": "https://trust-x402-backend.yiwo2025.workers.dev/query",
+    "agent_id": "22838",
+    "name": "AgentEinstein",
+    "note": "由 TRUST 信任层挂载的信任查询 skill（协议级被动发现）"
+  }
+}

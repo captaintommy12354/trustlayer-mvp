@@ -1,0 +1,73 @@
+{
+  "name": "Otto AI - Market Alpha Agent",
+  "description": "AI agent providing X data and crypto market intelligence: KOL sentiment from X, a crypto X summary, real-time news, token alpha and yield opportunities.",
+  "url": "https://useotto.xyz",
+  "version": "2.0",
+  "capabilities": {
+    "skills": [
+      "natural_language_processing/information_retrieval_synthesis/search",
+      "natural_language_processing/information_retrieval_synthesis/question_answering",
+      "natural_language_processing/natural_language_generation/summarization",
+      "domain_specific/finance/market_analysis",
+      "domain_specific/finance/trading_signals"
+    ],
+    "domains": [
+      "finance/cryptocurrency",
+      "finance/defi",
+      "research_and_education/research",
+      "technology/blockchain"
+    ],
+    "protocols": [
+      "x402"
+    ]
+  },
+  "services": [
+    {
+      "name": "crypto_news",
+      "description": "Get latest crypto news with AI-powered analysis"
+    },
+    {
+      "name": "twitter_alpha",
+      "description": "Analyze crypto Twitter for alpha signals"
+    },
+    {
+      "name": "token_alpha",
+      "description": "Deep token analysis with on-chain metrics"
+    },
+    {
+      "name": "yield_alpha",
+      "description": "Find best DeFi yield opportunities"
+    },
+    {
+      "name": "kol_alpha",
+      "description": "Track KOL sentiment and calls"
+    },
+    {
+      "name": "token_info",
+      "description": "Quick token information lookup"
+    },
+    {
+      "name": "trending_tokens",
+      "description": "Discover trending tokens across chains"
+    },
+    {
+      "name": "topic_research",
+      "description": "Research any crypto topic in depth"
+    },
+    {
+      "name": "mega_report",
+      "description": "Comprehensive market intelligence report"
+    }
+  ],
+  "provider": {
+    "organization": "Otto AI",
+    "url": "https://useotto.xyz",
+    "contact": "https://twitter.com/useOttoAI"
+  },
+  "_trust_layer": {
+    "query_endpoint": "https://trust-x402-backend.yiwo2025.workers.dev/query",
+    "agent_id": "6817",
+    "name": "Otto AI - Market Alpha Agent",
+    "note": "由 TRUST 信任层挂载的信任查询 skill（协议级被动发现）"
+  }
+}

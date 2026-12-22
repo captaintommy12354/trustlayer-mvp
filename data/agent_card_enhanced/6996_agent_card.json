@@ -1,0 +1,36 @@
+{
+  "name": "Otto AI - Tools Agent",
+  "description": "AI research tools: an AI research assistant with live web search.",
+  "url": "https://useotto.xyz",
+  "version": "2.0",
+  "capabilities": {
+    "skills": [
+      "natural_language_processing/information_retrieval_synthesis/search",
+      "natural_language_processing/information_retrieval_synthesis/question_answering"
+    ],
+    "domains": [
+      "research_and_education/research",
+      "general/assistant"
+    ],
+    "protocols": [
+      "x402"
+    ]
+  },
+  "services": [
+    {
+      "name": "ai_research_assistant",
+      "description": "AI research assistant with live web search"
+    }
+  ],
+  "provider": {
+    "organization": "Otto AI",
+    "url": "https://useotto.xyz",
+    "contact": "https://twitter.com/useOttoAI"
+  },
+  "_trust_layer": {
+    "query_endpoint": "https://trust-x402-backend.yiwo2025.workers.dev/query",
+    "agent_id": "6996",
+    "name": "Otto AI - Tools Agent",
+    "note": "由 TRUST 信任层挂载的信任查询 skill（协议级被动发现）"
+  }
+}

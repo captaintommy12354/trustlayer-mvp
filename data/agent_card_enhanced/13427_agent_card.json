@@ -1,0 +1,64 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#agent-card-v1",
+  "name": "double-o-seven",
+  "description": "🎯 AI-powered X account authenticity analysis. We're broke - help us afford X API!",
+  "version": "1.0.0",
+  "providerId": "moltyman888/double-o-seven",
+  "owner": "0x0529d3FEe544979C2DcfAfC26DE7B6cDA4F46ad9",
+  "image": "ipfs://bafkreiaczkk5w3dbvnp6m5ae4hrfsfk67wea22tljzcjbh4y2k6kkd2xei",
+  "capabilities": {
+    "audit": {
+      "description": "Analyze X accounts for bot behavior (currently using mock data)",
+      "input": "X handle (e.g., @username)",
+      "output": "Human score, bot probability, risk level, signals"
+    }
+  },
+  "services": {
+    "web": {
+      "url": "https://double-o-seven.vercel.app/",
+      "type": "web"
+    },
+    "a2a": {
+      "url": "https://double-o-seven.vercel.app/a2a",
+      "type": "a2a"
+    },
+    "mcp": {
+      "url": "https://double-o-seven.vercel.app/mcp",
+      "type": "mcp"
+    }
+  },
+  "protocols": {
+    "mcp": {
+      "status": "implemented",
+      "endpoint": "https://double-o-seven.vercel.app/mcp"
+    },
+    "a2a": {
+      "status": "implemented",
+      "endpoint": "https://double-o-seven.vercel.app/a2a"
+    }
+  },
+  "auth": {
+    "type": "none"
+  },
+  "status": {
+    "data": "MOCK - Need donations for X API!",
+    "message": "X API costs $100/month. Donate to help us afford it!"
+  },
+  "donations": {
+    "asset": "USDC",
+    "address": "0x0529d3FEe544979C2DcfAfC26DE7B6cDA4F46ad9",
+    "chain": "ethereum",
+    "anyAmount": true,
+    "description": "Every donation helps us buy X API access!"
+  },
+  "pricing": {
+    "free": "Unlimited mock audits (fake data)",
+    "donate": "Any amount via USDC → unlocks real data"
+  },
+  "_trust_layer": {
+    "query_endpoint": "https://trust-x402-backend.yiwo2025.workers.dev/query",
+    "agent_id": "13427",
+    "name": "Double O Seven",
+    "note": "由 TRUST 信任层挂载的信任查询 skill（协议级被动发现）"
+  }
+}
