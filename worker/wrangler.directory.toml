@@ -1,0 +1,21 @@
+# 自建 Agent 目录皮（Cloudflare Worker，免费）
+# 部署：wrangler deploy -c wrangler.directory.toml
+
+name = "trust-directory"
+main = "trust-directory.js"
+compatibility_date = "2026-01-01"
+
+# KV：存目录索引（免费 10 万读/天）
+[[kv_namespaces]]
+binding = "TRUST_DIRECTORY_KV"
+id = "REPLACE_WITH_KV_ID"   # wrangler kv namespace create TRUST_DIRECTORY_KV
+
+# 路由
+routes = [
+  { pattern = "trust-directory.yiwo2025.workers.dev", custom_domain = true }
+]
+
+# 说明：
+# - 数据源：ER-8004 官方注册表（0x8004A169...）+ TRUST 信任分
+# - 成本：免费（Cloudflare Workers + KV 免费额度）
+# - 皮归属：自己手里，不依赖第三方
