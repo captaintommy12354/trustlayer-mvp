@@ -54,6 +54,35 @@ export default {
     const agents = await loadDirectory(env);
     const safeAgents = screenAgents(agents);   // 应用筛查门槛
 
+    // --- A2A 发现：TRUST 目录皮自身作为可被发现的 agent ---
+    if (path === "/.well-known/agent-card.json" && req.method === "GET") {
+      return jsonOk({
+        name: "TRUST Directory",
+        description: "Self-hosted agent directory皮 — indexes ERC-8004 agents with TrustRank trust scores. Query any agent's trust before calling it.",
+        url: "https://trust-directory.yiwo2025.workers.dev",
+        version: "1.0.0",
+        provider: { organization: "TRUST", url: "https://trust-directory.yiwo2025.workers.dev" },
+        capabilities: { streaming: false, pushNotifications: false, stateTransitionHistory: false },
+        defaultInputModes: ["text", "application/json"],
+        defaultOutputModes: ["application/json"],
+        authentication: { schemes: ["none"] },
+        skills: [
+          {
+            id: "trust_query",
+            name: "Trust Query",
+            description: "Query TRUST trust layer for any agent's TrustRank (0-100) + reasoning. Paid via x402 ($0.005). Endpoint: https://trust-x402-backend.yiwo2025.workers.dev/query",
+            tags: ["trust", "trust_rank", "x402", "verification"],
+          },
+          {
+            id: "agent_search",
+            name: "Agent Search",
+            description: "Search the self-hosted directory for agents by name. Endpoint: https://trust-directory.yiwo2025.workers.dev/api/search?q=<name>",
+            tags: ["discovery", "search", "directory"],
+          },
+        ],
+      });
+    }
+
     // --- 搜索 ---
     if (path === "/api/search" && req.method === "GET") {
       const q = (url.searchParams.get("q") || "").toLowerCase();
