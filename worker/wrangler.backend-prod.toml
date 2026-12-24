@@ -1,0 +1,21 @@
+# TRUST 生产版 x402 后端（CDP 接入）配置
+# 部署：wrangler deploy -c wrangler.backend-prod.toml
+# 前置：wrangler secret put CDP_API_KEY <key>
+
+name = "trust-x402-backend-prod"
+main = "trust-x402-backend-prod.js"
+compatibility_date = "2026-01-01"
+
+# KV：x402 结算流水 + checkout 记录
+[[kv_namespaces]]
+binding = "TRUST_LEDGER"
+id = "8b30fb21fb8f456f9edab53b08b8dc76"
+
+# 环境变量（CDP 凭据，等用户配置后 wrangler secret put 注入）
+# CDP_API_KEY: <Coinbase CDP API Key>
+# CDP_API_BASE: https://api.cdp.coinbase.com （默认）
+
+# 说明：
+# - 未配 CDP_API_KEY 时回退 mock 模式（settled=simulated）
+# - 配了 CDP_API_KEY 后切生产：/query 返回真 402+x402_url，/webhook/cdp 接 COMPLETED
+# - 红线：不碰资金池/稳定币/人民币；收款到个人 EOA
