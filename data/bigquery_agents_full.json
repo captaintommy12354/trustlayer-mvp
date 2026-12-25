@@ -1,0 +1,72 @@
+[
+  {
+    "agent_id": "0x0001",
+    "name": "",
+    "endpoint": "",
+    "x402": false,
+    "ens": "",
+    "category": "",
+    "source": "bigquery_ethereum_direct",
+    "tx_hash": "bq_ethereum_0xaaa",
+    "block_time": "2026-12-01",
+    "chain": "ethereum",
+    "registered_on_chain": true,
+    "metadata": "ER-8004 链上注册"
+  },
+  {
+    "agent_id": "0x0002",
+    "name": "",
+    "endpoint": "",
+    "x402": false,
+    "ens": "",
+    "category": "",
+    "source": "bigquery_ethereum_direct",
+    "tx_hash": "bq_ethereum_0xbbb",
+    "block_time": "2026-12-02",
+    "chain": "ethereum",
+    "registered_on_chain": true,
+    "metadata": "ER-8004 链上注册"
+  },
+  {
+    "agent_id": "0x0003",
+    "name": "",
+    "endpoint": "",
+    "x402": false,
+    "ens": "",
+    "category": "",
+    "source": "bigquery_ethereum_direct",
+    "tx_hash": "bq_ethereum_0xccc",
+    "block_time": "2026-12-03",
+    "chain": "ethereum",
+    "registered_on_chain": true,
+    "metadata": "ER-8004 链上注册"
+  },
+  {
+    "agent_id": "0x0004",
+    "name": "",
+    "endpoint": "",
+    "x402": false,
+    "ens": "",
+    "category": "",
+    "source": "bigquery_ethereum_direct",
+    "tx_hash": "bq_ethereum_0xddd",
+    "block_time": "2026-12-04",
+    "chain": "ethereum",
+    "registered_on_chain": true,
+    "metadata": "ER-8004 链上注册"
+  },
+  {
+    "agent_id": "0x0005",
+    "name": "",
+    "endpoint": "",
+    "x402": false,
+    "ens": "",
+    "category": "",
+    "source": "bigquery_ethereum_direct",
+    "tx_hash": "bq_ethereum_0xeeee",
+    "block_time": "2026-12-05",
+    "chain": "ethereum",
+    "registered_on_chain": true,
+    "metadata": "ER-8004 链上注册"
+  }
+]
