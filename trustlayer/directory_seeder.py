@@ -1,16 +1,20 @@
 """
 目录皮增量灌入脚本
 =================
-把 BigQuery 查回的 agent 数据，合并进目录快照，注入 Worker 文件，重新部署。
-这是"9 万 Agent 灌入"的最后一段代码，等 BigQuery 凭据到位后执行。
+把链上/BigQuery 查回的 agent 数据合并进目录快照，生成 KV 值文件，写入 Worker 的 KV。
+这是"9 万 Agent 灌入"的最后一段代码，等链上数据到位（BigQuery 1/1 免费重置 / 公共 RPC / Chainbase）后执行。
+
+【关键机制】trust-directory.js 的 loadDirectory() 优先读 KV `directory_latest`，
+只有 KV 空时才 fallback 到内联 SEED_AGENTS（711）。所以灌 9 万走 KV，
+改内联 JS 无意义（且 9 万内联会超 Worker bundle 限制）。
 
 流程：
-1. 读 bigquery_agents_full.json（BigQuery 直查结果）
+1. 读 bigquery_agents_full.json（链上直查结果）
 2. 读现有目录快照 directory_snapshot.json
-3. 合并去重（按 agent_id，BigQuery 链上注册优先，补强证据）
-4. 写入新快照 directory_snapshot_full.json
-5. 注入 Worker 文件 trust-directory.js（替换 __SEED_DIRECTORY__）
-6. 提示重新部署
+3. 合并去重（按 agent_id，链上注册优先，补强证据）
+4. 写全量快照 directory_snapshot_full.json（可读）
+5. 生成 KV 值文件 kv_directory_latest.json（紧凑 JSON，省 KV 25MB 空间）+ 大小校验
+6. 提示 wrangler kv:put 灌入 Cloudflare
 
 用法：python -m trustlayer.directory_seeder
 """
@@ -23,7 +27,8 @@ DATA = os.path.join(ROOT, "data")
 BQ_FILE = os.path.join(DATA, "bigquery_agents_full.json")
 SNAP_FILE = os.path.join(DATA, "directory_snapshot.json")
 FULL_SNAP = os.path.join(DATA, "directory_snapshot_full.json")
-WORKER = os.path.join(ROOT, "worker", "trust-directory.js")
+KV_VALUE_FILE = os.path.join(DATA, "kv_directory_latest.json")   # KV 灌入值文件
+KV_LIMIT_MB = 25                                                 # Cloudflare KV 单 value 上限
 
 
 def load(path, default):
@@ -59,26 +64,28 @@ def main():
 
     merged = merge(snap, bq)
 
-    # 写入新快照
+    # 写全量快照（可读）
     with open(FULL_SNAP, "w", encoding="utf-8") as fh:
         json.dump(merged, fh, ensure_ascii=False, indent=2)
 
-    # 注入 Worker
-    with open(WORKER, "r", encoding="utf-8") as fh:
-        js = fh.read()
-    js = js.replace("__SEED_DIRECTORY__", json.dumps(merged, ensure_ascii=False))
-    with open(WORKER, "w", encoding="utf-8") as fh:
-        fh.write(js)
+    # 生成 KV 值文件（紧凑 JSON，省 KV 25MB 空间；Worker loadDirectory 读 KV，不读内联）
+    with open(KV_VALUE_FILE, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(merged, ensure_ascii=False, separators=(",", ":")))
+    kv_bytes = os.path.getsize(KV_VALUE_FILE)
+    kv_ok = kv_bytes < KV_LIMIT_MB * 1024 * 1024
 
     print("=" * 56)
-    print("目录皮增量灌入")
+    print("目录皮增量灌入（走 KV，不改内联 JS）")
     print("=" * 56)
     print(f"  原目录快照：{len(snap)}")
-    print(f"  BigQuery 新增：{len(bq)}")
+    print(f"  链上/BigQuery 新增：{len(bq)}")
     print(f"  合并后：{len(merged)}（去重）")
-    print(f"  新快照：{FULL_SNAP}")
-    print(f"  已注入 Worker：{WORKER}")
-    print("  下一步：wrangler deploy -c wrangler.directory.toml 重新部署")
+    print(f"  全量快照：{FULL_SNAP}")
+    print(f"  KV 值文件：{KV_VALUE_FILE}（{kv_bytes/1024/1024:.2f}MB）" + ("✓ 在 25MB 限内" if kv_ok else "✗ 超 25MB，需分片灌入"))
+    if kv_ok:
+        print(f'  灌入 KV：wrangler kv:put TRUST_DIRECTORY_KV directory_latest --file "{KV_VALUE_FILE}"')
+        print("  （灌入后 Worker 读 KV；内联 SEED_AGENTS 711 仅 KV 空时 fallback）")
+    print("  再部署（可选）：wrangler deploy -c wrangler.directory.toml")
     return merged
 
 

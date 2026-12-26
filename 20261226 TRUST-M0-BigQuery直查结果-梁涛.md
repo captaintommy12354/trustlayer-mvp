@@ -1,34 +1,36 @@
-# TRUST M0 · BigQuery 直查结果（20261226）
+# TRUST M0 · 链上直查结果（20261226 · 修正版）
 
-> 一人公司 · 0 资本 · 周<5h · 红线：不碰资金池/稳定币/人民币；数据不出境；文案零「认证/可信/担保」；只读不写、无密钥、不碰资金。
+> 一人公司 · 0 资本 · 周<5h · 红线：不碰资金池/稳定币/人民币；数据不出境；文案零「认证/可信/担保」；只读不写、无密钥、不碰资金；key 只本地备份不 push。
 
-## 一、打通 BigQuery 成功
-- **gcloud CLI 路线**（非浏览器，可全自动）：装 gcloud 589.0.0（zip 官方归档）→ DSH Python 跑 `gcloud.cmd`（设 `CLOUDSDK_PYTHON`）→ `gcloud auth login`（OAuth，**yiwo2025@gmail.com** 已登录）
-- 项目：`radiant-firefly-514919-i0`（My Project 32057，PROJECT_NUMBER 946970961645）
-- 查询命令：`bq query`（内置 bq 2.1.40），`--dry_run` 先算成本再真查
+## 一、打通链上查询
+- **BigQuery**（gcloud CLI，全自动）：`radiant-firefly-514919-i0`（yiwo2025@gmail.com 已登录）
+- **公共 RPC**（免费无 key，agent 能读 JSON）：`mainnet.base.org` / `1rpc.io` / `eth.drpc.org` / `publicnode`（Ethereum + Base）
 
-## 二、查询结果（诚实数据点）
-| 查询 | 结果 |
-|---|---|
-| Ethereum 主网 Identity Registry `0x8004a169…` 注册（Transfer from=0x0，block≥24339871） | **0 条** |
-| 该地址主网**所有事件类型**（不限 topic，block≥24339871） | **0（连事件分组都空）** |
-| 该地址在 Ethereum 主网 `contracts` 表 | **无记录** |
-| 全表扫描量（无 block 裁剪） | 1.89TB；加 `block_number≥24339871` 裁剪后 **480GB**（在 1TB 免费额度内） |
+## 二、认知修正（本段实测推翻旧判断）
+1. **`0x8004A169…` Identity Registry 只在 Ethereum 主网部署**（Etherscan 铁证 tx `0x8a5e215f…`，block **24,370,260**，该 tx 发 4 事件含 `Registered`）。**Base 没部署**（1rpc + drpc 两个独立 Base RPC 的 `eth_getCode` 都返回 `"0x"` 无代码）。
+   - ⚠️ 推翻旧记录"Base 才有"。QuickNode 文档说 CREATE2 同地址，但 Base 实际无代码——**以实测 RPC 为准**。
+2. **ERC-8004 注册发专属 `Registered(agentId, agentURI, owner)` 事件**（topic0 = `0xca52e62c367d81bb2e328eb795f7c7ba24afb478408a26c0e201d155c449bc4a`），**不是**标准 ERC-721 `Transfer`（0xddf252ad）。
+   - ⚠️ 我 BigQuery 之前查 0 的两个根因：①查错事件（查 Transfer）②block 裁剪用 24,339,871，但真实首注册在 24,370,260（早了 3 万块，裁没了）。
+3. **"9万"是 QuickNode 跨链总量口径**（网页 agent 读不到），主力在 **Ethereum 主网 0x8004A169**（Base 排除），可能含其他 EVM 链。
 
-## 三、关键认知修正（M0 止损判断依据）
-1. **Identity Registry `0x8004a169…` 不在 Ethereum 主网**（contracts 表无记录 = 主网未部署此地址），它是 **Base（L2）的合约**。
-2. 官方 BigQuery 链上公开数据集**只有 `crypto_ethereum` + `crypto_bitcoin`，没有 Base**（探测 crypto_base / crypto_base_mainnet / base 全 Access Denied=表不存在）。
-3. **"9万注册"真实分布在 Base（L2）**（QuickNode ERC-8004 explorer 跨链口径，主要是 Base），**不是 Ethereum 主网**。
-4. **结论：BigQuery 直查路径对 ER-8004 真实注册数据无效**——查的是主网，主网没数据；Base 无公开数据集。
+## 三、BigQuery 额度止损（诚实数字）
+- 本月累计扫描 **995.69 GiB ≈ 1.07 TB**（真实 job 记录：447GB×2 + 101GB，不是我估算的"480×2"）。
+- 第三条（Registered COUNT）报 `quota exceeded: free query bytes scanned` 被拒；**项目未开 billing → 未扣费，实际 $0**。
+- 教训：1TB/月免费是**按月累计**；447GB 那条"事件分组"本可省（101GB 的 COUNT 就够判断）。
+- **1 月 1 日 UTC 免费额度重置** → 届时用**一条 101GB 的 COUNT**（不再多烧）查 Ethereum 主网 `Registered` 真数。
 
-## 四、要拿 Base 真实 9万的可行路径（下一步）
-- **A · 免费 Base RPC API**：Chainbase（1000 免费 credits）/ QuickNode（100万免费 RPC）→ 查 Base 上 `0x8004a169…` 的 ERC-721 Transfer(from=0x0) 注册数 + token 列表 → 灌入目录皮。需免费注册拿 API key。
-- **B · QuickNode explorer 网页口径**：erc-8004.quicknode.com 直接看 9万 口径（用户能看，agent 读不到网页）→ 仅作量级锚，不自动灌数。
-- **C · 维持现状**：目录皮 711（The Wallet Shift 主皮，已上线）+ 链上证据用 A/B 口径标注。
+## 四、要拿全量注册的三条路径
+| 路径 | 说明 | 卡点 |
+|---|---|---|
+| ① 等 BigQuery 1/1 重置 | 免费；1 条 101GB COUNT 查 Ethereum 主网 Registered | 等几天，$0 |
+| ② Chainbase / QuickNode key | 免费 archive API，立即查（Chainbase 20万 credits/月免信用卡） | **key 只能网页 dashboard 复制**（agent 读不到 webview），需用户给 1 次 |
+| ③ 公共 RPC（无 key，agent 可读） | 免费；近期非 archive 段可查；全历史 archive 各 RPC 要 token / 限流 | 9万 全历史需 archive（付费或 token） |
 
-## 五、成本诚实记录
-- 已执行 4 条查询：COUNT 全表 dry-run（未扣费）+ 加裁剪 COUNT 真查（480GB，**在 1TB 免费额度内，未扣费**）+ 事件分组（480GB 免费）+ contracts 查（小表，免费）。
-- 实际扣费：预计 **$0**（都在 1TB 免费额度内；若该月已用满免费额度则 480GB×$6/TB≈$2.88）。
+## 五、seeder 注入 bug 已修（本段）
+- **根因**：`trust-directory.js` 的 `loadDirectory()` **优先读 KV `directory_latest`**，只有 KV 空才 fallback 到内联 `SEED_AGENTS`(711)。旧 seeder 的 `js.replace("__SEED_DIRECTORY__",…)` 因无占位符 = **no-op**；且改内联 JS 对灌 9万 无意义（9万 内联会超 Worker bundle 限制）。
+- **修复**：`trustlayer/directory_seeder.py` 改成生成 **KV 值文件** `data/kv_directory_latest.json`（紧凑 JSON `separators=(",",":")`）+ **25MB 大小校验** + 提示 `wrangler kv:put TRUST_DIRECTORY_KV directory_latest --file …`。
+- **验证通过**：跑通（711 快照 + 5 链上新增 = 716，KV 值文件 0.14MB ✓ 在 25MB 限内）。
+- **9万 数据来了直接灌 KV**（Worker 读 KV，不碰内联）。⚠️ `wrangler kv:put` 本版报 `Unknown argument`，灌 9万 前需确认正确语法（或改用 CF KV API + account_id + token）。
 
 ## 六、gcloud 本地路径（可复用）
 - 安装：`C:\Users\HUAWEI\gcloud\google-cloud-sdk\`
