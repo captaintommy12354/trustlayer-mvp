@@ -1,0 +1,3 @@
+# Chainbase 本地凭据（绝不入 git）
+.chainbase.env
+.cb_cookies.json

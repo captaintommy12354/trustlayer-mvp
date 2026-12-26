@@ -25,6 +25,7 @@ ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
 
 BQ_FILE = os.path.join(DATA, "bigquery_agents_full.json")
+CHAINBASE_FILE = os.path.join(DATA, "chainbase_agents_full.json")
 SNAP_FILE = os.path.join(DATA, "directory_snapshot.json")
 FULL_SNAP = os.path.join(DATA, "directory_snapshot_full.json")
 KV_VALUE_FILE = os.path.join(DATA, "kv_directory_latest.json")   # KV 灌入值文件
@@ -59,10 +60,17 @@ def merge(existing, new):
 
 
 def main():
-    bq = load(BQ_FILE, [])
+    # 优先用 Chainbase 链上直查结果（真实全量）；没有时才 fallback 到 BigQuery 结果
+    chainbase = load(CHAINBASE_FILE, [])
+    if chainbase:
+        new_agents = chainbase
+        src_label = "Chainbase 链上直查"
+    else:
+        new_agents = load(BQ_FILE, [])
+        src_label = "BigQuery 直查"
     snap = load(SNAP_FILE, [])
 
-    merged = merge(snap, bq)
+    merged = merge(snap, new_agents)
 
     # 写全量快照（可读）
     with open(FULL_SNAP, "w", encoding="utf-8") as fh:
@@ -78,7 +86,7 @@ def main():
     print("目录皮增量灌入（走 KV，不改内联 JS）")
     print("=" * 56)
     print(f"  原目录快照：{len(snap)}")
-    print(f"  链上/BigQuery 新增：{len(bq)}")
+    print(f"  {src_label} 输入：{len(new_agents)}")
     print(f"  合并后：{len(merged)}（去重）")
     print(f"  全量快照：{FULL_SNAP}")
     print(f"  KV 值文件：{KV_VALUE_FILE}（{kv_bytes/1024/1024:.2f}MB）" + ("✓ 在 25MB 限内" if kv_ok else "✗ 超 25MB，需分片灌入"))
