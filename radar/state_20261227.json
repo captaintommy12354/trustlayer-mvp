@@ -1,0 +1,185 @@
+{
+  "date": "20261227",
+  "generated_at": "2026-12-26T22:39:48.291Z",
+  "supply": {
+    "registered_cnt": 59658,
+    "uniq_agent": 59549,
+    "uniq_owner": 10994,
+    "new_agents_since_prev": 14,
+    "new_events_since_prev": 14,
+    "max_block": 26717231,
+    "max_ts": "2026-12-26 21:33:59",
+    "baseline_block": 26716239,
+    "source": "chainbase_sql ethereum.transaction_logs",
+    "checked_at": "2026-12-26T22:39:45.485Z",
+    "is_stale": false,
+    "execution_id": "1f8ff93f8513133d23ae8454315bb46a"
+  },
+  "weekly_growth_pct": 0.02,
+  "directory": {
+    "total_agents": 59536,
+    "shown_agents": 713,
+    "with_trust": 97,
+    "with_x402": 135,
+    "skills_total": 300,
+    "skills_allow": 0,
+    "skills_review": 300,
+    "skills_block": 0
+  },
+  "traffic": {
+    "window_days": 14,
+    "natural_total": 0,
+    "days": [
+      {
+        "date": "2026-12-13",
+        "total": 0,
+        "by_path": {}
+      },
+      {
+        "date": "2026-12-14",
+        "total": 0,
+        "by_path": {}
+      },
+      {
+        "date": "2026-12-15",
+        "total": 0,
+        "by_path": {}
+      },
+      {
+        "date": "2026-12-16",
+        "total": 0,
+        "by_path": {}
+      },
+      {
+        "date": "2026-12-17",
+        "total": 0,
+        "by_path": {}
+      },
+      {
+        "date": "2026-12-18",
+        "total": 0,
+        "by_path": {}
+      },
+      {
+        "date": "2026-12-19",
+        "total": 0,
+        "by_path": {}
+      },
+      {
+        "date": "2026-12-20",
+        "total": 0,
+        "by_path": {}
+      },
+      {
+        "date": "2026-12-21",
+        "total": 0,
+        "by_path": {}
+      },
+      {
+        "date": "2026-12-22",
+        "total": 0,
+        "by_path": {}
+      },
+      {
+        "date": "2026-12-23",
+        "total": 0,
+        "by_path": {}
+      },
+      {
+        "date": "2026-12-24",
+        "total": 0,
+        "by_path": {}
+      },
+      {
+        "date": "2026-12-25",
+        "total": 0,
+        "by_path": {}
+      },
+      {
+        "date": "2026-12-26",
+        "total": 0,
+        "by_path": {}
+      }
+    ]
+  },
+  "cards": {
+    "snapshot": "2026-12-26",
+    "total_records": 59535,
+    "parseable_cards": 10247,
+    "cards_with_name": 10236,
+    "cards_with_services": 1314,
+    "cards_x402support_true": 4568
+  },
+  "manual": {
+    "updated_at": "2026-12-27",
+    "demand": {
+      "as_of": "2026-12",
+      "x402_paying_buyers": 18100,
+      "x402_monthly_gmv_usd": 1540000,
+      "top_seller_share_pct": 88,
+      "typical_buyer_month_usd": 0.19,
+      "source": "20261226 TRUST红蓝军对抗与更优机会扫描（引 2026-12 公开口径）；每周复核时更新本文件",
+      "changed": false
+    },
+    "official": {
+      "items": [
+        "CAICT Agent Skills 评估已启动（2026-04，百度通过）",
+        "ERC-8004 标准暂无通用信任分接口"
+      ],
+      "changed": false
+    },
+    "competitors": {
+      "items": [
+        "t54 Labs / NeuralTrust / x402hub / Operator Labs / TrustAgent：方向不同，无新动作（2026-12-23 判定）"
+      ],
+      "changed": false
+    }
+  },
+  "mChanged": {
+    "demand": false,
+    "official": false,
+    "competitors": false
+  },
+  "triggers": [
+    {
+      "id": "T1",
+      "name": "自然外部调用（14 天）",
+      "status": "NOT_TRIGGERED",
+      "detail": "natural_total=0（/api/search、/api/agent/*、/api/skill/*，不含 X-Trust-Internal 请求）"
+    },
+    {
+      "id": "T2",
+      "name": "供给周增速 ≥ 1%",
+      "status": "NOT_TRIGGERED",
+      "detail": "uniq_agent 59535 → 59549（+14, 0.02%）"
+    },
+    {
+      "id": "T3",
+      "name": "需求扩张（x402 买家/GMV/集中度）",
+      "status": "NOT_TRIGGERED",
+      "detail": "基线 2026-12: 付费买家 18100, 月 GMV $1540000, 头部占比 88%, 典型买家 $0.19/月"
+    },
+    {
+      "id": "T4",
+      "name": "官方标准进展（CAICT / ERC-8004）",
+      "status": "NOT_TRIGGERED",
+      "detail": "CAICT Agent Skills 评估已启动（2026-04，百度通过）；ERC-8004 标准暂无通用信任分接口"
+    },
+    {
+      "id": "T5",
+      "name": "竞品动作（同方向融资/产品）",
+      "status": "NOT_TRIGGERED",
+      "detail": "t54 Labs / NeuralTrust / x402hub / Operator Labs / TrustAgent：方向不同，无新动作（2026-12-23 判定）"
+    }
+  ],
+  "verdict": "维持零成本占位（未到加码时点）",
+  "window": {
+    "seen": "2026-12-23",
+    "months": [
+      6,
+      18
+    ],
+    "latest": "2028-06-23",
+    "days_to_latest": 545
+  }
+}

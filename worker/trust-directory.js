@@ -37,6 +37,9 @@ export default {
     const path = url.pathname;
     const clientIp = req.headers.get("cf-connecting-ip") || "unknown";
 
+    // --- 自然流量计数（X-Trust-Internal: 1 的雷达/自测请求不计）---
+    recordTraffic(env, ctx, path, req);
+
     // --- 速率限制 ---
     const bucket = rateBuckets.get(clientIp) || { count: 0, reset: Date.now() + RATE_LIMIT.window_ms };
     if (Date.now() > bucket.reset) { bucket.count = 0; bucket.reset = Date.now() + RATE_LIMIT.window_ms; }
@@ -179,14 +182,53 @@ export default {
       });
     }
 
+    // --- 自然流量（最近 14 天，KV 计数；X-Trust-Internal 请求不计）---
+    if (path === "/api/traffic" && req.method === "GET") {
+      const days = [];
+      const now = Date.now();
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(now - i * 86400000).toISOString().slice(0, 10);
+        let rec = { date: d, total: 0, by_path: {} };
+        try {
+          const raw = await env.TRUST_DIRECTORY_KV?.get("traffic:" + d);
+          if (raw) rec = JSON.parse(raw);
+        } catch (e) {}
+        days.push(rec);
+      }
+      const total = days.reduce((s, x) => s + (x.total || 0), 0);
+      return jsonOk({ window_days: 14, natural_total: total, days });
+    }
+
     if (path === "/health") {
       const skills = await loadSkills(env);
       return jsonOk({ status: "ok", service: "TRUST directory皮", total: agents.length, shown: safeAgents.length, skills_total: skills.length });
     }
 
-    return jsonOk({ error: "not found", endpoints: ["/health", "/api/search", "/api/agent/<id>", "/api/stats", "/api/skill/search?q=<name>", "/api/skill/verify?skill_id=<id>", "/api/skill/<id>"] }, 404);
+    return jsonOk({ error: "not found", endpoints: ["/health", "/api/search", "/api/agent/<id>", "/api/stats", "/api/traffic", "/api/skill/search?q=<name>", "/api/skill/verify?skill_id=<id>", "/api/skill/<id>"] }, 404);
   },
 };
+
+/** 自然流量计数：只统计 /api/search、/api/agent/*、/api/skill/*；自带 X-Trust-Internal: 1 的请求不计 */
+function recordTraffic(env, ctx, path, req) {
+  try {
+    if (req.headers.get("x-trust-internal") === "1") return;
+    if (!(path === "/api/search" || path.startsWith("/api/agent/") || path.startsWith("/api/skill/"))) return;
+    const kv = env.TRUST_DIRECTORY_KV;
+    if (!kv) return;
+    const day = new Date().toISOString().slice(0, 10);
+    const key = "traffic:" + day;
+    const bucket = path.startsWith("/api/agent/") ? "/api/agent/<id>" : path;
+    const p = (async () => {
+      const raw = await kv.get(key);
+      const cur = raw ? JSON.parse(raw) : { date: day, total: 0, by_path: {} };
+      cur.total = (cur.total || 0) + 1;
+      cur.by_path = cur.by_path || {};
+      cur.by_path[bucket] = (cur.by_path[bucket] || 0) + 1;
+      await kv.put(key, JSON.stringify(cur));
+    })().catch(() => {});
+    if (ctx && ctx.waitUntil) ctx.waitUntil(p);
+  } catch (e) {}
+}
 
 /** 筛查：过滤空壳/低分/无证据，只保留可信 agent */
 function screenAgents(agents) {

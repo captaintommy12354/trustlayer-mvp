@@ -1,0 +1,20 @@
+{
+  "updated_at": "2026-12-27",
+  "demand": {
+    "as_of": "2026-12",
+    "x402_paying_buyers": 18100,
+    "x402_monthly_gmv_usd": 1540000,
+    "top_seller_share_pct": 88,
+    "typical_buyer_month_usd": 0.19,
+    "source": "20261226 TRUST红蓝军对抗与更优机会扫描（引 2026-12 公开口径）；每周复核时更新本文件",
+    "changed": false
+  },
+  "official": {
+    "items": ["CAICT Agent Skills 评估已启动（2026-04，百度通过）", "ERC-8004 标准暂无通用信任分接口"],
+    "changed": false
+  },
+  "competitors": {
+    "items": ["t54 Labs / NeuralTrust / x402hub / Operator Labs / TrustAgent：方向不同，无新动作（2026-12-23 判定）"],
+    "changed": false
+  }
+}
