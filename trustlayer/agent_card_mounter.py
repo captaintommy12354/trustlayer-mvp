@@ -11,7 +11,11 @@ Agent Card 信任查询挂载器
 用法：python -m trustlayer.agent_card_mounter [--all]
 """
 import io, sys, os, json, argparse, urllib.request
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)

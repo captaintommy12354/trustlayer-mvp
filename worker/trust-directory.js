@@ -79,6 +79,12 @@ export default {
             description: "Search the self-hosted directory for agents by name. Endpoint: https://trust-directory.yiwo2025.workers.dev/api/search?q=<name>",
             tags: ["discovery", "search", "directory"],
           },
+          {
+            id: "skill_verify",
+            name: "Skill Verify",
+            description: "Static review result + trust score for an MCP skill. Endpoint: https://trust-directory.yiwo2025.workers.dev/api/skill/verify?skill_id=<id>",
+            tags: ["skill", "mcp", "review", "trust"],
+          },
         ],
       });
     }
@@ -106,8 +112,56 @@ export default {
       return jsonOk({ ...a, trust_endpoint: "https://trust-x402-backend.yiwo2025.workers.dev/query" });
     }
 
+    // --- 技能：搜索 ---
+    if (path === "/api/skill/search" && req.method === "GET") {
+      const skills = await loadSkills(env);
+      const q = (url.searchParams.get("q") || "").toLowerCase();
+      const verdict = (url.searchParams.get("verdict") || "").toUpperCase();
+      const limit = Math.min(Math.max(parseInt(url.searchParams.get("limit") || "20") || 20, 1), 100);
+      let filtered = q
+        ? skills.filter((s) => (s.name || "").toLowerCase().includes(q) || (s.skill_id || "").toLowerCase().includes(q) || (s.server_name || "").toLowerCase().includes(q))
+        : skills;
+      if (verdict) filtered = filtered.filter((s) => (s.verdict || "").toUpperCase() === verdict);
+      return jsonOk({
+        query: q, verdict_filter: verdict || null, total: filtered.length, returned: filtered.slice(0, limit).length,
+        results: filtered.slice(0, limit).map((s) => ({
+          skill_id: s.skill_id, name: s.name, publisher: s.publisher, server_name: s.server_name,
+          verdict: s.verdict, risk_level: s.risk_level,
+          trust_rank: s.trust ? s.trust.trust_rank : null,
+          review_result: s.review ? s.review.result : null,
+          source: s.source,
+        })),
+      });
+    }
+
+    // --- 技能：验证（静态审查 + 信任分，合并判定）---
+    if (path === "/api/skill/verify" && req.method === "GET") {
+      const skills = await loadSkills(env);
+      const id = url.searchParams.get("skill_id") || "";
+      if (!id) return jsonOk({ error: "missing ?skill_id=<id>" }, 400);
+      const s = skills.find((x) => x.skill_id === id);
+      if (!s) return jsonOk({ error: "skill not found", skill_id: id }, 404);
+      return jsonOk({
+        skill_id: s.skill_id, name: s.name, verdict: s.verdict, risk_level: s.risk_level,
+        review: s.review, trust: s.trust, reasons: s.reasons, source: s.source,
+        wallet: s.wallet || null, linked_agents: s.linked_agents || [],
+        verdict_meaning: { ALLOW: "静态审查 PASS 且信任分 SAFE", REVIEW: "存在可疑特征或证据不足，建议人工复核", BLOCK: "存在高危特征，建议拒绝" },
+        note: "轻量静态审查 + 图谱信任分，仅供参考；不构成安全承诺",
+      });
+    }
+
+    // --- 技能：单条详情 ---
+    if (path.startsWith("/api/skill/") && req.method === "GET") {
+      const id = path.replace("/api/skill/", "");
+      const skills = await loadSkills(env);
+      const s = skills.find((x) => x.skill_id === id);
+      if (!s) return jsonOk({ error: "skill not found", skill_id: id }, 404);
+      return jsonOk(s);
+    }
+
     // --- 统计 ---
     if (path === "/api/stats" && req.method === "GET") {
+      const skills = await loadSkills(env);
       return jsonOk({
         total_agents: agents.length,
         shown_agents: safeAgents.length,          // 过筛查的
@@ -115,16 +169,22 @@ export default {
         with_endpoint: safeAgents.filter((a) => a.endpoint).length,
         with_x402: safeAgents.filter((a) => a.x402).length,
         with_trust: safeAgents.filter((a) => a.trust_rank != null).length,
+        skills_total: skills.length,
+        skills_allow: skills.filter((s) => s.verdict === "ALLOW").length,
+        skills_review: skills.filter((s) => s.verdict === "REVIEW").length,
+        skills_block: skills.filter((s) => s.verdict === "BLOCK").length,
+        skills_with_wallet: skills.filter((s) => s.wallet).length,
         screening: SCREENING,
         source: "self-hosted directory皮 (Cloudflare Workers, free)",
       });
     }
 
     if (path === "/health") {
-      return jsonOk({ status: "ok", service: "TRUST directory皮", total: agents.length, shown: safeAgents.length });
+      const skills = await loadSkills(env);
+      return jsonOk({ status: "ok", service: "TRUST directory皮", total: agents.length, shown: safeAgents.length, skills_total: skills.length });
     }
 
-    return jsonOk({ error: "not found", endpoints: ["/health", "/api/search", "/api/agent/<id>", "/api/stats"] }, 404);
+    return jsonOk({ error: "not found", endpoints: ["/health", "/api/search", "/api/agent/<id>", "/api/stats", "/api/skill/search?q=<name>", "/api/skill/verify?skill_id=<id>", "/api/skill/<id>"] }, 404);
   },
 };
 
@@ -144,6 +204,17 @@ async function loadDirectory(env) {
     if (raw) return JSON.parse(raw);
   } catch (e) {}
   return SEED_AGENTS;
+}
+
+async function loadSkills(env) {
+  try {
+    const raw = await env.TRUST_DIRECTORY_KV?.get("skill_all");
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) return arr;
+    }
+  } catch (e) {}
+  return [];
 }
 
 function jsonOk(obj, status = 200) {

@@ -11,6 +11,7 @@ x402 语义（模拟）：调用方未付 → 返回 HTTP 402（Payment Required
 from typing import Dict, List
 from .trust_graph import TrustGraph
 from . import trustrank
+from .skill_verify import verify_skill
 
 
 class TrustAPI:
@@ -71,3 +72,19 @@ class TrustAPI:
 
     def total_revenue(self) -> float:
         return sum(r["fee_usd"] for r in self._ledger)
+
+    # ---- D: 技能验证（审查 B + 信任 C 合并判定）----
+    def verify_skill(self, skill: Dict) -> Dict:
+        """
+        对单个技能做完整验证（审查 + 信任分），返回统一 verdict。
+        复用已建立的 graph/b_prior（由外部构建并传入 TrustAPI）。
+        """
+        graph = getattr(self, "_graph", None)
+        b_prior = getattr(self, "_b_prior", None)
+        now_days = getattr(self, "now_days", None)
+        return verify_skill(skill, graph, b_prior, now_days)
+
+    def set_graph(self, graph: TrustGraph, b_prior: List[float]):
+        """外部注入信任图谱与先验向量，供 verify_skill 使用。"""
+        self._graph = graph
+        self._b_prior = b_prior

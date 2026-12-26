@@ -22,7 +22,11 @@ SQL 用 BigQuery 公开 Ethereum 数据集：
 安全：只读、无密钥、不碰资金。公开链上数据。
 """
 import io, sys, os, json, argparse
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)

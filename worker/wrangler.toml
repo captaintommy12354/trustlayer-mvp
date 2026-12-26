@@ -6,6 +6,10 @@ compatibility_date = "2026-01-01"
 [[kv_namespaces]]
 binding = "TRUST_LEDGER"
 id = "8b30fb21fb8f456f9edab53b08b8dc76"
+# 同一 KV（与目录皮共享）：读取 skill_all 技能审查结果
+[[kv_namespaces]]
+binding = "TRUST_DIRECTORY_KV"
+id = "78f91701eef84fe986bce0dac0b85bf0"
 # 创建方式：wrangler kv namespace create TRUST_LEDGER → 拿到的 id 填这里
 # 不创建 KV 也能跑（代码里 env.TRUST_LEDGER?. 兜底，无 KV = 纯内存流水）
 

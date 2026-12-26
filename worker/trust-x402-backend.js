@@ -9,6 +9,8 @@
  *   GET  /health               → 200 健康检查（含 EOA 收款地址 + 累计结算）
  *   GET  /query?agent=<id>&paid=true/false
  *                       → A2A 查询：paid=false → 402；paid=true → 200 + TrustRank mock + x402 结算流水
+ *   GET  /skill?skill_id=<id>&paid=true/false
+ *                       → 技能验证查询：未付 → 402；已付 → 200 + 目录皮静态审查/信任分 + 结算流水
  *   GET  /seeds                → 3 种子真闭环状态（未付→402 / 已付→200）
  *   GET  /ledger               → x402 结算流水（KV 持久化，Worker 重启不丢）
  *
@@ -139,6 +141,68 @@ export default {
       });
     }
 
+    if (path === "/skill") {
+      const skillId = url.searchParams.get("skill_id") || "";
+      const paid = url.searchParams.get("paid") === "true";
+      const caller = url.searchParams.get("caller") || "agent";
+
+      if (!skillId) return json({ status: 400, error: "missing ?skill_id=<id>" }, 400);
+
+      // x402 语义：A2A 未付费 → 402
+      if (caller === "agent" && X402_FEE_USD > 0 && !paid) {
+        return json(
+          {
+            status: 402,
+            payment_required: X402_FEE_USD,
+            pay_via: "x402",
+            network: X402_NETWORK,
+            receiver: X402_RECEIVER_WALLET,
+            hint: `先付 $${X402_FEE_USD}（${X402_NETWORK} USDC → 个人 EOA ${X402_RECEIVER_WALLET.slice(0,10)}...）再查`,
+          },
+          402
+        );
+      }
+
+      // 已付费（或 A2H 订阅）：从同一 KV 读技能静态审查 + 信任分（workers.dev 同 zone 不能 worker 互 fetch，error 1042）
+      let skills = null;
+      try {
+        const raw = await env.TRUST_DIRECTORY_KV?.get("skill_all");
+        if (raw) skills = JSON.parse(raw);
+      } catch (e) {}
+      const s = Array.isArray(skills) ? skills.find((x) => x.skill_id === skillId) : null;
+      if (!s) {
+        return json({ status: 404, error: "skill not found", skill_id: skillId }, 404);
+      }
+      if (s.verdict === "BLOCK") {
+        return json({ status: 403, error: "skill blocked by static review; calling refused", skill_id: skillId, verdict: "BLOCK", reasons: s.reasons || [] }, 403);
+      }
+
+      const tx = {
+        ts: Math.floor(Date.now() / 1000),
+        caller,
+        target: skillId,
+        kind: "skill_verify",
+        fee_usd: caller === "agent" ? X402_FEE_USD : 0,
+        network: X402_NETWORK,
+        receiver: X402_RECEIVER_WALLET,
+        tx_hash: "0xmock_skill_" + Math.random().toString(36).slice(2, 10),
+        settled: "simulated",
+      };
+      await appendLedger(env, tx);
+
+      return json({
+        status: 200,
+        skill_id: s.skill_id, name: s.name, verdict: s.verdict, risk_level: s.risk_level,
+        review: s.review, trust: s.trust, reasons: s.reasons || [], source: s.source,
+        wallet: s.wallet || null, linked_agents: s.linked_agents || [],
+        verdict_meaning: { ALLOW: "静态审查 PASS 且信任分 SAFE", REVIEW: "存在可疑特征或证据不足，建议人工复核", BLOCK: "存在高危特征，建议拒绝" },
+        note: "轻量静态审查 + 图谱信任分，仅供参考；不构成安全承诺",
+        payment: caller === "agent" ? "x402_confirmed" : "subscription",
+        x402_tx: tx.tx_hash,
+        receiver: X402_RECEIVER_WALLET,
+      });
+    }
+
     if (path === "/seeds") {
       // 3 种子真闭环状态
       const rows = [];
@@ -172,7 +236,7 @@ export default {
     if (path === "/") {
       return json({
         service: "TRUST x402 backend",
-        endpoints: ["/health", "/query?agent=<id>&paid=true|false&caller=agent|human", "/seeds", "/ledger"],
+        endpoints: ["/health", "/query?agent=<id>&paid=true|false&caller=agent|human", "/skill?skill_id=<id>&paid=true|false&caller=agent|human", "/seeds", "/ledger"],
         receiver_wallet: X402_RECEIVER_WALLET,
         network: X402_NETWORK,
         fee_usd: X402_FEE_USD,
