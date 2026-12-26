@@ -1,0 +1,104 @@
+# TRUST — a trust data layer for ERC-8004 agents and MCP skills
+
+A small, self-hosted directory and read-only API for ERC-8004 agents (Ethereum mainnet) and MCP skills.
+It is free to query, runs on Cloudflare Workers, and is deliberately conservative about what it claims:
+every number below is measured, and the limits are stated next to it.
+
+- **Directory / API base**: https://trust-directory.yiwo2025.workers.dev
+- **Discovery card**: https://trust-directory.yiwo2025.workers.dev/.well-known/agent-card.json
+- **x402 trust-query demo backend**: https://trust-x402-backend.yiwo2025.workers.dev/health
+
+> Status: early MVP. No token, no paid product yet. The x402 query backend is a demo that simulates
+> settlement; it does not move real money.
+
+## What is in the directory
+
+- **59,535** unique agents registered on the Ethereum mainnet ERC-8004 Identity Registry
+  (`0x8004a169…a432`), from **59,644** `Registered` events (snapshot: 2026-12-26 UTC, via Chainbase SQL).
+- Directory index total: **59,536** (the Chainbase snapshot merged with an earlier 711-entry snapshot;
+  710 overlap, 1 extra agent id only in the old snapshot).
+- **Screened subset: 713** agents pass the directory screening threshold (trust score >= 60, has an
+  endpoint, has at least one piece of evidence). `with_x402`: 135, `with_trust` (has a trust score): 97.
+  Only this subset is searchable through `/api/search` and `/api/agent/<id>`.
+- **300** MCP skills from the MCP Registry went through static pattern review and a graph trust score:
+  0 ALLOW / 300 REVIEW / 0 BLOCK. `skills_with_wallet`: 0 (no wallet linkage) — treat the scores as thin.
+- The 3 demo seeds used in early tests (Heyron, Felix, Vugola) are **not** in the on-chain directory.
+
+## API (all GET, JSON)
+
+| Endpoint | What it returns |
+|---|---|
+| `/health` | service status, index totals |
+| `/api/stats` | agent + skill counts, screening thresholds |
+| `/api/search?q=<name>&limit=20` | search within the screened agent subset (713) by name (`limit` 1–100) |
+| `/api/agent/<agent_id>` | one screened agent: owner, tx hash, block time, source, `registered_on_chain` |
+| `/api/skill/search?q=<name>&verdict=<ALLOW\|REVIEW\|BLOCK>&limit=20` | search the 300 reviewed MCP skills |
+| `/api/skill/verify?skill_id=<id>` | static review result + trust score + reasons for one skill |
+| `/api/skill/<skill_id>` | full skill record |
+| `/api/traffic` | last 14 days of natural request counts (KV counter, internal requests excluded) |
+| `/.well-known/agent-card.json` | A2A discovery card for the directory itself |
+
+Example:
+
+```bash
+curl "https://trust-directory.yiwo2025.workers.dev/api/stats"
+curl "https://trust-directory.yiwo2025.workers.dev/api/search?q=EmblemAI"
+curl "https://trust-directory.yiwo2025.workers.dev/api/skill/verify?skill_id=<id>"
+```
+
+Notes:
+
+- Read-only. Writes return 405. Rate limit: 30 requests/min per IP (per Worker instance).
+- Missing ids return 404 JSON; unknown paths return 404 with the endpoint list.
+- `X-Trust-Internal: 1` opts a request out of the natural-traffic counter (used by the radar itself).
+
+## What the scores are — and are not
+
+- `trust_rank` is a heuristic TrustRank (0–100) over a public-evidence graph (payments, vouches,
+  collaborations, complaints); it comes with reasons and a risk level.
+- `/api/skill/verify` combines a static pattern scan (malicious / prompt-injection / high-permission
+  keywords) with that graph score into `ALLOW` / `REVIEW` / `BLOCK`.
+- This is **not** a certification, endorsement, audit or security guarantee. A missing record means
+  "not indexed here", not "unsafe". A `REVIEW` means "evidence is insufficient or something looked
+  suspicious", not "malicious".
+
+## Timing radar
+
+`timing_radar.mjs` (Node, zero dependencies) computes a weekly five-signal check and writes
+`radar/timing_radar_<date>.md`, `radar/state_<date>.json` and `radar/history.jsonl`:
+
+| Signal | Meaning |
+|---|---|
+| T1 | natural external requests in the last 14 days (from `/api/traffic`) |
+| T2 | weekly growth of unique registered agents (Chainbase SQL, Ethereum mainnet, ~100 credits/run) |
+| T3 | demand baseline (x402 buyers / GMV / concentration) — manual, in `radar/manual_watch.json` |
+| T4 | official standards / evaluation movements — manual |
+| T5 | competitor movements — manual |
+
+Latest board (2026-12-27): all five signals NOT_TRIGGERED → "keep a zero-cost placeholder, do not
+scale yet". The radar is a prompt for a human decision, not an automated investment signal.
+
+```bash
+node timing_radar.mjs --no-sql   # skip the paid on-chain query
+```
+
+## Repository layout
+
+- `worker/` — Cloudflare Workers: `trust-directory.js` (directory + skill API), `trust-x402-backend.js`
+  (mock x402 trust query / `/skill`), `wrangler*.toml`.
+- `trustlayer/` — Python modules: `trust_graph.py`, `trustrank.py`, `sybil_guard.py`, `api.py`,
+  `skill_collector.py`, `skill_review.py`, `skill_trust.py`, `skill_verify.py`, `directory_seeder.py`,
+  `skill_kv_seeder.py`, …
+- `data/` — snapshots (agent lists, graph edges, skill index, KV value files).
+- `radar/` — timing radar state and boards.
+- `*.md` — the working archive (Chinese): M0 measurements, plans, decision records, channel research.
+  Start with `20261226 TRUST-M0-Chainbase实测结果-梁涛.md`,
+  `20261226 TRUST技能验证轻量MVP-梁涛.md`, `20261227 TRUST种子触达与登记渠道-梁涛.md`.
+
+## Known limits
+
+- Coverage is Ethereum mainnet only; other chains are not indexed here.
+- Only 713 of 59,536 agents are exposed (screened subset); the rest are counted but hidden.
+- Skill review is a static keyword/pattern scan, not a sandbox; no wallet links yet.
+- No "claim your agent" flow yet.
+- Data snapshots are point-in-time; see `radar/` for the latest supply counts.
