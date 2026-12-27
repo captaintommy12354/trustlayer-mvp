@@ -29,6 +29,7 @@ EDGE_WEIGHT = {
     EdgeType.VOUCH: 1.0,         # 普通背书
     EdgeType.COLLAB: 0.5,        # 协作（弱信号）
     EdgeType.QUERY: 0.3,         # 调用方付费查询（买方行为，弱信号，但有付费证据）
+    EdgeType.FEEDBACK: 0.5,      # ERC-8004 链上客户反馈（ReputationRegistry NewFeedback；按条计）
 }
 
 
@@ -58,6 +59,46 @@ def _in_degree(W: List[List[float]]) -> List[float]:
     return [sum(W[i][j] for i in range(n)) for j in range(n)]
 
 
+def _normalize_prior(b_prior: List[float], n: int) -> List[float]:
+    """先验向量裁剪/补零并归一；全零时退化为均匀先验。"""
+    b = list(b_prior[:n])
+    if len(b) < n:
+        b = b + [0.0] * (n - len(b))
+    sb = sum(b)
+    return [x / sb for x in b] if sb > 0 else [1.0 / n] * n
+
+
+def _eigen_trust_numpy(graph: TrustGraph, now_days: float, b_prior: List[float],
+                       iters: int, tol: float) -> Dict[str, float]:
+    """numpy 加速版（大图用）：与纯 Python 版语义完全一致。"""
+    import numpy as np
+    ids = graph.node_ids()
+    n = len(ids)
+    idx = {nid: i for i, nid in enumerate(ids)}
+    W = np.zeros((n, n), dtype=np.float64)
+    for e in graph.edges:
+        if e.type == EdgeType.COMPLAIN:
+            continue
+        W[idx[e.src], idx[e.dst]] += EDGE_WEIGHT[e.type] * e.weight * time_decay_factor(e.timestamp, now_days)
+    b = np.array(_normalize_prior(b_prior, n), dtype=np.float64)
+    out_d = W.sum(axis=1)
+    in_d = W.sum(axis=0)
+    denom = out_d + in_d
+    Dinv = np.zeros(n, dtype=np.float64)
+    mask = denom > 0
+    Dinv[mask] = 1.0 / denom[mask]
+    prior_part = float((Dinv * b).sum())
+    x = np.full(n, 1.0 / n)
+    for _ in range(iters):
+        new = ALPHA * (Dinv[:, None] * W).sum(axis=0) + (1 - ALPHA) * prior_part
+        delta = float(np.abs(new - x).sum())
+        x = new
+        if delta < tol:
+            break
+    x = np.minimum(100.0, x * 100.0)
+    return {ids[j]: float(x[j]) for j in range(n)}
+
+
 def eigen_trust(graph: TrustGraph, now_days: float, b_prior: List[float],
                 iters: int = 500, tol: float = 1e-12) -> Dict[str, float]:
     """
@@ -67,17 +108,19 @@ def eigen_trust(graph: TrustGraph, now_days: float, b_prior: List[float],
     b_prior：先验信任向量（只有 HUMAN oracle + 有真实支付流的源头 > 0）。
     数学性质：只互相吹捧、不连到 b 源的 Sybil 团 → 分≈0。
     返回 {agent: 0-100 原始信任值}（未做置信收缩）。
+    大图（节点 >= 300）自动走 numpy 加速版，避免 O(n^2) 纯 Python 循环太慢。
     """
-    nodes, W = build_trust_matrix(graph, now_days)
+    nodes = graph.node_ids()
     n = len(nodes)
     if n == 0:
         return {}
-    b = b_prior[:n]
-    # 长度保护：b_prior 可能比当前节点数短（先验列表构建早于部分节点加入），补 0
-    if len(b) < n:
-        b = b + [0.0] * (n - len(b))
-    sb = sum(b)
-    b = ([x / sb for x in b] if sb > 0 else [1.0 / n] * n)
+    if n >= 300:
+        try:
+            return _eigen_trust_numpy(graph, now_days, b_prior, iters, tol)
+        except ImportError:
+            pass
+    nodes, W = build_trust_matrix(graph, now_days)
+    b = _normalize_prior(b_prior, n)
     out_d = [sum(row) for row in W]                   # out-degree（按行求和）
     in_d = _in_degree(W)                                # in-degree（被指向）
     denom = [out_d[i] + in_d[i] for i in range(n)]     # 出度+入度（吸收自环）
@@ -129,13 +172,8 @@ def risk_level(score: float) -> str:
     return "BLOCK（别碰）"
 
 
-def trust_score(graph: TrustGraph, agent: str, now_days: float,
-                b_prior: List[float]) -> Dict:
-    """主入口：查一个 agent 的 TrustRank + 理由 + 风险等级。"""
-    raw = eigen_trust(graph, now_days, b_prior)
-    r = raw.get(agent, 0.0)
-    ev = evidence_volume(graph, agent)
-    comp = complaint_count(graph, agent)
+def _compose_trust(agent: str, r: float, ev: int, comp: int) -> Dict:
+    """由原始分 + 证据量 + 投诉数合成最终 TrustRank 报告。"""
     # 无证据 → 中性 50（REVIEW），不靠"收缩"硬造区分；有证据才按量收缩
     if ev == 0:
         final = 50.0
@@ -160,3 +198,21 @@ def trust_score(graph: TrustGraph, agent: str, now_days: float,
               "（无证据，默认中性）" if ev == 0 else "")),
         ],
     }
+
+
+def trust_score(graph: TrustGraph, agent: str, now_days: float,
+                b_prior: List[float]) -> Dict:
+    """主入口：查一个 agent 的 TrustRank + 理由 + 风险等级。"""
+    raw = eigen_trust(graph, now_days, b_prior)
+    r = raw.get(agent, 0.0)
+    return _compose_trust(agent, r, evidence_volume(graph, agent), complaint_count(graph, agent))
+
+
+def trust_scores_batch(graph: TrustGraph, now_days: float, b_prior: List[float],
+                       agents=None) -> Dict[str, Dict]:
+    """批量算 TrustRank：eigen_trust 只跑一次（大图必须用这个；trust_score 每次都会重算全图）。"""
+    raw = eigen_trust(graph, now_days, b_prior)
+    if agents is None:
+        agents = graph.node_ids()
+    return {a: _compose_trust(a, raw.get(a, 0.0), evidence_volume(graph, a), complaint_count(graph, a))
+            for a in agents}

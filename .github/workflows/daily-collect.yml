@@ -42,6 +42,16 @@ jobs:
         run: |
           python -m trustlayer.validate_samples
 
+      - name: 真实关系增量采集（ERC-8004 NewFeedback → TrustGraph）
+        env:
+          CHAINBASE_API_KEY: ${{ secrets.CHAINBASE_API_KEY }}
+        run: |
+          if [ -z "$CHAINBASE_API_KEY" ]; then
+            echo "::warning::CHAINBASE_API_KEY secret 未配置，跳过关系采集"
+            exit 0
+          fi
+          python -m trustlayer.relation_collector --incremental
+
       - name: 自验证 + 公开数据算分（征信模式，不依赖种子）
         run: |
           python -m trustlayer.self_verify

@@ -25,3 +25,6 @@ Thumbs.db
 *.key
 .env
 *secret*
+
+# 本机 CDP 调试脚本（含个人账号邮箱，不入库）
+worker/cdp_x_*.js

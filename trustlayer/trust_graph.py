@@ -26,6 +26,7 @@ class EdgeType(Enum):
     PAY = "payment"            # 真实支付流：A 付过 B 钱（权重最高，因为有钱）
     HUMAN_VOUCH = "human_vouch"  # 真人背书：操作者确认 B 背后有真人（最强锚，Sybil 伪装不了）
     QUERY = "query"            # 调用方 A 查询卖方 B 的信任分（买方行为，付费证据）
+    FEEDBACK = "feedback"      # 链上客户反馈：ERC-8004 ReputationRegistry NewFeedback（真实钱包 → agent）
 
 
 @dataclass
