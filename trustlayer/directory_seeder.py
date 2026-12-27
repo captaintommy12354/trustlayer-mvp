@@ -30,6 +30,7 @@ DATA = os.path.join(ROOT, "data")
 
 BQ_FILE = os.path.join(DATA, "bigquery_agents_full.json")
 CHAINBASE_FILE = os.path.join(DATA, "chainbase_agents_full.json")
+EFFECTIVE_FILE = os.path.join(DATA, "chainbase_agents_effective.json")
 SNAP_FILE = os.path.join(DATA, "directory_snapshot.json")
 FULL_SNAP = os.path.join(DATA, "directory_snapshot_full.json")
 KV_VALUE_FILE = os.path.join(DATA, "kv_directory_latest.json")   # KV 灌入值文件
@@ -64,11 +65,16 @@ def merge(existing, new):
 
 
 def main():
-    # 优先用 Chainbase 链上直查结果（真实全量）；没有时才 fallback 到 BigQuery 结果
+    # 优先用刷量过滤后的有效代理；--raw 可强制灌入链上全量；否则 fallback 到 BigQuery
+    use_raw = "--raw" in sys.argv
+    effective = [] if use_raw else load(EFFECTIVE_FILE, [])
     chainbase = load(CHAINBASE_FILE, [])
-    if chainbase:
+    if effective:
+        new_agents = effective
+        src_label = "Chainbase 链上直查（已过滤 confirmed_sybil）"
+    elif chainbase:
         new_agents = chainbase
-        src_label = "Chainbase 链上直查"
+        src_label = "Chainbase 链上直查（全量，未过滤）"
     else:
         new_agents = load(BQ_FILE, [])
         src_label = "BigQuery 直查"
@@ -95,7 +101,7 @@ def main():
     print(f"  全量快照：{FULL_SNAP}")
     print(f"  KV 值文件：{KV_VALUE_FILE}（{kv_bytes/1024/1024:.2f}MB）" + ("✓ 在 25MB 限内" if kv_ok else "✗ 超 25MB，需分片灌入"))
     if kv_ok:
-        print(f'  灌入 KV：wrangler kv:put TRUST_DIRECTORY_KV directory_latest --file "{KV_VALUE_FILE}"')
+        print(f'  灌入 KV：wrangler kv key put directory_latest --namespace-id 78f91701eef84fe986bce0dac0b85bf0 --path "{KV_VALUE_FILE}" --remote')
         print("  （灌入后 Worker 读 KV；内联 SEED_AGENTS 711 仅 KV 空时 fallback）")
     print("  再部署（可选）：wrangler deploy -c wrangler.directory.toml")
     return merged

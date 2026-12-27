@@ -165,7 +165,7 @@ export default {
     // --- 统计 ---
     if (path === "/api/stats" && req.method === "GET") {
       const skills = await loadSkills(env);
-      return jsonOk({
+      const statsOut = {
         total_agents: agents.length,
         shown_agents: safeAgents.length,          // 过筛查的
         hidden_agents: agents.length - safeAgents.length,  // 被筛掉的
@@ -179,7 +179,26 @@ export default {
         skills_with_wallet: skills.filter((s) => s.wallet).length,
         screening: SCREENING,
         source: "self-hosted directory皮 (Cloudflare Workers, free)",
-      });
+      };
+      const sybil = await loadSybil(env);
+      if (sybil && sybil.totals) {
+        const t = sybil.totals;
+        statsOut.effective_agents = t.effective_agents;
+        statsOut.raw_onchain_agents = t.agents;
+        statsOut.confirmed_sybil_agents = t.confirmed_sybil_agents;
+        statsOut.confirmed_sybil_owners = t.confirmed_sybil_owners;
+        statsOut.suspect_agents = t.suspect_agents;
+        statsOut.brush_rate = t.brush_rate;
+        statsOut.sybil_updated_at = sybil.generated_at || null;
+      }
+      return jsonOk(statsOut);
+    }
+
+    // --- 刷量监控最新日报（KV sybil_latest）---
+    if (path === "/api/sybil/latest" && req.method === "GET") {
+      const sybil = await loadSybil(env);
+      if (!sybil) return jsonOk({ error: "sybil monitor not published yet" }, 404);
+      return jsonOk(sybil);
     }
 
     // --- 自然流量（最近 14 天，KV 计数；X-Trust-Internal 请求不计）---
@@ -204,7 +223,7 @@ export default {
       return jsonOk({ status: "ok", service: "TRUST directory皮", total: agents.length, shown: safeAgents.length, skills_total: skills.length });
     }
 
-    return jsonOk({ error: "not found", endpoints: ["/health", "/api/search", "/api/agent/<id>", "/api/stats", "/api/traffic", "/api/skill/search?q=<name>", "/api/skill/verify?skill_id=<id>", "/api/skill/<id>"] }, 404);
+    return jsonOk({ error: "not found", endpoints: ["/health", "/api/search", "/api/agent/<id>", "/api/stats", "/api/traffic", "/api/sybil/latest", "/api/skill/search?q=<name>", "/api/skill/verify?skill_id=<id>", "/api/skill/<id>"] }, 404);
   },
 };
 
@@ -257,6 +276,14 @@ async function loadSkills(env) {
     }
   } catch (e) {}
   return [];
+}
+
+async function loadSybil(env) {
+  try {
+    const raw = await env.TRUST_DIRECTORY_KV?.get("sybil_latest");
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return null;
 }
 
 function jsonOk(obj, status = 200) {

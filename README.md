@@ -13,11 +13,16 @@ every number below is measured, and the limits are stated next to it.
 
 ## What is in the directory
 
-- **59,535** unique agents registered on the Ethereum mainnet ERC-8004 Identity Registry
-  (`0x8004a169…a432`), from **59,644** `Registered` events (snapshot: 2026-12-26 UTC, via Chainbase SQL).
-- Directory index total: **59,536** (the Chainbase snapshot merged with an earlier 711-entry snapshot;
+- **65,594** unique agents registered on the Ethereum mainnet ERC-8004 Identity Registry
+  (`0x8004a169…a432`) as of the 2026-12-27 snapshot (Chainbase SQL snapshot on 12-26 plus an incremental
+  `Registered` collection that added 6,059 agents on 12-27).
+- **Brush/sybil filter** (heuristic, evidence-driven, see `data/sybil_report.json`): 24 owners controlling
+  **45,064** agents (68.7%) meet the `confirmed_sybil` rule (burst registration plus empty metadata, or burst
+  plus single-reviewer feedback); 3 owners / 892 agents are `suspect`. **Effective agents: 20,530** (clean 19,638 + suspect 892).
+  The label is a heuristic cluster tag over public on-chain data, not something the chain itself declares.
+- Directory index total: **20,589** (the 20,530 effective agents merged with an earlier 711-entry snapshot;
   710 overlap, 1 extra agent id only in the old snapshot).
-- **Screened subset: 713** agents pass the directory screening threshold (trust score >= 60, has an
+- **Screened subset: 251** agents pass the directory screening threshold (trust score >= 60, has an
   endpoint, has at least one piece of evidence). `with_x402`: 135, `with_trust` (has a trust score): 97.
   Only this subset is searchable through `/api/search` and `/api/agent/<id>`.
 - **300** MCP skills from the MCP Registry went through static pattern review and a graph trust score:
@@ -29,8 +34,9 @@ every number below is measured, and the limits are stated next to it.
 | Endpoint | What it returns |
 |---|---|
 | `/health` | service status, index totals |
-| `/api/stats` | agent + skill counts, screening thresholds |
-| `/api/search?q=<name>&limit=20` | search within the screened agent subset (713) by name (`limit` 1–100) |
+| `/api/stats` | agent + skill counts, brush/sybil totals, screening thresholds |
+| `/api/sybil/latest` | latest daily brush-monitor record (totals, delta, top clusters) |
+| `/api/search?q=<name>&limit=20` | search within the screened agent subset (251) by name (`limit` 1–100) |
 | `/api/agent/<agent_id>` | one screened agent: owner, tx hash, block time, source, `registered_on_chain` |
 | `/api/skill/search?q=<name>&verdict=<ALLOW\|REVIEW\|BLOCK>&limit=20` | search the 300 reviewed MCP skills |
 | `/api/skill/verify?skill_id=<id>` | static review result + trust score + reasons for one skill |
@@ -98,7 +104,9 @@ node timing_radar.mjs --no-sql   # skip the paid on-chain query
 ## Known limits
 
 - Coverage is Ethereum mainnet only; other chains are not indexed here.
-- Only 713 of 59,536 agents are exposed (screened subset); the rest are counted but hidden.
+- Only 251 of 20,589 indexed agents are exposed (screened subset); the rest are counted but hidden.
+- `confirmed_sybil` / `suspect` are heuristic labels over public data (burst rate, empty metadata, reviewer
+  concentration); they can be wrong in both directions. Treat them as candidates for review, not verdicts.
 - Skill review is a static keyword/pattern scan, not a sandbox; no wallet links yet.
 - No "claim your agent" flow yet.
 - Data snapshots are point-in-time; see `radar/` for the latest supply counts.

@@ -56,6 +56,26 @@ jobs:
         run: |
           python -m trustlayer.self_verify
 
+      - name: 注册增量采集（ERC-8004 Registered → chainbase_agents_full）
+        continue-on-error: true
+        env:
+          CHAINBASE_API_KEY: ${{ secrets.CHAINBASE_API_KEY }}
+        run: |
+          if [ -z "$CHAINBASE_API_KEY" ]; then
+            echo "::warning::CHAINBASE_API_KEY secret 未配置，跳过注册增量采集"
+            exit 0
+          fi
+          python -m trustlayer.agent_registry_collector
+
+      - name: 刷量识别 + 每日刷量监控日志（证据驱动，可审计）
+        run: |
+          python -m trustlayer.sybil_filter
+          python -m trustlayer.daily_sybil_monitor
+
+      - name: 目录皮 KV 值文件生成（仅有效代理，排除 confirmed_sybil）
+        run: |
+          python -m trustlayer.directory_seeder
+
       - name: 提交数据变更（形成时序历史）
         run: |
           git config user.name "TRUST-Collector"
