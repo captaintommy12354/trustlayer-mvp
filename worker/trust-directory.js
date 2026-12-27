@@ -191,6 +191,13 @@ export default {
         list.sort((x, y) => (y.fb_reviewers || 0) - (x.fb_reviewers || 0) || String(x.agent_id).localeCompare(String(y.agent_id)));
       }
       list = list.slice(0, limit);
+      const format = (url.searchParams.get("format") || "").trim().toLowerCase();
+      if (format === "brief") {
+        return new Response(callableBriefMd(data, need, terms, list), {
+          status: 200,
+          headers: { "content-type": "text/markdown; charset=utf-8" },
+        });
+      }
       return jsonOk({
         generated_at: data.generated_at || null,
         need: need || null,
@@ -298,7 +305,7 @@ export default {
 function recordTraffic(env, ctx, path, req) {
   try {
     if (req.headers.get("x-trust-internal") === "1") return;
-    if (!(path === "/api/search" || path.startsWith("/api/agent/") || path.startsWith("/api/skill/"))) return;
+    if (!(path === "/api/search" || path.startsWith("/api/agent/") || path.startsWith("/api/skill/") || path === "/api/agents/callable")) return;
     const kv = env.TRUST_DIRECTORY_KV;
     if (!kv) return;
     const day = new Date().toISOString().slice(0, 10);
@@ -386,4 +393,112 @@ function termHits(term, hay) {
 
 function jsonOk(obj, status = 200) {
   return new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8" } });
+}
+
+/* ---------- Callable Brief（text/markdown 一页纸） ---------- */
+function _shq(s) { return "'" + String(s || "").replace(/'/g, "'\\''") + "'"; }
+function _oneLine(s, n) { return String(s || "").replace(/\s+/g, " ").trim().slice(0, n); }
+
+function callableHowTo(a) {
+  const kind = a.call_kind, ep = a.endpoint || "";
+  const L = [];
+  if (kind === "mcp_endpoint") {
+    const init = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "your-agent", version: "1.0" } } });
+    const tl = JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
+    L.push("```bash");
+    L.push(`curl -s -X POST ${_shq(ep)} -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" -d ${_shq(init)}`);
+    L.push("# -> JSON-RPC result. If response header Mcp-Session-Id exists, send it on the next call:");
+    L.push(`curl -s -X POST ${_shq(ep)} -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" -H "Mcp-Session-Id: <sid>" -d ${_shq(tl)}`);
+    L.push("# -> result.tools[] = {name, description, inputSchema}");
+    L.push("```");
+    for (const t of (a.mcp_tools || [])) {
+      L.push(`- \`${t.name}\` — required: ${(t.required || []).join(", ") || "-"}; fields: ${(t.props || []).join(", ") || "-"}. ${_oneLine(t.description, 160)}`);
+    }
+  } else if (kind === "a2a_agent_card") {
+    const card = a.card || {};
+    const callUrl = card.url || ep;
+    const msg = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "message/send", params: { message: { role: "user", parts: [{ kind: "text", text: "<your request>" }] } } });
+    L.push("```bash");
+    L.push(`curl -s ${_shq(ep)}   # -> agent card JSON`);
+    L.push(`# A2A message/send (standard shape; NOT exercised by our probe):`);
+    L.push(`curl -s -X POST ${_shq(callUrl)} -H "Content-Type: application/json" -d ${_shq(msg)}`);
+    L.push("```");
+    if (card.skills && card.skills.length) L.push(`- card skills: ${card.skills.slice(0, 12).join(", ")}`);
+    if (card.capabilities && typeof card.capabilities === "object") {
+      L.push("- card capabilities: " + Object.keys(card.capabilities).slice(0, 6).map((k) => `${k}: ${_oneLine(JSON.stringify(card.capabilities[k]), 120)}`).join("; "));
+    }
+  } else if (kind === "x402_paywalled") {
+    const pw = a.paywall || {};
+    L.push("How x402 works here (HTTP 402 observed; the PAID call was NOT exercised):");
+    L.push("```bash");
+    L.push(`curl -s -i -X POST ${_shq(ep)} -H "Content-Type: application/json" -d '<input JSON below>'`);
+    L.push("# -> HTTP 402 + payment-required header (base64 JSON: accepts[]=network, asset, amount, payTo)");
+    L.push("# 2) pay with an x402 client (x402-fetch / x402 SDK) on a listed network, then retry with the X-PAYMENT header it produces.");
+    L.push("```");
+    if (pw.input_example) L.push(`- input example: \`${_oneLine(JSON.stringify(pw.input_example.body || pw.input_example), 400)}\``);
+    if (pw.output_example_keys) L.push(`- output example keys: ${pw.output_example_keys.join(", ")}`);
+    const nets = [];
+    for (const p of (pw.prices || [])) if (p.network && !nets.includes(p.network)) nets.push(p.network);
+    if (nets.length) L.push(`- accepted networks: ${nets.slice(0, 8).join(", ")}${nets.length > 8 ? ` (+${nets.length - 8} more)` : ""}`);
+    if (!(pw.prices || []).length) L.push("- price: endpoint answered 402 but payment terms could not be decoded (no schema, no price).");
+  } else if (kind === "json_api") {
+    const js = a.json_summary || {};
+    L.push("```bash");
+    L.push(`curl -s ${_shq(ep)}   # -> JSON object with keys: ${(js.keys || []).join(", ")}`);
+    L.push("```");
+  } else {
+    L.push(`GET ${ep}`);
+  }
+  return L;
+}
+
+function callableBriefMd(data, need, terms, list) {
+  const summ = data.summary || {};
+  const t = summ.timing || {};
+  const nCall = summ.callable || 0, nProbed = summ.probed || 0;
+  const rate = nProbed ? ((nCall / nProbed) * 100).toFixed(1) : "0.0";
+  const L = [];
+  L.push(`# TRUST Callable Brief — need: "${need}"`);
+  L.push("");
+  L.push(`_probe data ${String(data.generated_at || "").slice(0, 16)}Z · generated ${new Date().toISOString().slice(0, 16)}Z_`);
+  L.push("");
+  L.push(`**${list.length} matched candidate(s)** among the **${nCall} machine-callable** endpoints we measured out of **${nProbed}** clean ERC-8004 agent endpoints with an endpoint URL (hit rate ${rate}%).`);
+  L.push("");
+  L.push(`Probe cost: ${t.wall_s != null ? t.wall_s : "?"}s wall for all ${nProbed} endpoints (16 threads; avg ${t.avg_probe_ms != null ? t.avg_probe_ms : "?"} ms, median ${t.median_probe_ms != null ? t.median_probe_ms : "?"} ms per endpoint).`);
+  L.push("");
+  if (!list.length) {
+    L.push("No callable agent matched. Try English keywords, or list everything: `/api/agents/callable?kind=all`.");
+    L.push("");
+    L.push("Not verified: paid calls, output quality, auth requirements, uptime, rate limits.");
+    return L.join("\n") + "\n";
+  }
+  list.forEach((a, i) => {
+    L.push(`## Match #${i + 1} — ${a.name || "(no name)"} · agent_id ${a.agent_id} · ${a.call_kind}`);
+    L.push("");
+    if (a.match) L.push(`- **match**: ${a.match.score}/${terms.length} terms — ${a.match.terms.map((x) => "`" + x + "`").join(", ")}`);
+    L.push(`- **endpoint**: ${a.endpoint}`);
+    L.push(`- **price**: ${a.price_display || "free/unknown"}`);
+    L.push(`- **reviewers**: ${a.fb_reviewers || 0} distinct, ${a.fb_count || 0} feedback entries (0 = no evidence yet, not necessarily bad)`);
+    L.push(`- **probe**: HTTP ${a.http_status} · ${a.probe_ms != null ? a.probe_ms : "?"} ms · ${a.note || ""}`);
+    L.push(`- **what it does**: ${_oneLine(a.capability, 400) || "(no description in probe)"}`);
+    L.push("");
+    L.push("### How to call");
+    L.push("");
+    L.push(...callableHowTo(a));
+    L.push("");
+  });
+  L.push("---");
+  L.push("");
+  L.push("## Time this saves — measured part vs assumed part");
+  L.push("");
+  L.push(`- **Measured**: ${nProbed} endpoints probed in ${t.wall_s != null ? t.wall_s : "?"}s wall clock (avg ${t.avg_probe_ms != null ? t.avg_probe_ms : "?"} ms each), giving ${nCall} machine-callable (${rate}%).`);
+  L.push("- **Assumed** (not measured): finding a candidate in a directory by hand + fetching it + deciding whether it is really an API / MCP / 402 paywall / HTML page takes a person roughly 2–5 minutes per candidate.");
+  if (nProbed && nCall) {
+    const exp = nProbed / nCall;
+    L.push(`- **Implication**: picking randomly from the ${nProbed} endpoints, you'd inspect about ${Math.round(exp)} endpoints before hitting one machine-callable — roughly ${Math.round(exp * 2)}–${Math.round(exp * 5)} minutes by hand under the assumption above.`);
+  }
+  L.push("- **Caveat**: keyword match over probe output, not an end-to-end quality grade. We have not paid for a call, checked auth, or rated the response. Treat it as a shortlist, not a recommendation.");
+  L.push("- Full evidence: https://trust-directory.yiwo2025.workers.dev/api/agents/callable?need=<same need>");
+  L.push("");
+  return L.join("\n") + "\n";
 }

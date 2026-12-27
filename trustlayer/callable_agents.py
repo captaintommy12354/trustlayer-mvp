@@ -304,6 +304,7 @@ def assess(a, pr, kind, fb_reviewers):
 
 
 def probe_one(a, fb_reviewers):
+    t0 = time.time()
     ep = (a.get("endpoint") or "").strip()
     kind = url_kind(ep)
     pr = fetch(ep, "GET")
@@ -362,6 +363,7 @@ def probe_one(a, fb_reviewers):
         **res,
         "probe_error": pr.get("error"),
         "final_url": pr.get("final_url"),
+        "probe_ms": int((time.time() - t0) * 1000),
     }
 
 
@@ -467,6 +469,15 @@ def main():
     callable_n = sum(1 for r in results if r["callable"])
 
     generated_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    wall_s = round(time.time() - t0, 1)
+    ms = sorted(int(r.get("probe_ms") or 0) for r in results)
+    timing = {
+        "wall_s": wall_s,
+        "avg_probe_ms": int(sum(ms) / len(ms)) if ms else 0,
+        "median_probe_ms": ms[len(ms) // 2] if ms else 0,
+        "max_probe_ms": ms[-1] if ms else 0,
+        "workers": 16,
+    }
     for r in results:
         tag_result(r)
     out = {
@@ -480,6 +491,7 @@ def main():
             "callable_by_kind": dict(collections.Counter(r["call_kind"] for r in results if r["callable"])),
             "url_kinds": dict(by_kind),
             "level_counts": dict(by_call),
+            "timing": timing,
         },
         "method": "GET each clean endpoint (8s timeout); MCP endpoints also POST JSON-RPC initialize; callable = a2a card JSON | HTTP 402 | MCP JSON-RPC | structured JSON API. site_only = HTML page only.",
         "note": "真实可调用 ≠ 已付费验证；callable 只说明端点有机器可读响应。启发式过滤，非认证。",
@@ -493,6 +505,20 @@ def main():
     print("callable_by_kind:", out["summary"]["callable_by_kind"])
     print("url_kinds:", dict(by_kind))
     print("level_counts:", dict(by_call))
+    print("timing:", timing)
+
+    # 时序历史（每天一条，供看「真能调用」是否在衰减 / 新出现）
+    hist_path = os.path.join(RADAR, "callable_history.json")
+    hist = load_json(hist_path, [])
+    if not isinstance(hist, list):
+        hist = []
+    hist.append({
+        "date": generated_at[:10], "generated_at": generated_at,
+        "probed": len(results), "reachable": reachable, "callable": callable_n,
+        "callable_by_kind": out["summary"]["callable_by_kind"], "wall_s": wall_s,
+    })
+    with open(hist_path, "w", encoding="utf-8") as fh:
+        json.dump(hist[-120:], fh, ensure_ascii=False, indent=1)
     print("wrote", OUT_FILE)
     return 0
 

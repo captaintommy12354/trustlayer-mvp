@@ -1,0 +1,16 @@
+[
+ {
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T23:12:41.504012+00:00",
+  "probed": 240,
+  "reachable": 201,
+  "callable": 11,
+  "callable_by_kind": {
+   "a2a_agent_card": 2,
+   "mcp_endpoint": 3,
+   "x402_paywalled": 4,
+   "json_api": 2
+  },
+  "wall_s": 59.8
+ }
+]
