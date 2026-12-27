@@ -556,6 +556,7 @@ def main():
         "opportunities": opportunities,
         "weekly": weekly,
         "window": {"short_days": SHORT, "base_days": BASE},
+        "series": days,
         "note": "启发式监控指标，非投资建议；异动=近3日均 vs 前28日基线",
     }
     with open(LATEST_FILE, "w", encoding="utf-8") as fh:
