@@ -1,0 +1,3 @@
+Free: tell me what your AI agent needs to call (token risk scan, ENS lookup, price oracle…). I'll send back a callable endpoint + price + how to call it — from 240 probed ERC-8004 endpoints, only 11 actually answered like a machine. Reply with your need → one-page brief.
+
+(chars: 271)

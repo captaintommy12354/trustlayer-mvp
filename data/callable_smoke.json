@@ -1,0 +1,76 @@
+{
+ "generated_at": "2026-12-27T23:22:19.613979+00:00",
+ "method": "MCP JSON-RPC over HTTP: initialize -> notifications/initialized -> tools/call (read-only tools only; no payment, no writes)",
+ "note": "a tool call that returns a result is stronger than tools/list: it proves the server executes the tool for an anonymous caller at this moment. Not a quality or safety review.",
+ "calls": [
+  {
+   "agent_id": "26433",
+   "name": "ENS Registration Agent",
+   "endpoint": "https://ens-registration.oskamai.com/mcp",
+   "tool": "checkAvailability",
+   "args": {
+    "name": "trustlayer-probe-20261228.eth"
+   },
+   "http_status": 200,
+   "http_error": null,
+   "ms": 1612,
+   "raw_len": 159,
+   "ok": true,
+   "isError": false,
+   "result_preview": "{\"name\":\"trustlayer-probe-20261228.eth\",\"available\":true}",
+   "result_len": 57
+  },
+  {
+   "agent_id": "26433",
+   "name": "ENS Registration Agent",
+   "endpoint": "https://ens-registration.oskamai.com/mcp",
+   "tool": "getRegistrationPrice",
+   "args": {
+    "name": "trustlayer-probe-20261228.eth",
+    "years": 1
+   },
+   "http_status": 200,
+   "http_error": null,
+   "ms": 1221,
+   "raw_len": 277,
+   "ok": true,
+   "isError": false,
+   "result_preview": "{\"name\":\"trustlayer-probe-20261228.eth\",\"years\":1,\"baseWei\":\"3172105770698360\",\"premiumWei\":\"0\",\"totalWei\":\"3172105770698360\",\"totalEth\":\"0.00317210577069836\"}",
+   "result_len": 159
+  },
+  {
+   "agent_id": "29402",
+   "name": "Name Whisper",
+   "endpoint": "https://namewhisper.ai/mcp",
+   "tool": "search_ens_names",
+   "args": {
+    "query": "ai agent"
+   },
+   "http_status": 200,
+   "http_error": null,
+   "ms": 5558,
+   "raw_len": 8891,
+   "ok": true,
+   "isError": false,
+   "result_preview": "{\n  \"query\": \"ai agent\",\n  \"intent\": \"creative_search\",\n  \"description\": \"AI-suggested names perfect for AI agents\",\n  \"results\": [\n    {\n      \"name\": \"act.eth\",\n      \"label\": \"act\",\n      \"status\": \"GRACE_PERIOD\",\n      \"graceDaysLeft\": 34,\n      \"priceEth\": null,\n      \"priceUsd\": null,\n      \"offerEth\": null,\n      \"marketplace\": null,\n      \"expires\": \"2026-11-01\",\n      \"tags\": [],\n      \"owner\": \"0x386df19524d39c6f4e87241810b8dd67ed63b2e5\",\n      \"registrationDate\": \"2021-04-11\",\n      \"aiSuggested\": true\n    },\n    {\n      \"name\": \"agentic.eth\",\n      \"label\": \"agentic\",\n      \"status\": \"REGISTERED\",\n      \"priceEth\": null,\n      \"priceUsd\": null,\n      \"offerEth\": null,\n      \"marketplace\": null,\n      \"expires\": \"2052-02-13\",\n      \"tags\": [],\n      \"owner\": \"0x8e09dbe9deae16592b2729f52ba6c340b48e76e8\",\n      \"registrationDate\": \"2025-12-13\",\n      \"aiSuggested\": true\n    },\n    {\n      \"name\": \"aibot.eth\",\n      \"label\": \"aibot\",\n      \"status\": \"REGISTERED\",\n      \"priceEth\": null,\n      \"priceUsd\": null,\n      \"offerEth\": null,\n      \"marketplace\": null,\n      \"expires\": \"2027-10-01\",\n      \"tags\": [],\n      \"owner\": \"0x0eb273854f00964c39ea2a6b4db5770a3aa5455e\",\n     ",
+   "result_len": 7758
+  },
+  {
+   "agent_id": "10841",
+   "name": "8004Clawd",
+   "endpoint": "https://v0-mcp-api-generation.vercel.app/api/mcp",
+   "tool": "generate_report",
+   "args": {
+    "topic": "What is ERC-8004?"
+   },
+   "http_status": 200,
+   "http_error": null,
+   "ms": 2020,
+   "raw_len": 118,
+   "ok": true,
+   "isError": false,
+   "result_preview": "Report generated for topic: What is ERC-8004?",
+   "result_len": 45
+  }
+ ]
+}

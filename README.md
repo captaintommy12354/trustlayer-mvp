@@ -131,6 +131,12 @@ Outputs: `data/callable_agents.json` (KV `callable_agents`, served at `/api/agen
 and no x402 payment was made. The demand-side assessment (and why "only we have it" does
 not hold) is in `20261228 TRUST可调用供给需求匹配-梁涛.md`.
 
+Smoke check (`trustlayer/callable_smoke.py` → `data/callable_smoke.json`, 2026-12-28): called one
+read-only tool on each of the 3 MCP servers. All 3 executed; ENS `checkAvailability` returned
+`available: true` for the probe name (1.6s), Name Whisper `search_ens_names` returned 7.7KB of
+results (5.6s), but 8004Clawd `generate_report` returned only the 45-char line
+`Report generated for topic: What is ERC-8004?` — callable is not the same as useful.
+
 ## Repository layout
 
 - `worker/` — Cloudflare Workers: `trust-directory.js` (directory + skill API), `trust-x402-backend.js`
