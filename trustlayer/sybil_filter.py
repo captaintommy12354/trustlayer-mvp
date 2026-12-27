@@ -38,6 +38,7 @@ AGENTS_FILE = os.path.join(DATA, "chainbase_agents_full.json")
 FEEDBACK_FILE = os.path.join(DATA, "relations_feedback.json")
 EFFECTIVE_FILE = os.path.join(DATA, "chainbase_agents_effective.json")
 REPORT_FILE = os.path.join(DATA, "sybil_report.json")
+OWNER_INDEX_FILE = os.path.join(DATA, "sybil_owner_index.json")   # 灌 KV sybil_owner_index → Worker /api/sybil/check
 
 # 阈值集中定义，便于日后按实测校准
 THRESHOLDS = {
@@ -151,6 +152,17 @@ def analyze(agents, feedback=None):
     return stats, summary
 
 
+def owner_evidence(s):
+    """给单个代理记录挂的 owner 级证据摘要（只读、可审计）。"""
+    return {
+        "owner_agent_count": s.get("agent_count", 0),
+        "owner_max_per_min": s.get("max_per_min", 0),
+        "owner_unique_reviewers": s.get("unique_reviewers", 0),
+        "owner_top_reviewer_share": s.get("top_reviewer_share", 0.0),
+        "owner_feedback_count": s.get("feedback_count", 0),
+    }
+
+
 def main():
     agents = load_json(AGENTS_FILE, [])
     feedback = load_json(FEEDBACK_FILE, [])
@@ -160,8 +172,13 @@ def main():
     stats, summary = analyze(agents, feedback)
 
     confirmed = {o for o, s in stats.items() if s["verdict"] == "confirmed_sybil"}
-    effective = [dict(a, sybil_status=stats.get(a.get("owner", ""), {}).get("verdict", "clean"))
-                 for a in agents if a.get("owner") not in confirmed]
+    effective = []
+    for a in agents:
+        if a.get("owner") in confirmed:
+            continue
+        st = stats.get(a.get("owner", ""), {})
+        effective.append(dict(a, sybil_status=st.get("verdict", "clean"),
+                              sybil_evidence=owner_evidence(st)))
 
     with open(EFFECTIVE_FILE, "w", encoding="utf-8") as fh:
         json.dump(effective, fh, ensure_ascii=False, separators=(",", ":"))
@@ -183,6 +200,33 @@ def main():
     with open(REPORT_FILE, "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=2)
 
+    # 小体积 owner 索引（只含 flagged 的 owner）→ 灌 KV sybil_owner_index → Worker /api/sybil/check
+    flagged = {}
+    for o, s in stats.items():
+        if s["verdict"] == "clean":
+            continue
+        flagged[o] = {
+            "verdict": s["verdict"],
+            "agent_count": s["agent_count"],
+            "name_rate": round(s["name_rate"], 4),
+            "endpoint_rate": round(s["endpoint_rate"], 4),
+            "max_per_min": s["max_per_min"],
+            "max_per_sec": s["max_per_sec"],
+            "feedback_count": s["feedback_count"],
+            "unique_reviewers": s["unique_reviewers"],
+            "top_reviewer_share": round(s["top_reviewer_share"], 4),
+            "signals": s.get("signals", []),
+        }
+    owner_index = {
+        "generated_at": report["generated_at"],
+        "thresholds": THRESHOLDS,
+        "summary": summary,
+        "flagged": flagged,
+        "note": "启发式规则标签（owner 级，非链上事实）；未列出 = 未命中当前规则阈值，不代表绝对安全。",
+    }
+    with open(OWNER_INDEX_FILE, "w", encoding="utf-8") as fh:
+        json.dump(owner_index, fh, ensure_ascii=False, indent=2)
+
     print("=" * 60)
     print("ERC-8004 刷量识别（证据驱动 / 可审计）")
     print("=" * 60)
@@ -192,6 +236,7 @@ def main():
     print(f"  有效代理：{summary['effective_agents']}（clean {summary['agents_by_verdict'].get('clean',0)} + suspect {summary['agents_by_verdict'].get('suspect',0)}）")
     print(f"  明细报告：{REPORT_FILE}")
     print(f"  有效数据：{EFFECTIVE_FILE}")
+    print(f"  owner 索引（KV sybil_owner_index）：{OWNER_INDEX_FILE}（{len(flagged)} 个 flagged owner）")
     return 0
 
 

@@ -201,6 +201,33 @@ export default {
       return jsonOk(sybil);
     }
 
+    // --- 异动监控雷达最新一期（KV radar_latest）---
+    if (path === "/api/radar/latest" && req.method === "GET") {
+      const radar = await loadKvJson(env, "radar_latest");
+      if (!radar) return jsonOk({ error: "radar not published yet" }, 404);
+      return jsonOk(radar);
+    }
+
+    // --- owner 级刷量标签查询（KV sybil_owner_index + 有效目录）---
+    if (path === "/api/sybil/check" && req.method === "GET") {
+      const owner = (url.searchParams.get("owner") || "").trim().toLowerCase();
+      if (!owner) return jsonOk({ error: "missing ?owner=0x..." }, 400);
+      if (!/^0x[0-9a-f]{40}$/.test(owner)) return jsonOk({ error: "invalid owner address" }, 400);
+      const idx = await loadKvJson(env, "sybil_owner_index");
+      const hit = idx && idx.flagged ? idx.flagged[owner] : null;
+      if (hit) {
+        return jsonOk({ ...hit, owner, indexed: true, flagged: true, thresholds: idx.thresholds || null,
+          note: (idx.note || "启发式规则标签，非链上事实") });
+      }
+      const cleanHit = agents.some((a) => (a.owner || "").toLowerCase() === owner && a.sybil_status === "clean");
+      if (cleanHit) {
+        return jsonOk({ owner, indexed: true, verdict: "clean", flagged: false, thresholds: idx ? idx.thresholds : null,
+          note: "未命中当前规则阈值；clean 不等于绝对安全。" });
+      }
+      return jsonOk({ owner, indexed: false, verdict: "unknown", flagged: false, thresholds: idx ? idx.thresholds : null,
+        note: "该 owner 不在当前有效目录索引中（未命中 flagged 名单，也可能是未知地址或被过滤的大户）。" });
+    }
+
     // --- 自然流量（最近 14 天，KV 计数；X-Trust-Internal 请求不计）---
     if (path === "/api/traffic" && req.method === "GET") {
       const days = [];
@@ -223,7 +250,7 @@ export default {
       return jsonOk({ status: "ok", service: "TRUST directory皮", total: agents.length, shown: safeAgents.length, skills_total: skills.length });
     }
 
-    return jsonOk({ error: "not found", endpoints: ["/health", "/api/search", "/api/agent/<id>", "/api/stats", "/api/traffic", "/api/sybil/latest", "/api/skill/search?q=<name>", "/api/skill/verify?skill_id=<id>", "/api/skill/<id>"] }, 404);
+    return jsonOk({ error: "not found", endpoints: ["/health", "/api/search", "/api/agent/<id>", "/api/stats", "/api/traffic", "/api/sybil/latest", "/api/sybil/check?owner=<0x...>", "/api/radar/latest", "/api/skill/search?q=<name>", "/api/skill/verify?skill_id=<id>", "/api/skill/<id>"] }, 404);
   },
 };
 
@@ -281,6 +308,14 @@ async function loadSkills(env) {
 async function loadSybil(env) {
   try {
     const raw = await env.TRUST_DIRECTORY_KV?.get("sybil_latest");
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return null;
+}
+
+async function loadKvJson(env, key) {
+  try {
+    const raw = await env.TRUST_DIRECTORY_KV?.get(key);
     if (raw) return JSON.parse(raw);
   } catch (e) {}
   return null;

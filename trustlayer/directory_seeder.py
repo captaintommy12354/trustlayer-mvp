@@ -61,6 +61,11 @@ def merge(existing, new):
                 e["chain"] = a["chain"]
             if not e.get("source") or e.get("source") == "thewalletshift":
                 e["source"] = a.get("source", "bigquery_direct")
+            # 刷量过滤标签/证据以最新一次过滤为准（覆盖旧值，existing 优先不适用于这些计算字段）
+            if a.get("sybil_status"):
+                e["sybil_status"] = a["sybil_status"]
+                if a.get("sybil_evidence") is not None:
+                    e["sybil_evidence"] = a["sybil_evidence"]
     return list(by_id.values())
 
 

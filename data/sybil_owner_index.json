@@ -1,0 +1,440 @@
+{
+  "generated_at": "2026-12-27T21:41:12.407698+00:00",
+  "thresholds": {
+    "S1_burst_per_min": 20,
+    "S2_scale_agents": 1000,
+    "S3_max_name_rate": 0.05,
+    "S3_max_endpoint_rate": 0.05,
+    "S4_min_feedback": 100,
+    "S4_min_top_reviewer_share": 0.85,
+    "suspect_min_agents_for_empty": 100
+  },
+  "summary": {
+    "owner_total": 10996,
+    "agent_total": 65594,
+    "owners_by_verdict": {
+      "clean": 10969,
+      "confirmed_sybil": 24,
+      "suspect": 3
+    },
+    "agents_by_verdict": {
+      "clean": 19638,
+      "confirmed_sybil": 45064,
+      "suspect": 892
+    },
+    "effective_agents": 20530,
+    "excluded_agents": 45064,
+    "brush_rate": 0.687,
+    "feedback_total": 38557
+  },
+  "flagged": {
+    "0x7f107106a26011017d8fc3aa11320fd0edc3ad6a": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 616,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 77,
+      "max_per_sec": 77,
+      "feedback_count": 20,
+      "unique_reviewers": 2,
+      "top_reviewer_share": 0.9,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0x5f297b810e27bd54096bcc629e59a2ec152b325c": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 779,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 131,
+      "max_per_sec": 131,
+      "feedback_count": 22,
+      "unique_reviewers": 2,
+      "top_reviewer_share": 0.9545,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0xc9c5391466adb2f405a61e2f4f4f7e0a6617bff1": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 396,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 66,
+      "max_per_sec": 66,
+      "feedback_count": 14,
+      "unique_reviewers": 2,
+      "top_reviewer_share": 0.9286,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0x2da521cf4976a0631c097b73aaee8651f306da9d": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 495,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 99,
+      "max_per_sec": 99,
+      "feedback_count": 13,
+      "unique_reviewers": 2,
+      "top_reviewer_share": 0.8462,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0x20d9c44c4f14135353e42f6354c70d28a76def58": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 204,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 51,
+      "max_per_sec": 51,
+      "feedback_count": 6,
+      "unique_reviewers": 1,
+      "top_reviewer_share": 1.0,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0x33ee1e099ebdd946a74b644c767419e8c238a6eb": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 430,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 86,
+      "max_per_sec": 86,
+      "feedback_count": 14,
+      "unique_reviewers": 3,
+      "top_reviewer_share": 0.8571,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0x4ebac33db635c0c6160cdb0079f26698a93f2ee2": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 639,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 142,
+      "max_per_sec": 71,
+      "feedback_count": 27,
+      "unique_reviewers": 2,
+      "top_reviewer_share": 0.963,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0x255f0d91538a017c9a0b5842d3f18c9677727d9d": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 384,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 96,
+      "max_per_sec": 96,
+      "feedback_count": 14,
+      "unique_reviewers": 2,
+      "top_reviewer_share": 0.9286,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0xca0d6c9ef96e0be03c8579fa40c410d14a081807": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 422,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 111,
+      "max_per_sec": 111,
+      "feedback_count": 21,
+      "unique_reviewers": 2,
+      "top_reviewer_share": 0.9524,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0xcf35114cea6cb3fd4337f828ea035b33dbffc1f1": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 213,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 71,
+      "max_per_sec": 71,
+      "feedback_count": 8,
+      "unique_reviewers": 1,
+      "top_reviewer_share": 1.0,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0xd5d6d96fa23455ec5e3c00633f85f364d3f5a291": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 9989,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 500,
+      "max_per_sec": 500,
+      "feedback_count": 246,
+      "unique_reviewers": 6,
+      "top_reviewer_share": 0.9106,
+      "signals": [
+        "S1_burst",
+        "S2_scale",
+        "S3_empty",
+        "S4_selfreview"
+      ]
+    },
+    "0x2782f7d6c84cb0393afbbbb03a343da920d45406": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 569,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 138,
+      "max_per_sec": 138,
+      "feedback_count": 19,
+      "unique_reviewers": 3,
+      "top_reviewer_share": 0.7895,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0x461a76074596f080dfba414532ab51280611b8e6": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 61,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 40,
+      "max_per_sec": 40,
+      "feedback_count": 11,
+      "unique_reviewers": 1,
+      "top_reviewer_share": 1.0,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0x8aed0f07ba1cf5866b54dfc36b1b785418b3a99d": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 254,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 127,
+      "max_per_sec": 127,
+      "feedback_count": 9,
+      "unique_reviewers": 2,
+      "top_reviewer_share": 0.8889,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0xe148c72ef0b5e9f24f2ce0ab923dd0c8c6bce49e": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 270,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 135,
+      "max_per_sec": 135,
+      "feedback_count": 12,
+      "unique_reviewers": 1,
+      "top_reviewer_share": 1.0,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0x6af91458e9a6766bf230304cd84333e23cfe0b2d": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 254,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 127,
+      "max_per_sec": 127,
+      "feedback_count": 6,
+      "unique_reviewers": 1,
+      "top_reviewer_share": 1.0,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0x9ce7082814bda389f3ba548bdf2626006279569c": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 410,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 110,
+      "max_per_sec": 110,
+      "feedback_count": 16,
+      "unique_reviewers": 3,
+      "top_reviewer_share": 0.5,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0xc34a355c22400c52e561c4212fd29e8e77b91795": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 345,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 69,
+      "max_per_sec": 69,
+      "feedback_count": 7,
+      "unique_reviewers": 4,
+      "top_reviewer_share": 0.2857,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0xf411fd77a43ee5481cbe47f7d8bf5f1706d79f0c": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 62,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 62,
+      "max_per_sec": 62,
+      "feedback_count": 2,
+      "unique_reviewers": 2,
+      "top_reviewer_share": 0.5,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0x6b0b1c8b5160ecf00372ad11df96e3c861666666": {
+      "verdict": "suspect",
+      "agent_count": 501,
+      "name_rate": 1.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 256,
+      "max_per_sec": 118,
+      "feedback_count": 26,
+      "unique_reviewers": 4,
+      "top_reviewer_share": 0.8462,
+      "signals": [
+        "S1_burst"
+      ]
+    },
+    "0xbc214bc9974c96e80cec5dd93bb1fbb5681d2916": {
+      "verdict": "suspect",
+      "agent_count": 102,
+      "name_rate": 1.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 90,
+      "max_per_sec": 40,
+      "feedback_count": 8,
+      "unique_reviewers": 2,
+      "top_reviewer_share": 0.875,
+      "signals": [
+        "S1_burst"
+      ]
+    },
+    "0x671cf64e5c94b8468e6d5dac53aae5b048134f97": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 1256,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 2,
+      "max_per_sec": 2,
+      "feedback_count": 10,
+      "unique_reviewers": 7,
+      "top_reviewer_share": 0.2,
+      "signals": [
+        "S2_scale",
+        "S3_empty"
+      ]
+    },
+    "0xde152afb7db5373f34876e1499fbd893a82dd336": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 25086,
+      "name_rate": 0.0241,
+      "endpoint_rate": 0.0191,
+      "max_per_min": 300,
+      "max_per_sec": 73,
+      "feedback_count": 34973,
+      "unique_reviewers": 14,
+      "top_reviewer_share": 0.9977,
+      "signals": [
+        "S1_burst",
+        "S2_scale",
+        "S3_empty",
+        "S4_selfreview"
+      ]
+    },
+    "0x0096f8b1d2692e85f8f3387358da94baa3534dc7": {
+      "verdict": "suspect",
+      "agent_count": 289,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 1,
+      "max_per_sec": 1,
+      "feedback_count": 10,
+      "unique_reviewers": 8,
+      "top_reviewer_share": 0.2,
+      "signals": [
+        "S3_empty"
+      ]
+    },
+    "0x8ed0bea149afeb6562689bba442724b5793536c5": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 110,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 100,
+      "max_per_sec": 100,
+      "feedback_count": 0,
+      "unique_reviewers": 0,
+      "top_reviewer_share": 0.0,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    },
+    "0xafe3f3ad96710fdad753a6c8641011f8fcb904e6": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 1638,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 50,
+      "max_per_sec": 50,
+      "feedback_count": 0,
+      "unique_reviewers": 0,
+      "top_reviewer_share": 0.0,
+      "signals": [
+        "S1_burst",
+        "S2_scale",
+        "S3_empty"
+      ]
+    },
+    "0xebe4a1f21a395691e780f22ea6c691ce1f3098da": {
+      "verdict": "confirmed_sybil",
+      "agent_count": 182,
+      "name_rate": 0.0,
+      "endpoint_rate": 0.0,
+      "max_per_min": 80,
+      "max_per_sec": 80,
+      "feedback_count": 0,
+      "unique_reviewers": 0,
+      "top_reviewer_share": 0.0,
+      "signals": [
+        "S1_burst",
+        "S3_empty"
+      ]
+    }
+  },
+  "note": "启发式规则标签（owner 级，非链上事实）；未列出 = 未命中当前规则阈值，不代表绝对安全。"
+}

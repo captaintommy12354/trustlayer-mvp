@@ -36,8 +36,10 @@ every number below is measured, and the limits are stated next to it.
 | `/health` | service status, index totals |
 | `/api/stats` | agent + skill counts, brush/sybil totals, screening thresholds |
 | `/api/sybil/latest` | latest daily brush-monitor record (totals, delta, top clusters) |
+| `/api/sybil/check?owner=<0x...>` | owner-level heuristic label: `confirmed_sybil` / `suspect` with evidence, `clean` (in directory, not flagged), or `unknown` (not indexed); `flagged` is the boolean to branch on |
+| `/api/radar/latest` | latest agent-radar snapshot: headline, 3d-vs-28d anomaly alerts, real-vs-brush comparison, patterns, hypothesis hints |
 | `/api/search?q=<name>&limit=20` | search within the screened agent subset (251) by name (`limit` 1–100) |
-| `/api/agent/<agent_id>` | one screened agent: owner, tx hash, block time, source, `registered_on_chain` |
+| `/api/agent/<agent_id>` | one screened agent: owner, tx hash, block time, source, `registered_on_chain`, `sybil_status`, `sybil_evidence` (owner-level evidence summary) |
 | `/api/skill/search?q=<name>&verdict=<ALLOW\|REVIEW\|BLOCK>&limit=20` | search the 300 reviewed MCP skills |
 | `/api/skill/verify?skill_id=<id>` | static review result + trust score + reasons for one skill |
 | `/api/skill/<skill_id>` | full skill record |
@@ -88,15 +90,39 @@ scale yet". The radar is a prompt for a human decision, not an automated investm
 node timing_radar.mjs --no-sql   # skip the paid on-chain query
 ```
 
+## Agent radar (real vs brush — daily anomaly monitor)
+
+`trustlayer/agent_radar.py` rebuilds a daily series from the `block_time` of every registration and
+feedback record (backfilled to 2026-01-29), labels each record by its owner's `clean` / `suspect` /
+`confirmed_sybil` verdict, and compares the last 3 days with the previous 28-day baseline:
+
+- **SURGE**: 3-day average >= 2.5x the 28-day baseline (and >= +3 absolutely); baseline 0 -> 3-day avg >= 3.
+- **DROP**: baseline >= 5 and 3-day average <= 0.4x.
+- Feedback metrics are marked `STALE` and excluded from flags when the feedback snapshot is older than the
+  registration snapshot (currently feedback data ends 2026-12-20, registrations 2026-12-27).
+
+Outputs: `radar/agent_radar_<date>.md` (human report), `radar/agent_radar_state.json` (all metrics),
+`radar/agent_radar_series.json` (full daily series), `radar/agent_radar_history.jsonl`
+(one record per date, appended by the daily workflow), and `data/radar_latest.json` (compact copy
+pushed to KV `radar_latest` and served at `/api/radar/latest`).
+
+Latest board (2026-12-27): only **brush-up** is triggered — 3-day average of new confirmed_sybil
+registrations is 23.6x its 28-day baseline (2,100.7 vs 89.2/day); new clean registrations stay flat
+(3-day avg 2.0 vs 4.5 baseline, not a trigger). Across the cumulative snapshot, 68.7% of all registered
+agents are `confirmed_sybil` and 98.4% of the feedback received by that group comes from a single top reviewer.
+The radar flags hypotheses, not validated opportunities; the mapping to product work is in
+`20261228 TRUST异动监控雷达-梁涛.md`.
+
 ## Repository layout
 
 - `worker/` — Cloudflare Workers: `trust-directory.js` (directory + skill API), `trust-x402-backend.js`
   (mock x402 trust query / `/skill`), `wrangler*.toml`.
 - `trustlayer/` — Python modules: `trust_graph.py`, `trustrank.py`, `sybil_guard.py`, `api.py`,
   `skill_collector.py`, `skill_review.py`, `skill_trust.py`, `skill_verify.py`, `directory_seeder.py`,
-  `skill_kv_seeder.py`, …
-- `data/` — snapshots (agent lists, graph edges, skill index, KV value files).
-- `radar/` — timing radar state and boards.
+  `agent_radar.py`, `sybil_filter.py`, `daily_sybil_monitor.py`, `skill_kv_seeder.py`, …
+- `data/` — snapshots (agent lists, graph edges, skill index, KV value files, `radar_latest.json`,
+  `sybil_owner_index.json`).
+- `radar/` — timing radar state and boards + agent radar (`agent_radar_*.md/json`, `agent_radar_history.jsonl`).
 - `*.md` — the working archive (Chinese): M0 measurements, plans, decision records, channel research.
   Start with `20261226 TRUST-M0-Chainbase实测结果-梁涛.md`,
   `20261226 TRUST技能验证轻量MVP-梁涛.md`, `20261227 TRUST种子触达与登记渠道-梁涛.md`.
@@ -110,3 +136,6 @@ node timing_radar.mjs --no-sql   # skip the paid on-chain query
 - Skill review is a static keyword/pattern scan, not a sandbox; no wallet links yet.
 - No "claim your agent" flow yet.
 - Data snapshots are point-in-time; see `radar/` for the latest supply counts.
+- The agent radar inherits the heuristic sybil labels and the snapshot dates (feedback data can lag the
+  registration data by days; stale feedback metrics are excluded from anomaly flags). Its "opportunity
+  hints" are hypotheses triggered by anomalies, not validated commercial conclusions.

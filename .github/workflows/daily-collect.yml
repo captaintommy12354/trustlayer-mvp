@@ -76,11 +76,15 @@ jobs:
         run: |
           python -m trustlayer.directory_seeder
 
+      - name: 异动监控雷达（真实 vs 刷量 · 滚动基线 · 每日追加历史）
+        run: |
+          python -m trustlayer.agent_radar
+
       - name: 提交数据变更（形成时序历史）
         run: |
           git config user.name "TRUST-Collector"
           git config user.email "collector@trustlayer.local"
-          git add data/
+          git add data/ radar/
           if git diff --cached --quiet; then
             echo "数据无变化，跳过提交"
           else
