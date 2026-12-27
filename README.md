@@ -38,6 +38,7 @@ every number below is measured, and the limits are stated next to it.
 | `/api/sybil/latest` | latest daily brush-monitor record (totals, delta, top clusters) |
 | `/api/sybil/check?owner=<0x...>` | owner-level heuristic label: `confirmed_sybil` / `suspect` with evidence, `clean` (in directory, not flagged), or `unknown` (not indexed); `flagged` is the boolean to branch on |
 | `/api/radar/latest` | latest agent-radar snapshot: headline, 3d-vs-28d anomaly alerts, real-vs-brush comparison, patterns, hypothesis hints |
+| `/api/agents/callable?need=<what you need>` | measured callable agents (KV `callable_agents`): default = 11 machine-callable (a2a card / mcp / x402 402 / json api); `need=` does keyword matching (EN words + ZH bigrams) and returns matched candidates with `match.score` / `match.terms`; `kind=all` exposes all 240 probed, `kind=site_only` the 42 HTML-only pages |
 | `/api/search?q=<name>&limit=20` | search within the screened agent subset (251) by name (`limit` 1–100) |
 | `/api/agent/<agent_id>` | one screened agent: owner, tx hash, block time, source, `registered_on_chain`, `sybil_status`, `sybil_evidence` (owner-level evidence summary) |
 | `/api/skill/search?q=<name>&verdict=<ALLOW\|REVIEW\|BLOCK>&limit=20` | search the 300 reviewed MCP skills |
@@ -113,13 +114,31 @@ agents are `confirmed_sybil` and 98.4% of the feedback received by that group co
 The radar flags hypotheses, not validated opportunities; the mapping to product work is in
 `20261228 TRUST异动监控雷达-梁涛.md`.
 
+## Callable agents (measured — not "listed endpoint = works")
+
+`trustlayer/callable_agents.py` probes every `clean` agent that has an `endpoint`
+(240 of 19,638 clean agents; GET with an 8s timeout; MCP endpoints also POST JSON-RPC
+`initialize` + `tools/list`; x402 402 responses are decoded for price and input/output schema).
+
+Result (2026-12-28): 201 reachable, **11 machine-callable** — a2a_agent_card 2, mcp_endpoint 3,
+x402_paywalled 4, json_api 2 — plus 42 HTML-only `site_only` pages and 187 not callable.
+Each record carries `call_kind`, `http_status`, evidence (card / MCP server + tools /
+x402 price + input example / JSON summary), `fb_reviewers` (distinct feedback reviewers),
+`needs` tags and `price_display`.
+
+Outputs: `data/callable_agents.json` (KV `callable_agents`, served at `/api/agents/callable`),
+`data/callable_probe_raw.json`. Matching is keyword-level; it does not prove output quality,
+and no x402 payment was made. The demand-side assessment (and why "only we have it" does
+not hold) is in `20261228 TRUST可调用供给需求匹配-梁涛.md`.
+
 ## Repository layout
 
 - `worker/` — Cloudflare Workers: `trust-directory.js` (directory + skill API), `trust-x402-backend.js`
   (mock x402 trust query / `/skill`), `wrangler*.toml`.
 - `trustlayer/` — Python modules: `trust_graph.py`, `trustrank.py`, `sybil_guard.py`, `api.py`,
   `skill_collector.py`, `skill_review.py`, `skill_trust.py`, `skill_verify.py`, `directory_seeder.py`,
-  `agent_radar.py`, `sybil_filter.py`, `daily_sybil_monitor.py`, `skill_kv_seeder.py`, …
+  `agent_radar.py`, `sybil_filter.py`, `daily_sybil_monitor.py`, `callable_agents.py`,
+  `skill_kv_seeder.py`, …
 - `data/` — snapshots (agent lists, graph edges, skill index, KV value files, `radar_latest.json`,
   `sybil_owner_index.json`).
 - `radar/` — timing radar state and boards + agent radar (`agent_radar_*.md/json`, `agent_radar_history.jsonl`).
@@ -139,3 +158,7 @@ The radar flags hypotheses, not validated opportunities; the mapping to product 
 - The agent radar inherits the heuristic sybil labels and the snapshot dates (feedback data can lag the
   registration data by days; stale feedback metrics are excluded from anomaly flags). Its "opportunity
   hints" are hypotheses triggered by anomalies, not validated commercial conclusions.
+- Callable agents are a one-shot probe (2026-12-28): endpoints can go down or change price at any time;
+  `callable` means a machine-readable response was observed at probe time, not that output quality or
+  safety was verified. No x402 payment was made (we stop at the 402 requirement). The `need=` matcher is
+  keyword matching, not semantic understanding; Chinese is matched by character bigrams.

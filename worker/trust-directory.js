@@ -162,6 +162,46 @@ export default {
       return jsonOk(s);
     }
 
+    // --- 可调用 agent（实测）列表 + 按需求匹配（KV callable_agents）---
+    if (path === "/api/agents/callable" && req.method === "GET") {
+      const data = await loadKvJson(env, "callable_agents");
+      if (!data) return jsonOk({ error: "callable agents not published yet" }, 404);
+      const need = (url.searchParams.get("need") || "").trim();
+      const kind = (url.searchParams.get("kind") || "").trim().toLowerCase();
+      const limitRaw = parseInt(url.searchParams.get("limit") || "", 10);
+      const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(limitRaw, 1), 50) : 20;
+      let list = (data.agents || []).slice();
+      if (kind === "site_only") list = list.filter((a) => a.callable_level === "site_only");
+      else if (kind === "all") { /* no filter */ }
+      else if (!kind || kind === "callable") list = list.filter((a) => a.callable);
+      else list = list.filter((a) => a.call_kind === kind);
+      let terms = [];
+      if (need) {
+        terms = tokenizeNeed(need);
+        if (!terms.length) return jsonOk({ error: "need too short / no usable terms" }, 400);
+        const scored = [];
+        for (const a of list) {
+          const hay = ((a.name || "") + " " + (a.capability || "") + " " + (a.needs || []).join(" ")).toLowerCase();
+          const hit = terms.filter((t) => termHits(t, hay));
+          if (hit.length) scored.push({ a, score: hit.length, hit });
+        }
+        scored.sort((x, y) => y.score - x.score || Number(y.a.callable) - Number(x.a.callable) || (y.a.fb_reviewers || 0) - (x.a.fb_reviewers || 0));
+        list = scored.map((s) => ({ ...s.a, match: { score: s.score, terms: s.hit } }));
+      } else {
+        list.sort((x, y) => (y.fb_reviewers || 0) - (x.fb_reviewers || 0) || String(x.agent_id).localeCompare(String(y.agent_id)));
+      }
+      list = list.slice(0, limit);
+      return jsonOk({
+        generated_at: data.generated_at || null,
+        need: need || null,
+        terms: terms.length ? terms : undefined,
+        total: list.length,
+        summary: data.summary || null,
+        note: (data.note || "") + " 需求匹配=关键词命中（命中词见 match.terms），只说明词面相关，不等于能力已验证可用；请按 evidence 自行判断。",
+        agents: list,
+      });
+    }
+
     // --- 统计 ---
     if (path === "/api/stats" && req.method === "GET") {
       const skills = await loadSkills(env);
@@ -250,7 +290,7 @@ export default {
       return jsonOk({ status: "ok", service: "TRUST directory皮", total: agents.length, shown: safeAgents.length, skills_total: skills.length });
     }
 
-    return jsonOk({ error: "not found", endpoints: ["/health", "/api/search", "/api/agent/<id>", "/api/stats", "/api/traffic", "/api/sybil/latest", "/api/sybil/check?owner=<0x...>", "/api/radar/latest", "/api/skill/search?q=<name>", "/api/skill/verify?skill_id=<id>", "/api/skill/<id>"] }, 404);
+    return jsonOk({ error: "not found", endpoints: ["/health", "/api/search", "/api/agent/<id>", "/api/stats", "/api/traffic", "/api/sybil/latest", "/api/sybil/check?owner=<0x...>", "/api/radar/latest", "/api/agents/callable?need=<what you need>", "/api/skill/search?q=<name>", "/api/skill/verify?skill_id=<id>", "/api/skill/<id>"] }, 404);
   },
 };
 
@@ -319,6 +359,29 @@ async function loadKvJson(env, key) {
     if (raw) return JSON.parse(raw);
   } catch (e) {}
   return null;
+}
+
+function tokenizeNeed(s) {
+  const stop = new Set(["the","and","for","with","that","this","from","your","you","are","can","need","want","a","an","to","of","in","on","is","it","my","me","i","we","or","by","be","as","at","how","what","get","make","use","using","via","all","any","some","please","help","which","one","have","has","do","does"]);
+  const out = [];
+  const raw = String(s || "").toLowerCase().split(/[^a-z0-9\u4e00-\u9fff]+/).filter(Boolean);
+  for (const w of raw) {
+    if (w.length < 2) continue;
+    if (/^[\u4e00-\u9fff]+$/.test(w) && w.length > 2) {
+      for (let i = 0; i + 2 <= w.length; i++) { const bg = w.slice(i, i + 2); if (!out.includes(bg)) out.push(bg); }
+    } else if (!stop.has(w) && !out.includes(w)) {
+      out.push(w);
+    }
+  }
+  return out.slice(0, 12);
+}
+
+function termHits(term, hay) {
+  if (/^[a-z0-9]+$/.test(term) && term.length <= 4) {
+    const re = new RegExp("(^|[^a-z0-9])" + term + "([^a-z0-9]|$)");
+    return re.test(hay);
+  }
+  return hay.includes(term);
 }
 
 function jsonOk(obj, status = 200) {
