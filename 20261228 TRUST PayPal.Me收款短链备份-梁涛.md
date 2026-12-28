@@ -36,6 +36,13 @@ PayPal 官方 FAQ（PayPal.Me 常见问题）：
 2. 输入金额（USD）
 3. 用 PayPal 账号/卡付款（页面语言可能随地区自动切换，属正常）
 
+## 买家没有 PayPal 账号能付吗？（2026-12-28 复查）
+- PayPal.Me 付款一般需要买家登录 PayPal；PayPal 另有「访客结账 / PayPal 账户可选」：部分地区买家可在不登录 PayPal 的情况下用借记卡/信用卡支付**一次性**付款。
+- 已确认本账户设置：PayPal → 账户设置 → 网站付款 → 网站习惯设定 → 「PayPal账户可选」= **开启**（该选项说明适用于「立即购买/捐赠/购物车」按钮，不适用于定期付款）。
+- 实测（全新未登录浏览器、沙特 IP）：打开 paypal.me/trustlayer 点 Send → 直接进入 PayPal 登录页，**未出现**信用卡/借记卡入口。→ 该地区买家需登录或注册 PayPal。
+- 访客刷卡入口是否出现由 PayPal 按买家国家/地区、币种、风控决定，无法由我们强制开启；官方帮助：「访客结账不适用于所有国家」。
+- 参考：https://help.kajabi.com/en/articles/17175698-check-out-as-a-guest-through-paypal
+
 ## 备注
 - 账号的 PayPal 登录邮箱仍是 `Tempub1@163.com`，也可作为付款邮箱备选。
 - 到账后余额以 PayPal 账户实际显示为准（币种 US$）；这是 Purchase 类付款，PayPal 会按规则收手续费。
