@@ -1,27 +1,28 @@
-# TRUST 刷量监控日报 2026-12-27
+# TRUST 刷量监控日报 2026-12-28
 
-生成时间（UTC）：2026-12-27T21:10:16.680367+00:00
+生成时间（UTC）：2026-12-28T13:53:36.175850+00:00
 
 ## 一、总量
 
-- 链上注册代理：**65594**（独立 owner 10996）
-- confirmed_sybil：**45064** 个代理 / 24 个 owner（刷量率 68.7%）
+- 链上注册代理：**65630**（独立 owner 10996）
+- confirmed_sybil：**45100** 个代理 / 24 个 owner（刷量率 68.7%）
 - suspect（保留打标）：892 个代理 / 3 个 owner
 - 有效代理（clean + suspect）：**20530**
 - 反馈总数：38557
 
 ## 二、今日变化
 
-- 新增代理：0（其中 confirmed 0，suspect 0）
-- 新增 owner：0
-- 新增 confirmed_sybil owner：0 个
+- 新增代理：36（其中 confirmed 36，suspect 0）
+- 新增 owner：1
+- 新增 confirmed_sybil owner：1 个
+  - `0xde152afb7db5373f34876e1499fbd893a82dd336`：代理 25122，单分钟峰值 300，信号 S1_burst, S2_scale, S3_empty, S4_selfreview
 - 判定变化：无
 
 ## 三、Top 10 owner 集中度
 
 | owner | 判定 | 代理数 | 单分钟峰值 | 名称率 | endpoint率 | 反馈数 | reviewer 数 | 单一占比 | 信号 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| `0xde152afb…` | confirmed_sybil | 25086 | 300 | 2.4% | 1.9% | 34973 | 14 | 99.8% | S1_burst, S2_scale, S3_empty, S4_selfreview |
+| `0xde152afb…` | confirmed_sybil | 25122 | 300 | 2.4% | 1.9% | 34973 | 14 | 99.8% | S1_burst, S2_scale, S3_empty, S4_selfreview |
 | `0xd5d6d96f…` | confirmed_sybil | 9989 | 500 | 0.0% | 0.0% | 246 | 6 | 91.1% | S1_burst, S2_scale, S3_empty, S4_selfreview |
 | `0xafe3f3ad…` | confirmed_sybil | 1638 | 50 | 0.0% | 0.0% | 0 | 0 | 0.0% | S1_burst, S2_scale, S3_empty |
 | `0x671cf64e…` | confirmed_sybil | 1256 | 2 | 0.0% | 0.0% | 10 | 7 | 20.0% | S2_scale, S3_empty |
@@ -34,7 +35,7 @@
 
 ## 四、告警
 
-- 无
+- ⚠️ 新增 confirmed_sybil owner 1 个（涉及 25122 个代理）
 
 ## 五、口径说明
 
