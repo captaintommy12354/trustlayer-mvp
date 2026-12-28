@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T01:00:49.915116+00:00",
+  "generated_at": "2026-12-28T01:00:06.804170+00:00",
   "chain_ok": false,
   "nodes": {
     "seeds_sent": {
@@ -27,8 +27,8 @@
       "status": "ok",
       "online": true,
       "mock_settlement": true,
-      "tx_count": 2,
-      "total_usd": 0.01,
+      "tx_count": 5,
+      "total_usd": 0.025,
       "detail": "mock 阶段：settled=simulated 属正常，真钱需等 W3-W4 CDP 接入",
       "error": null
     },
