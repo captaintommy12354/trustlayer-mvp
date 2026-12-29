@@ -292538,5 +292538,19 @@
     "chain": "ethereum",
     "registered_on_chain": true,
     "sybil_status": "clean"
+  },
+  {
+    "agent_id": "65775",
+    "name": "",
+    "endpoint": "",
+    "risk_level": "REVIEW",
+    "owner": "0x31d33a9af0defe7db16056a109624f1f941a284f",
+    "tx_hash": "0x16c8f5151cb987e4f2458c020356a20c9c0feced68781a524567ad820a844880",
+    "block_time": "2026-12-28 22:56:47",
+    "metadata": "ERC-8004链上注册",
+    "source": "chainbase_ethereum_direct",
+    "chain": "ethereum",
+    "registered_on_chain": true,
+    "sybil_status": "clean"
   }
 ]

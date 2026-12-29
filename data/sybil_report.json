@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-28T13:53:36.175850+00:00",
+ "generated_at": "2026-12-29T13:19:00.188961+00:00",
  "inputs": {
   "agents_file": "chainbase_agents_full.json",
-  "agents_sha256": "758ee6a52f6bdd83f849f6e48b0a1debe8af3aecf9158baeb3f2e2f8216ca69a",
+  "agents_sha256": "2d9154b17c50b9de8821927333e622f88eabb1a094c649bcc8dc32a96c075755",
   "feedback_file": "relations_feedback.json",
   "feedback_sha256": "23d15135ca08921a6304a2a98285e0acafc70ee436d505e58f3b16d34e78e2a9"
  },
@@ -16,34 +16,34 @@
   "suspect_min_agents_for_empty": 100
  },
  "summary": {
-  "owner_total": 10996,
-  "agent_total": 65630,
+  "owner_total": 10997,
+  "agent_total": 65852,
   "owners_by_verdict": {
-   "clean": 10969,
+   "clean": 10970,
    "confirmed_sybil": 24,
    "suspect": 3
   },
   "agents_by_verdict": {
-   "clean": 19638,
-   "confirmed_sybil": 45100,
+   "clean": 19639,
+   "confirmed_sybil": 45321,
    "suspect": 892
   },
-  "effective_agents": 20530,
-  "excluded_agents": 45100,
-  "brush_rate": 0.6872,
+  "effective_agents": 20531,
+  "excluded_agents": 45321,
+  "brush_rate": 0.6882,
   "feedback_total": 38557
  },
  "confirmed_owners": [
   {
    "owner": "0xde152afb7db5373f34876e1499fbd893a82dd336",
-   "agent_count": 25122,
-   "name_rate": 0.0243,
-   "endpoint_rate": 0.0193,
+   "agent_count": 25343,
+   "name_rate": 0.0253,
+   "endpoint_rate": 0.0204,
    "max_per_min": 300,
    "max_per_sec": 73,
-   "distinct_minutes": 6367,
+   "distinct_minutes": 6523,
    "first_seen": "2026-05-13 19:14:47",
-   "last_seen": "2026-12-28 07:15:11",
+   "last_seen": "2026-12-29 13:09:35",
    "feedback_count": 34973,
    "unique_reviewers": 14,
    "top_reviewer_share": 0.9977,
