@@ -292552,5 +292552,19 @@
     "chain": "ethereum",
     "registered_on_chain": true,
     "sybil_status": "clean"
+  },
+  {
+    "agent_id": "66067",
+    "name": "1.eliteflock.eth",
+    "endpoint": "",
+    "risk_level": "REVIEW",
+    "owner": "0xbc2cad6b5f83068d07d23f4b37b2b833375ea7e1",
+    "tx_hash": "0xff4ce820461e26d3879455ac87bfa8f74426b5a554280d6321e19f65e523d140",
+    "block_time": "2026-12-30 13:01:59",
+    "metadata": "ERC-8004链上注册",
+    "source": "chainbase_ethereum_direct",
+    "chain": "ethereum",
+    "registered_on_chain": true,
+    "sybil_status": "clean"
   }
 ]

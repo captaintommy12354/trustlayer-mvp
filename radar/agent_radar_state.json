@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T13:19:03.347350+00:00",
-  "data_as_of": "2026-12-29 13:09:35",
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T12:54:40.266069+00:00",
+  "data_as_of": "2026-12-31 12:41:47",
   "data_as_of_feedback": "2026-12-20 21:38:59",
   "stale_metrics": [
     "fb_clean",
@@ -9,30 +9,30 @@
     "fb_sybil",
     "fb_total"
   ],
-  "headline": "刷量升温、真实供给没跟上：最新一天新增 179 个注册里 confirmed_sybil 占 179 个 → 总量是假象，清洗/监控价值在上升",
+  "headline": "无显著异动：近 3 日均值在 28 天基线内",
   "totals": {
-    "owner_total": 10997,
-    "agent_total": 65852,
+    "owner_total": 10998,
+    "agent_total": 66073,
     "owners_by_verdict": {
-      "clean": 10970,
+      "clean": 10971,
       "confirmed_sybil": 24,
       "suspect": 3
     },
     "agents_by_verdict": {
-      "clean": 19639,
-      "confirmed_sybil": 45321,
+      "clean": 19640,
+      "confirmed_sybil": 45541,
       "suspect": 892
     },
-    "effective_agents": 20531,
-    "excluded_agents": 45321,
-    "brush_rate": 0.6882,
+    "effective_agents": 20532,
+    "excluded_agents": 45541,
+    "brush_rate": 0.6893,
     "feedback_total": 38557
   },
   "comparison": {
     "clean": {
-      "agents": 19639,
-      "share_pct": 29.8,
-      "owners": 10970,
+      "agents": 19640,
+      "share_pct": 29.7,
+      "owners": 10971,
       "name_rate_pct": 57.1,
       "endpoint_rate_pct": 1.2,
       "x402_rate_pct": 20.2,
@@ -60,54 +60,54 @@
       "agents_per_owner_max": 501
     },
     "confirmed_sybil": {
-      "agents": 45321,
-      "share_pct": 68.8,
+      "agents": 45541,
+      "share_pct": 68.9,
       "owners": 24,
-      "name_rate_pct": 1.4,
-      "endpoint_rate_pct": 1.1,
+      "name_rate_pct": 1.5,
+      "endpoint_rate_pct": 1.2,
       "x402_rate_pct": 0.0,
       "feedback_received": 35470,
-      "feedback_per_100_agents": 78.3,
+      "feedback_per_100_agents": 77.9,
       "distinct_reviewers": 30,
       "top_reviewer_share_pct": 98.4,
       "owner_max_per_min": 500,
       "owners_burst_ge20": 23,
-      "agents_per_owner_max": 25343
+      "agents_per_owner_max": 25562
     }
   },
   "alerts": [
     {
       "metric": "new_total",
       "label": "新增注册（总）",
-      "last": 179,
-      "window3_avg": 2101.0,
-      "base28_avg": 102.75,
-      "base28_std": 221.04,
-      "ratio": 20.45,
-      "z": 9.04,
-      "flag": "SURGE"
+      "last": 48,
+      "window3_avg": 133.33,
+      "base28_avg": 320.11,
+      "base28_std": 1124.62,
+      "ratio": 0.42,
+      "z": -0.17,
+      "flag": null
     },
     {
       "metric": "new_clean",
       "label": "新增真实（clean）",
       "last": 0,
-      "window3_avg": 2.33,
-      "base28_avg": 4.21,
-      "base28_std": 3.26,
-      "ratio": 0.55,
-      "z": -0.58,
+      "window3_avg": 0.33,
+      "base28_avg": 4.04,
+      "base28_std": 3.19,
+      "ratio": 0.08,
+      "z": -1.16,
       "flag": null
     },
     {
       "metric": "new_sybil",
       "label": "新增刷量（confirmed_sybil）",
-      "last": 179,
-      "window3_avg": 2098.67,
-      "base28_avg": 98.54,
-      "base28_std": 221.92,
-      "ratio": 21.3,
-      "z": 9.01,
-      "flag": "SURGE"
+      "last": 48,
+      "window3_avg": 133.0,
+      "base28_avg": 316.07,
+      "base28_std": 1124.41,
+      "ratio": 0.42,
+      "z": -0.16,
+      "flag": null
     },
     {
       "metric": "new_suspect",
@@ -124,33 +124,33 @@
       "metric": "new_owners",
       "label": "新增 owner",
       "last": 0,
-      "window3_avg": 1.0,
-      "base28_avg": 1.32,
-      "base28_std": 1.69,
-      "ratio": 0.76,
-      "z": -0.19,
+      "window3_avg": 0.33,
+      "base28_avg": 1.43,
+      "base28_std": 1.66,
+      "ratio": 0.23,
+      "z": -0.66,
       "flag": null
     },
     {
       "metric": "clean_named",
       "label": "新增真实·有名称",
       "last": 0,
-      "window3_avg": 1.33,
-      "base28_avg": 2.46,
-      "base28_std": 2.51,
-      "ratio": 0.54,
-      "z": -0.45,
+      "window3_avg": 0.33,
+      "base28_avg": 2.39,
+      "base28_std": 2.57,
+      "ratio": 0.14,
+      "z": -0.8,
       "flag": null
     },
     {
       "metric": "clean_ep",
       "label": "新增真实·有 endpoint",
       "last": 0,
-      "window3_avg": 1.33,
-      "base28_avg": 0.11,
-      "base28_std": 0.41,
-      "ratio": 12.44,
-      "z": 3.0,
+      "window3_avg": 0.0,
+      "base28_avg": 0.25,
+      "base28_std": 0.83,
+      "ratio": 0.0,
+      "z": -0.3,
       "flag": null
     },
     {
@@ -167,12 +167,12 @@
     {
       "metric": "sybil_named",
       "label": "新增刷量·有名称",
-      "last": 25,
-      "window3_avg": 16.33,
-      "base28_avg": 11.68,
-      "base28_std": 21.42,
-      "ratio": 1.4,
-      "z": 0.22,
+      "last": 3,
+      "window3_avg": 24.0,
+      "base28_avg": 12.54,
+      "base28_std": 21.19,
+      "ratio": 1.91,
+      "z": 0.54,
       "flag": null
     },
     {
@@ -180,10 +180,10 @@
       "label": "新增反馈（总）",
       "last": 0,
       "window3_avg": 0.0,
-      "base28_avg": 15.46,
-      "base28_std": 33.36,
+      "base28_avg": 12.18,
+      "base28_std": 32.43,
       "ratio": 0.0,
-      "z": -0.46,
+      "z": -0.38,
       "flag": null,
       "stale": true
     },
@@ -204,44 +204,27 @@
       "label": "新增反馈→刷量",
       "last": 0,
       "window3_avg": 0.0,
-      "base28_avg": 15.46,
-      "base28_std": 33.36,
+      "base28_avg": 12.18,
+      "base28_std": 32.43,
       "ratio": 0.0,
-      "z": -0.46,
+      "z": -0.38,
       "flag": null,
       "stale": true
     }
   ],
-  "flags": {
-    "new_total": "SURGE",
-    "new_sybil": "SURGE"
-  },
-  "patterns": [
-    {
-      "code": "sybil_up",
-      "name": "刷量升温",
-      "detail": "新增注册几乎全来自 confirmed_sybil → 总量上升不等于需求上升，说明有人在批量占位/刷量。当下可售点是清洗数据、防刷查询、刷量监控。"
-    }
-  ],
+  "flags": {},
+  "patterns": [],
   "opportunities": [
     {
-      "from": "sybil_up",
-      "hint": "刷量升温 → Clean Data / 有效目录 与 刷量监控 的价值在上升：先找 1 个愿意付费的消费者验证，再做定价。"
-    },
-    {
-      "from": "sybil_up",
-      "hint": "不要用总注册数讲增长：总注册 65,594 里 68.7% 是 confirmed_sybil，对外口径统一用有效代理 20,530。"
-    },
-    {
       "from": "structure",
-      "hint": "近 30 天反馈 383 条里只有 0 条流向真实代理（0.00%）→ 反馈数据被刷量占据，真实 agent 几乎没有 feedback；真实评价/信誉数据是空白市。可做：面向真实 agent 的评价入口（而非又一个刷量聚合器）。"
+      "hint": "近 30 天反馈 237 条里只有 0 条流向真实代理（0.00%）→ 反馈数据被刷量占据，真实 agent 几乎没有 feedback；真实评价/信誉数据是空白市。可做：面向真实 agent 的评价入口（而非又一个刷量聚合器）。"
     }
   ],
   "weekly": {
     "last7": {
-      "new_total": 7734,
+      "new_total": 6787,
       "new_clean": 8,
-      "new_sybil": 7726,
+      "new_sybil": 6779,
       "clean_ep": 4,
       "clean_x402": 0,
       "fb_total": 0,
@@ -249,14 +232,14 @@
       "fb_sybil": 0
     },
     "prev7": {
-      "new_total": 1234,
-      "new_clean": 31,
-      "new_sybil": 1203,
+      "new_total": 2210,
+      "new_clean": 29,
+      "new_sybil": 2181,
       "clean_ep": 0,
       "clean_x402": 0,
-      "fb_total": 21,
+      "fb_total": 19,
       "fb_clean": 0,
-      "fb_sybil": 21
+      "fb_sybil": 19
     }
   },
   "window": {
