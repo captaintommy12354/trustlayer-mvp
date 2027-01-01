@@ -292566,5 +292566,19 @@
     "chain": "ethereum",
     "registered_on_chain": true,
     "sybil_status": "clean"
+  },
+  {
+    "agent_id": "66207",
+    "name": "",
+    "endpoint": "",
+    "risk_level": "REVIEW",
+    "owner": "0x5331dca2561018106e18ebb570e643361d6d90bd",
+    "tx_hash": "0x83aba292a5c5e6150ee56d76ace710b88c0fcbcf8ce5810e612a25c226e6dcf0",
+    "block_time": "2026-12-31 23:54:11",
+    "metadata": "ERC-8004链上注册",
+    "source": "chainbase_ethereum_direct",
+    "chain": "ethereum",
+    "registered_on_chain": true,
+    "sybil_status": "clean"
   }
 ]
